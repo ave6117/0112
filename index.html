@@ -28,8 +28,8 @@ header{background:#121314;color:#eceef0;padding:36px 0 30px}
 header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
 .ttl{display:flex;align-items:center;gap:16px}
 .logo{width:clamp(48px,7vw,64px);height:auto;flex:none}
-header p{color:#b9bdc3;max-width:62ch;margin:12px 0 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px;padding:0;list-style:none}
+header p{color:#b9bdc3;max-width:none;margin:12px 0 0;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:24px;padding:0;list-style:none}
 .steps li{background:#1d1f22;border:1px solid #2e3135;border-radius:12px}
 .steps a{display:flex;flex-direction:column;gap:8px;padding:14px 16px;color:inherit;text-decoration:none;height:100%}
 .steps a:hover{background:#26292d;border-radius:12px}
@@ -58,10 +58,10 @@ header p{color:#b9bdc3;max-width:62ch;margin:12px 0 0}
 </svg>學習機器人指令產生器</h1>
     <p>照著下面 4 個步驟操作：選模式、設定指令、複製貼到「設定對話」，再產生學生看到的開場引導。點步驟卡片可以直接跳到該步驟。填寫內容只留在你的瀏覽器，不會上傳。</p>
     <ol class="steps" id="steps">
-      <li class="on"><a href="#pick"><span class="t"><b>1</b>選模式</span><span class="x">從<em>四大類、十種模式</em>中挑一種最符合這次<em>學習目標</em>的模式。卡片下方的<em>色塊</em>是<em>適用的學科</em>。</span></a></li>
-      <li><a href="#workArea"><span class="t"><b>2</b>設定指令</span><span class="x">依照<em>2-1 角色設定</em>、<em>2-2 學生與學習素材</em>、<em>2-3 任務流程</em>、<em>2-4 限制與規範</em>的順序填寫和勾選。第一次可以先<em>一鍵填入範例</em>。</span></a></li>
-      <li><a href="#copySec"><span class="t"><b>3</b>複製完整指令</span><span class="x">確認<em>即時預覽</em>和<em>字數</em>後，按<em>「複製指令」</em>，貼到中間對話的<em>「設定對話 → 自訂」</em>，再用<em>三種學生身分</em>測試。</span></a></li>
-      <li><a href="#intro"><span class="t"><b>4</b>開場引導</span><span class="x">產生<em>筆記本標題</em>和<em>自訂筆記本摘要</em>，告訴學生這隻機器人<em>能幫他做什麼</em>、可以<em>先輸入什麼</em>，貼到筆記本的<em>「自訂體驗」</em>。</span></a></li>
+      <li class="on"><a href="#pick"><span class="t"><b>1</b>選模式</span><span class="x">決定機器人<em>怎麼陪學生學</em>，模式不同，互動方式就不同。</span></a></li>
+      <li><a href="#workArea"><span class="t"><b>2</b>設定指令</span><span class="x">讓機器人<em>認識你的學生</em>和教材，回應才會<em>貼近需求</em>。</span></a></li>
+      <li><a href="#copySec"><span class="t"><b>3</b>複製完整指令</span><span class="x">把設定交給 Notebook，機器人才會<em>照你的設計</em>回應學生。</span></a></li>
+      <li><a href="#intro"><span class="t"><b>4</b>開場引導</span><span class="x">讓學生一打開筆記本，就知道<em>能做什麼</em>、<em>先輸入什麼</em>。</span></a></li>
     </ol>
   </div>
 </header>
@@ -162,6 +162,19 @@ html{scroll-behavior:smooth}
 #copySec{--sb:light-dark(#fcebf2,#25141c);--sc:#c2417a}
 #intro{--sb:light-dark(#efebfc,#1b1727);--sc:#6d4fc2}
 section{padding:40px 0}
+.stnote{background:light-dark(#fff4cc,#3a300f);border:2px solid #e0a100;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.stnote p{margin:0 0 10px;font-size:15px;font-weight:500}
+.f.stale::before{content:"單元已更改，請確認這裡的內容";display:block;font-size:13px;font-weight:700;color:light-dark(#8a5a00,#ffcf5c)}
+.f.stale textarea,.f.stale input[type=text]{background:light-dark(#fff4cc,#3a300f)!important;border:2px solid #e0a100!important;opacity:1!important}
+.next{display:flex;gap:18px;align-items:flex-start;margin-top:18px;background:#fff;border:3px solid #c2417a;border-radius:14px;padding:20px 22px;background:var(--card)}
+.next svg{width:48px;height:48px;flex:none}
+.next h3{font-size:22px;color:#c2417a;margin-bottom:6px}
+.next p{margin:4px 0;font-size:16px}
+.next a,.pre a{color:inherit;font-weight:700}
+.pre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:light-dark(#fff4cc,#3a300f);border:2px solid #e0a100;border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.pre b{font-size:17px}
+.pre span{font-size:15px;flex:1 1 320px}
+.pre.ok{background:light-dark(#e3f5ea,#12261a);border-color:#1f8a4c}
 .side{position:sticky;top:14px}
 @media(max-width:900px){.side{position:static}}
 .prev{white-space:pre-wrap;font:14px/1.65 "Noto Sans TC",system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px;max-height:62vh;overflow:auto;margin:0}
@@ -206,6 +219,7 @@ section{padding:40px 0}
             <div class="f"><label for="subject">學習領域／科目</label><input type="text" id="subject" placeholder="例如：數學"></div>
             <div class="f"><label for="unit">單元</label><input type="text" id="unit" placeholder="例如：畢氏定理"></div>
           </div>
+          <div class="stnote" id="staleNote" hidden><p id="staleTxt"></p><button class="btn" id="staleKeep">內容沒問題，取消標示</button></div>
           <div class="f"><label for="scene">使用情境</label><select id="scene"><option value="">不指定</option><option>課前預習</option><option>課中練習</option><option>課後複習</option><option>學生自主學習</option></select></div>
           <div class="f" data-k="status"><label for="status">學生整體狀況</label><textarea id="status" placeholder="例如：約三成學生計算基礎較弱，部分學生不太敢表達想法"></textarea></div>
           <div class="f" data-k="prior"><label for="prior">已學過的先備知識</label><textarea id="prior" placeholder="例如：平方與平方根、直角三角形的辨認"></textarea></div>
@@ -270,6 +284,14 @@ section{padding:40px 0}
         <span class="msg" id="copyMsg" role="status"></span>
       </div>
     </div>
+    <div class="next" role="note">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c2417a"/><path d="M14 24h18M25 16l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <h3>下一步：切換到 Gemini Notebook</h3>
+        <p>按下「複製指令」後，請<b>切換到 Gemini Notebook 的分頁</b>，在中間對話區打開<b>「設定對話」→「自訂」</b>，把指令貼上並儲存。</p>
+        <p>貼好之後再<b>回到這個頁面</b>，繼續<a href="#intro">步驟 4 開場引導</a>。</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -284,6 +306,7 @@ section{padding:40px 0}
 <section id="intro">
   <div class="wrap">
     <div class="sh"><h2><span class="sn" style="--c:#6d4fc2">4</span>開場引導</h2><p>學生打開筆記本時，會先看到標題和摘要。依照你選的模式和填寫內容自動產生，可以直接修改。</p></div>
+    <div class="pre" id="preNote"><b id="preT">請先完成步驟 3 再進行這一步</b><span id="preD">確認完整指令已經貼到 Gemini Notebook 的「設定對話」並儲存，再設定筆記本標題和開場引導。</span><a href="#copySec">回到步驟 3</a></div>
     <div class="intro">
       <div>
         <div class="panel">
@@ -294,7 +317,7 @@ section{padding:40px 0}
         <div class="panel">
           <h3>貼到哪裡？</h3>
           <ol class="where">
-            <li>在 Gemini Notebook 打開筆記本的<b>「自訂體驗」</b>視窗。</li>
+            <li>在 Gemini Notebook 打開筆記本的<b>「自訂○○體驗」</b>設定視窗（○○是你的筆記本名稱）。</li>
             <li>把標題貼到<b>「筆記本標題」</b>。</li>
             <li>打開<b>「設定自訂筆記本摘要」</b>的開關，把摘要貼到下方的欄位。</li>
             <li>按<b>「完成」</b>。</li>
@@ -321,11 +344,11 @@ section{padding:40px 0}
 </style>
 <section style="background:var(--card);border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="sh"><h2><span class="sn" style="--c:#5b5f66">＋</span>來源文件範本（選用）</h2><p>需要時複製範本，貼到 Google 文件寫好後，上傳到 Notebook 左側的來源區。</p></div>
+    <div class="sh"><h2><span class="sn" style="--c:#5b5f66">＋</span>來源文件範本（選用）</h2><p>需要時複製範本，用你習慣的文件寫好（Word、Google 文件、PDF 都可以），再上傳到 Notebook 左側的來源區。</p></div>
     <div class="tabs" id="tplTabs" role="tablist"></div>
     <pre class="tpl" id="tplBody"></pre>
     <div class="copyrow"><button class="btn pri" id="tplCopy">複製這份範本</button><span class="msg" id="tplMsg" role="status"></span></div>
-    <p class="note">提醒：上傳的文件名稱要和指令裡的名稱一致（例如「迷思清單」），機器人比較容易找到。</p>
+    <p class="note">提醒：上傳的文件名稱要和指令裡的名稱一致（例如「迷思清單」），機器人比較容易找到。建議用文字檔案上傳；如果用拍照或截圖，請確認字跡清楚，表格內容比較容易被讀錯。</p>
   </div>
 </section>
 
@@ -582,7 +605,7 @@ const TPL=[
 ];
 
 const IDS=['grade','subject','unit','status','prior','goal','misc','rubric','examples','special','misc_src','rubric_src','examples_src','rubric_use','examples_use','scene','tone','len','ban_other'];
-let S={mode:null,edited:{},f:{},mf:{},tpl:0,titleEd:{},sumEd:{},roleEd:{},mfUse:{},lastEx:null};
+let S={mode:null,edited:{},f:{},mf:{},tpl:0,titleEd:{},sumEd:{},roleEd:{},mfUse:{},lastEx:null,src:{}};
 
 const ck=(box,list,name)=>{$(box).innerHTML=list.map(x=>`<label><input type="checkbox" id="${x[0]}"> ${name?'<span class="st"><b>'+x[1]+'</b><small>'+x[3]+'</small></span>':x[1]}</label>`).join('')};
 ck('endBox',END);ck('langBox',LANG);ck('banBox',BAN);ck('studioBox',STUDIO,1);
@@ -624,7 +647,21 @@ function mfGen(id,k){
   }
   return '';
 }
-function fillMF(ids){ids.forEach(id=>{const m=MODES.find(x=>x.id===id);S.mf[id]={};S.mfUse[id]={};m.fields.forEach(f=>{S.mf[id][f.k]=mfGen(id,f.k);S.mfUse[id][f.k]=true})})}
+const TRK=['status','prior','goal','misc','rubric','examples','special'];
+const ctx=()=>val('subject')+'｜'+val('unit');
+function fillMF(ids){ids.forEach(id=>{const m=MODES.find(x=>x.id===id);S.mf[id]={};S.mfUse[id]={};m.fields.forEach(f=>{const v=mfGen(id,f.k);S.mf[id][f.k]=v;S.mfUse[id][f.k]=true;if(v)S.src['mf:'+id+':'+f.k]=ctx()})})}
+function staleList(m){const c=ctx(),out=[];TRK.forEach(id=>{if(S.src[id]!=null&&S.src[id]!==c&&val(id))out.push(['f',id])});if(m)m.fields.forEach(f=>{const k='mf:'+m.id+':'+f.k;if(S.src[k]!=null&&S.src[k]!==c&&(S.mf[m.id]||{})[f.k])out.push(['mf',f.k,k])});return out}
+function renderStale(m){
+  const L=staleList(m);
+  document.querySelectorAll('.f.stale').forEach(e=>e.classList.remove('stale'));
+  L.forEach(x=>{const e=$(x[0]==='f'?x[1]:'mf_'+x[1]);if(e)e.closest('.f').classList.add('stale')});
+  const n=$('staleNote');
+  if(!L.length){n.hidden=true;return}
+  const old=(S.src[L[0][0]==='f'?L[0][1]:L[0][2]]||'').split('｜')[1]||'原本的範例';
+  const nf=L.filter(x=>x[0]==='f').length,nm=L.length-nf;
+  $('staleTxt').textContent=`你更改了單元或科目，有 ${L.length} 個欄位還是「${old}」的內容（黃色標示）：2-2 有 ${nf} 個`+(nm?`、2-3 本模式設定有 ${nm} 個`:'')+'。請逐一檢查修改；修改後標示會自動消失。'+(nm?'2-3 可以按「用 2-2 的內容重新產生」一次更新。':'');
+  n.hidden=false;
+}
 function renderMode(){
   const m=cur();
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
@@ -722,6 +759,8 @@ function update(){
   const ed=m&&((S.edited[m.id]!=null&&S.edited[m.id]!==m.flow)||(S.roleEd[m.id]!=null&&S.roleEd[m.id]!==m.role));
   $('modTag').textContent=ed?'已修改':'預設文字';$('modTag').classList.toggle('mod',!!ed);
   updateIntro(m);
+  renderStale(m);
+  const ok=!!S.copied;$('preNote').classList.toggle('ok',ok);$('preT').textContent=ok?'你已經複製了步驟 3 的指令':'請先完成步驟 3 再進行這一步';$('preD').textContent=ok?'確認已經貼到 Gemini Notebook 的「設定對話」並儲存後，就可以設定下面的筆記本標題和開場引導。':'確認完整指令已經貼到 Gemini Notebook 的「設定對話」並儲存，再設定筆記本標題和開場引導。';
   $('curmName').textContent=m?m.cat+'／'+m.name:'尚未選擇，請先到步驟 1 選擇一種模式';
   document.querySelectorAll('.work textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,t.id==='inst'?160:76)+'px'});
   if(m)m.fields.forEach(x=>{const e=$('mf_'+x.k);if(e)e.style.opacity=(S.mfUse[m.id]||{})[x.k]?1:.5});
@@ -746,12 +785,14 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-ex]');
   if(x){const d=EX[x.dataset.ex];
     IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=!!d[id];else el.value=d[id]||''});
-    CKIDS.forEach(id=>{$(id).checked=!!d[id]});$('b5').checked=true;S.lastEx=x.dataset.ex;fillMF(MODES.map(m=>m.id));renderMode()}
+    CKIDS.forEach(id=>{$(id).checked=!!d[id]});$('b5').checked=true;S.lastEx=x.dataset.ex;S.src={};TRK.forEach(id=>{if(d[id])S.src[id]=ctx()});fillMF(MODES.map(m=>m.id));renderMode()}
 });
-$('clearBtn').onclick=()=>{IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=false;else el.value=''});CKIDS.forEach(id=>{$(id).checked=false});S.mf={};S.mfUse={};S.lastEx=null;renderMode()};
+$('clearBtn').onclick=()=>{IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=false;else el.value=''});CKIDS.forEach(id=>{$(id).checked=false});S.mf={};S.mfUse={};S.lastEx=null;S.src={};renderMode()};
 
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(TRK.includes(t.id))delete S.src[t.id];
+  if(t.dataset.mf&&S.mode)delete S.src['mf:'+S.mode+':'+t.dataset.mf];
   if(t.dataset.mf&&S.mode){(S.mf[S.mode]??={})[t.dataset.mf]=t.value;if(t.value.trim()){(S.mfUse[S.mode]??={})[t.dataset.mf]=true;$('mfu_'+t.dataset.mf).checked=true}}
   if(t.dataset.mfu&&S.mode){(S.mfUse[S.mode]??={})[t.dataset.mfu]=t.checked}
   if((t.id==='rubric'||t.id==='examples')&&t.value.trim())$(t.id+'_use').checked=true;
@@ -769,8 +810,10 @@ $('resetBtn').onclick=()=>ask('還原角色與互動流程？','2-1 的角色與
 $('titleReset').onclick=()=>ask('還原自動產生的標題？','標題會依照目前的模式和填寫內容重新產生，你的修改會消失。',()=>{delete S.titleEd[S.mode]});
 $('sumReset').onclick=()=>ask('還原自動產生的摘要？','摘要會依照目前的模式和填寫內容重新產生，你的修改會消失。',()=>{delete S.sumEd[S.mode]});
 $('mfGenBtn').onclick=()=>ask('用 2-2 的內容重新產生？','本模式設定會依照 2-2 目前的年級、單元、學習目標等內容重寫一份，你在本模式設定裡的修改會被取代。角色與互動流程不受影響。',()=>{fillMF([S.mode]);renderMode()});
-$('dlgNo').onclick=()=>dlg.close();
-$('dlgOk').onclick=()=>{onOk&&onOk();dlg.close();update()};
+$('staleKeep').onclick=()=>{const c=ctx();Object.keys(S.src).forEach(k=>{S.src[k]=c});update()};
+const closeD=()=>{try{dlg.close()}catch(_){dlg.removeAttribute('open')}};
+$('dlgNo').onclick=closeD;
+$('dlgOk').onclick=()=>{onOk&&onOk();closeD();update()};
 $('titleCopy').onclick=()=>{if(!cur()){$('titleMsg').textContent='請先選擇一種模式。';return}copy($('nbTitle').value,'titleMsg')};
 $('sumCopy').onclick=()=>{if(!cur()){$('sumMsg').textContent='請先選擇一種模式。';return}copy($('nbSum').value,'sumMsg')};
 
@@ -780,9 +823,10 @@ async function copy(text,msg){
     const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
     try{ok=document.execCommand('copy')}catch(__){}ta.remove()}
   $(msg).textContent=ok?'已複製！':'無法自動複製，請手動選取文字複製。';
-  setTimeout(()=>{$(msg).textContent=''},2500);
+  setTimeout(()=>{$(msg).textContent=''},msg==='copyMsg'?6000:2500);
+  return ok;
 }
-$('copyBtn').onclick=()=>{const t=build();if(!t){$('copyMsg').textContent='請先選擇一種模式。';return}copy(t,'copyMsg')};
+$('copyBtn').onclick=async()=>{const t=build();if(!t){$('copyMsg').textContent='請先選擇一種模式。';return}if(await copy(t,'copyMsg')){S.copied=true;$('copyMsg').textContent='已複製！請切換到 Gemini Notebook 貼上。';update()}};
 
 function renderTpl(){
   $('tplTabs').innerHTML=TPL.map((t,i)=>`<button class="btn" role="tab" aria-selected="${i===S.tpl}" data-t="${i}">${t[0]}</button>`).join('');
@@ -793,7 +837,7 @@ $('tplCopy').onclick=()=>copy(TPL[S.tpl][1],'tplMsg');
 
 function start(d){
   if(!(d&&d.f))$('b5').checked=true;
-  if(d&&d.f){S=Object.assign(S,d);S.roleEd=S.roleEd||{};S.mfUse=S.mfUse||{};MODES.forEach(m=>{const e=S.edited[m.id];if(e&&e.startsWith(m.role))S.edited[m.id]=e.slice(m.role.length).replace(/^\n/,'')});load()}
+  if(d&&d.f){S=Object.assign(S,d);S.roleEd=S.roleEd||{};S.mfUse=S.mfUse||{};S.src=S.src||{};MODES.forEach(m=>{const e=S.edited[m.id];if(e&&e.startsWith(m.role))S.edited[m.id]=e.slice(m.role.length).replace(/^\n/,'')});load()}
   renderTpl();renderMode();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
