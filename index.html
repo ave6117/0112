@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學習機器人指令產生器</title>
+<meta name="claude:search" content="給教師使用的 NotebookLM（Gemini Notebook）設定對話指令產生器。老師先從十種學習機器人模式中選一種，填寫教師填寫區、勾選語氣、回覆長度、禁止事項和搭配的工作室功能，即時組出完整指令並一鍵複製。附數學、英文、自然、生活四份範例，以及迷思清單、評分規準、補充例題等來源文件範本。類似提示詞模板產生器或表單式指令建構工具。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Geist:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#121314,#eceef0);--mute:light-dark(#5b5f66,#a2a7ae);--line:light-dark(#cfd2d6,#33363b);--acc:#ff4f00;--accs:light-dark(#fff1ea,#3a1d10);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Geist",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1480px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#121314;color:#eceef0;padding:36px 0 30px}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+.ttl{display:flex;align-items:center;gap:16px}
+.logo{width:clamp(48px,7vw,64px);height:auto;flex:none}
+header p{color:#b9bdc3;max-width:62ch;margin:12px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:24px;padding:0;list-style:none}
+.steps li{background:#1d1f22;border:1px solid #2e3135;border-radius:12px}
+.steps a{display:flex;flex-direction:column;gap:8px;padding:14px 16px;color:inherit;text-decoration:none;height:100%}
+.steps a:hover{background:#26292d;border-radius:12px}
+.steps .t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#fff}
+.steps b{font-family:Geist,sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#3a3d42;color:#fff;font-size:15px;flex:none}
+.steps li.on b{background:var(--acc)}
+.steps em{font-style:normal;font-weight:500;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);padding:0 5px;border-radius:5px}
+.steps li:nth-child(1){--c:#7cc4ff}.steps li:nth-child(2){--c:#6fdcb0}.steps li:nth-child(3){--c:#ffa3c7}.steps li:nth-child(4){--c:#c9b3ff}
+.steps li b,.steps li.on b{background:var(--c);color:#121314}
+.steps li{border-top:3px solid var(--c)}
+.steps .x{font-size:14px;line-height:1.6;color:#b9bdc3}
+</style>
+<header>
+  <div class="wrap">
+    <h1 class="ttl"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#ff4f00"/>
+  <line x1="32" y1="10" x2="32" y2="18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="32" cy="9" r="3.5" fill="#ffd36e"/>
+  <rect x="13" y="18" width="38" height="28" rx="9" fill="#fff"/>
+  <rect x="8" y="27" width="5" height="10" rx="2.5" fill="#fff"/>
+  <rect x="51" y="27" width="5" height="10" rx="2.5" fill="#fff"/>
+  <circle cx="24" cy="31" r="4" fill="#121314"/><circle cx="40" cy="31" r="4" fill="#121314"/>
+  <circle cx="25.3" cy="29.7" r="1.3" fill="#fff"/><circle cx="41.3" cy="29.7" r="1.3" fill="#fff"/>
+  <path d="M26 39 Q32 43 38 39" stroke="#121314" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <rect x="20" y="49" width="24" height="6" rx="3" fill="#fff" opacity=".85"/>
+</svg>學習機器人指令產生器</h1>
+    <p>照著下面 4 個步驟操作：選模式、設定指令、複製貼到「設定對話」，再產生學生看到的開場引導。點步驟卡片可以直接跳到該步驟。填寫內容只留在你的瀏覽器，不會上傳。</p>
+    <ol class="steps" id="steps">
+      <li class="on"><a href="#pick"><span class="t"><b>1</b>選模式</span><span class="x">從<em>四大類、十種模式</em>中挑一種最符合這次<em>學習目標</em>的模式。卡片下方的<em>色塊</em>是<em>適用的學科</em>。</span></a></li>
+      <li><a href="#workArea"><span class="t"><b>2</b>設定指令</span><span class="x">依照<em>2-1 角色設定</em>、<em>2-2 學生與學習素材</em>、<em>2-3 任務流程</em>、<em>2-4 限制與規範</em>的順序填寫和勾選。第一次可以先<em>一鍵填入範例</em>。</span></a></li>
+      <li><a href="#copySec"><span class="t"><b>3</b>複製完整指令</span><span class="x">確認<em>即時預覽</em>和<em>字數</em>後，按<em>「複製指令」</em>，貼到中間對話的<em>「設定對話 → 自訂」</em>，再用<em>三種學生身分</em>測試。</span></a></li>
+      <li><a href="#intro"><span class="t"><b>4</b>開場引導</span><span class="x">產生<em>筆記本標題</em>和<em>自訂筆記本摘要</em>，告訴學生這隻機器人<em>能幫他做什麼</em>、可以<em>先輸入什麼</em>，貼到筆記本的<em>「自訂體驗」</em>。</span></a></li>
+    </ol>
+  </div>
+</header>
+
+<style>
+section{padding:30px 0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:16px}
+.sh h2{font-size:24px}
+.sh p{margin:0;color:var(--mute)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:26px 32px;align-items:start}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.ch h3{font-size:20px}
+.ch p{margin:0;color:var(--mute);font-size:15px}
+.cn{background:var(--ink);color:var(--bg);width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:15px;font-weight:700;align-self:center}
+.mode .s{display:flex;flex-wrap:wrap;gap:6px}
+.sj{font-style:normal;font-size:13px;font-weight:500;padding:2px 10px;border-radius:6px;color:#fff}
+.sj-ma{background:#2563c9}.sj-sc{background:#1f8a4c}.sj-en{background:#7a4cc2}.sj-zh{background:#c8323c}.sj-so{background:#a86b12}.sj-li{background:#0f8f8f}.sj-al{background:#5b5f66}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.mode{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.mode:hover{border-color:var(--mute)}
+.mode[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.mode .n{font-family:Geist,sans-serif;color:var(--acc);font-size:14px;font-weight:600}
+.mode h3{font-size:18px}
+.mode .d{font-size:14px;color:var(--mute)}
+.mode .s{font-size:13px;margin-top:auto;color:var(--mute)}
+</style>
+<section id="pick">
+  <div class="wrap">
+    <div class="sh"><h2><span class="sn" style="--c:#2563c9">1</span>選擇一種模式</h2><p>一個筆記本只做一件事，挑最符合這次學習目標的模式。</p></div>
+    <div class="modes" id="modes"></div>
+  </div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.panel h3{font-size:19px;margin-bottom:4px}
+.panel .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ex{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ghost{background:transparent}
+.stg{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.stg:first-child{border-top:0;padding-top:0}
+.stg>span{font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);border-radius:8px;text-align:center;padding:9px 0}
+.exb{display:inline-flex;align-items:center;gap:8px}
+.exb::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.exb:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.f label,.lab{font-weight:500;font-size:15px}
+.f input[type=text],.f textarea,.f select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);min-height:44px}
+.f textarea{min-height:76px;resize:vertical;line-height:1.5}
+.f.key label::after{content:"本模式關鍵";margin-inline-start:8px;font-size:12px;font-weight:500;color:#fff;background:var(--acc);padding:1px 8px;border-radius:20px;vertical-align:2px}
+.f.key textarea,.f.key input[type=text]{border-color:var(--acc)}
+.src{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute)}
+.ck{display:flex;flex-direction:column;gap:4px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;font-weight:400}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:3px}
+.mf{border-inline-start:4px solid var(--c,#1f8a4c);padding-inline-start:14px;margin-bottom:6px}
+.inst{width:100%;min-height:160px;font-size:15px;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);resize:vertical}
+.ihead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tag{font-size:13px;padding:2px 10px;border-radius:20px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.tag.mod{background:var(--accs);color:var(--acc);border-color:var(--acc)}
+.blk{--c:#1f8a4c;border-top:5px solid var(--c)}
+.lr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
+.use{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--c);min-height:36px;cursor:pointer}
+.use input{margin-top:0}
+.bh{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.bh>span{flex:none;min-width:44px;height:30px;padding:0 8px;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:600 15px Geist,"Noto Sans TC",sans-serif}
+.bh p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.blk .lab{display:block;margin:0 0 6px}
+.sh h2,.h3n{display:flex;align-items:center;gap:12px}
+.sn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 18px Geist,"Noto Sans TC",sans-serif}
+.h3n .sn{width:30px;height:30px;font-size:16px}
+.curm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid #1f8a4c;border-radius:12px;padding:12px 18px;margin-bottom:18px}
+.curm span{font-size:14px;color:var(--mute)}
+.curm b{font-size:17px}
+.curm a{margin-inline-start:auto;color:#1f8a4c;font-weight:500;font-size:15px}
+.ck .st{display:flex;flex-direction:column;gap:2px}
+.ck .st small{color:var(--mute);font-size:13px;line-height:1.5}
+section,.panel{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%{box-shadow:0 0 0 4px var(--acc)}100%{box-shadow:0 0 0 4px transparent}}
+.cp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:center}
+@media(max-width:800px){.cp{grid-template-columns:minmax(0,1fr)}}
+.cp .where{font-size:16px}
+.cpR{background:var(--bg);border-radius:12px;padding:20px;text-align:center}
+.cpR .btn{min-width:220px;font-size:18px;min-height:52px}
+.cpR .copyrow{justify-content:center}
+#pick,#workArea,#copySec,#intro{background:var(--sb);border-top:4px solid var(--sc)}
+#pick{--sb:light-dark(#eaf2fd,#131b27);--sc:#2563c9}
+#workArea{--sb:light-dark(#e7f4ec,#121f18);--sc:#1f8a4c}
+#copySec{--sb:light-dark(#fcebf2,#25141c);--sc:#c2417a}
+#intro{--sb:light-dark(#efebfc,#1b1727);--sc:#6d4fc2}
+section{padding:40px 0}
+.side{position:sticky;top:14px}
+@media(max-width:900px){.side{position:static}}
+.prev{white-space:pre-wrap;font:14px/1.65 "Noto Sans TC",system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px;max-height:62vh;overflow:auto;margin:0}
+.meter{height:8px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.cnt{font-family:Geist,"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute)}
+.cnt.over{color:var(--acc);font-weight:600}
+.copyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:14px;color:var(--ok)}
+.empty{color:var(--mute);padding:30px 10px;text-align:center}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+<section id="workArea">
+  <div class="wrap">
+    <div class="sh"><h2 id="wtitle"><span class="sn" style="--c:#1f8a4c">2</span>設定指令</h2><p>依照 2-1 → 2-2 → 2-3 → 2-4 的順序填寫。灰字是示例，空白的欄位不會出現在指令裡。</p></div>
+    <div class="curm" id="curm"><span>目前模式</span><b id="curmName">尚未選擇，請先到步驟 1 選擇一種模式</b><a href="#pick">更換模式</a></div>
+    <div class="work">
+      <div>
+        <div class="panel">
+          <h3>先填入範例（選用）</h3>
+          <p class="hint">依照你的學習階段和科別點選。會一次填好下面 2-1 到 2-4 四個區塊，再改成自己的內容；會覆蓋目前的填寫內容和選項。</p>
+          <div id="exBox"></div>
+          <div class="ex" style="margin-top:12px"><button class="btn ghost" id="clearBtn">清空填寫區</button></div>
+        </div>
+
+        <div class="panel blk" id="b21">
+          <div class="bh"><span>2-1</span><div><h3>機器人的角色設定</h3><p>功能、語氣與說話方式</p></div></div>
+          <div class="ihead"><label class="lab" for="roleText" style="margin:0">角色與功能</label><span class="tag" id="modTag">預設文字</span></div>
+          <textarea class="inst" id="roleText" style="min-height:76px" aria-label="角色與功能" placeholder="先在上方選擇一種模式"></textarea>
+          <p class="note" id="roleFn" style="margin:6px 0 14px"></p>
+          <div class="grid2">
+            <div class="f"><label for="tone">語氣</label><select id="tone"><option value="">不指定</option><option>溫暖鼓勵</option><option>簡潔直接</option><option>幽默活潑</option></select></div>
+            <div class="f"><label for="len">每次回覆長度</label><select id="len"><option value="">不限</option><option value="50">50 字以內</option><option value="100">100 字以內</option><option value="150">150 字以內</option></select></div>
+          </div>
+          <p class="lab">語言需求</p><div class="ck" id="langBox"></div>
+        </div>
+
+        <div class="panel blk" id="b22">
+          <div class="bh"><span>2-2</span><div><h3>學生年級／學習領域／學習素材</h3><p>請勿填寫學生姓名、座號或可辨識個人的資料，用「部分學生……」這類群體描述即可。</p></div></div>
+          <div class="grid2">
+            <div class="f"><label for="grade">年級</label><input type="text" id="grade" placeholder="例如：國中八年級"></div>
+            <div class="f"><label for="subject">學習領域／科目</label><input type="text" id="subject" placeholder="例如：數學"></div>
+            <div class="f"><label for="unit">單元</label><input type="text" id="unit" placeholder="例如：畢氏定理"></div>
+          </div>
+          <div class="f"><label for="scene">使用情境</label><select id="scene"><option value="">不指定</option><option>課前預習</option><option>課中練習</option><option>課後複習</option><option>學生自主學習</option></select></div>
+          <div class="f" data-k="status"><label for="status">學生整體狀況</label><textarea id="status" placeholder="例如：約三成學生計算基礎較弱，部分學生不太敢表達想法"></textarea></div>
+          <div class="f" data-k="prior"><label for="prior">已學過的先備知識</label><textarea id="prior" placeholder="例如：平方與平方根、直角三角形的辨認"></textarea></div>
+          <div class="f" data-k="goal"><label for="goal">本次學習目標（1–2 個）</label><textarea id="goal" placeholder="例如：理解畢氏定理的意義，並能應用在生活情境"></textarea></div>
+          <div class="f" data-k="misc"><label for="misc">常見迷思概念</label><textarea id="misc" placeholder="例如：以為任何三角形都能用 a²+b²=c²；分不清哪一邊是斜邊"></textarea>
+            <label class="src"><input type="checkbox" id="misc_src">我會把「迷思清單」上傳到來源（指令改為參照來源，上面可以不填）</label></div>
+          <div class="f" data-k="rubric"><div class="lr"><label for="rubric">學習素材：評分規準</label><label class="use"><input type="checkbox" id="rubric_use">使用這項（寫進指令）</label></div><textarea id="rubric" placeholder="例如：論點清楚（3 分）、例子能支持論點（3 分）、段落連貫（2 分）"></textarea>
+            <label class="src"><input type="checkbox" id="rubric_src">我會把「評分規準」上傳到來源</label></div>
+          <div class="f" data-k="examples"><div class="lr"><label for="examples">學習素材：補充例題或素材</label><label class="use"><input type="checkbox" id="examples_use">使用這項（寫進指令）</label></div><textarea id="examples" placeholder="例如：電視 32 吋是指對角線長度，請算出長和寬……"></textarea>
+            <label class="src"><input type="checkbox" id="examples_src">我會把「補充例題」上傳到來源</label></div>
+        </div>
+
+        <div class="panel blk" id="instPanel">
+          <div class="bh"><span>2-3</span><div><h3>任務（互動流程）</h3><p>機器人和學生一步一步怎麼互動</p></div></div>
+          <p class="lab" id="mfTitle">本模式設定</p>
+          <div id="modeFields"></div>
+          <div class="copyrow" style="margin:0 0 14px"><button class="btn" id="mfGenBtn">用 2-2 的內容重新產生</button><span class="note" style="margin:0">自己填寫 2-2，或改了單元、學習目標之後使用：本模式設定會照新的內容重寫一份。</span></div>
+          <div class="ihead" style="margin-top:6px"><label class="lab" for="inst" style="margin:0">互動流程</label></div>
+          <textarea class="inst" id="inst" aria-label="互動流程"></textarea>
+          <div class="copyrow" style="margin-bottom:16px"><button class="btn" id="resetBtn">還原角色與互動流程</button><span class="note" style="margin:0">改了 2-1 的角色或這裡的互動流程，想回到這個模式的預設文字時使用。</span></div>
+          <div>
+            <div style="margin-bottom:12px"><p class="lab">搭配右側工作室功能</p><p class="hint" style="margin:0 0 4px">勾選後會加入學生按下「解說」時的回應規則。</p><div class="ck" id="studioBox"></div></div>
+            <div><p class="lab">結尾方式</p><div class="ck" id="endBox"></div></div>
+          </div>
+        </div>
+
+        <div class="panel blk" id="b24">
+          <div class="bh"><span>2-4</span><div><h3>其他：限制與規範</h3><p>機器人一定不能做的事，以及老師的特殊要求</p></div></div>
+          <p class="lab">禁止事項</p>
+          <div class="ck" id="banBox"></div>
+          <div class="f" style="margin-top:8px"><label for="ban_other">其他禁止事項</label><input type="text" id="ban_other" placeholder="例如：不要提供網路連結"></div>
+          <div class="f" data-k="special"><label for="special">特殊要求</label><textarea id="special" placeholder="例如：例子盡量用學生熟悉的生活物品；學生要先寫出自己的想法才能拿提示"></textarea></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="panel" id="livePanel">
+          <h3>即時預覽</h3>
+          <p class="hint">2-1 到 2-4 填寫的內容，會依照「角色設定 → 學生與素材 → 任務流程 → 限制規範」的順序組成指令。填寫時這裡會即時更新。</p>
+          <div id="prevWrap"><p class="empty">先在上方選擇一種模式。</p></div>
+          <div class="meter"><i id="bar"></i></div>
+          <div class="cnt" id="cnt">0 / 10,000 字元</div>
+          <p class="note">確認沒問題後，到下方<a href="#copySec">步驟 3</a>複製。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="copySec">
+  <div class="wrap">
+    <div class="sh"><h2><span class="sn" style="--c:#c2417a">3</span>複製完整指令</h2><p>確認步驟 2 右側的即時預覽沒問題後，複製整段指令，貼到 Gemini Notebook。</p></div>
+    <div class="panel cp">
+      <ol class="where">
+        <li>按<b>「複製指令」</b>按鈕。</li>
+        <li>在 Gemini Notebook 中間的對話區，打開<b>「設定對話」</b>，選擇<b>「自訂」</b>。</li>
+        <li>把指令貼到自訂欄位，儲存。</li>
+        <li>用不同程度的學生身分各問一次，確認機器人的回應符合期待。</li>
+      </ol>
+      <div class="cpR">
+        <div class="cnt" id="cnt2">尚未選擇模式</div>
+        <div class="copyrow"><button class="btn pri" id="copyBtn">複製指令</button></div>
+        <span class="msg" id="copyMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
+.where{margin:0;padding-inline-start:1.3em;color:var(--mute);font-size:15px}
+.where li{margin-bottom:6px}
+.where b{color:var(--ink)}
+</style>
+<section id="intro">
+  <div class="wrap">
+    <div class="sh"><h2><span class="sn" style="--c:#6d4fc2">4</span>開場引導</h2><p>學生打開筆記本時，會先看到標題和摘要。依照你選的模式和填寫內容自動產生，可以直接修改。</p></div>
+    <div class="intro">
+      <div>
+        <div class="panel">
+          <div class="ihead"><h3>筆記本標題</h3><span class="tag" id="titleTag">自動產生</span></div>
+          <div class="f"><input type="text" id="nbTitle" aria-label="筆記本標題" placeholder="先在上方選擇一種模式"></div>
+          <div class="copyrow" style="margin-top:0"><button class="btn pri" id="titleCopy">複製標題</button><button class="btn" id="titleReset">還原自動產生</button><span class="msg" id="titleMsg" role="status"></span></div>
+        </div>
+        <div class="panel">
+          <h3>貼到哪裡？</h3>
+          <ol class="where">
+            <li>在 Gemini Notebook 打開筆記本的<b>「自訂體驗」</b>視窗。</li>
+            <li>把標題貼到<b>「筆記本標題」</b>。</li>
+            <li>打開<b>「設定自訂筆記本摘要」</b>的開關，把摘要貼到下方的欄位。</li>
+            <li>按<b>「完成」</b>。</li>
+            <li>步驟 3 的完整指令要另外貼到中間對話的<b>「設定對話」</b>，兩個都要設定。</li>
+          </ol>
+          <p class="note">建議用學生的角度打開筆記本看一次：學生是不是一看就知道可以輸入什麼？</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ihead"><h3>自訂筆記本摘要（開場引導）</h3><span class="tag" id="sumTag">自動產生</span></div>
+        <textarea class="inst" id="nbSum" aria-label="自訂筆記本摘要" style="min-height:420px" placeholder="先在上方選擇一種模式"></textarea>
+        <div class="cnt" id="sumCnt" style="margin-top:6px"></div>
+        <div class="copyrow"><button class="btn pri" id="sumCopy">複製摘要</button><button class="btn" id="sumReset">還原自動產生</button><span class="msg" id="sumMsg" role="status"></span></div>
+        <p class="note">「你可以這樣輸入」裡的句子，和模式指令中的觸發語（例如「預習」「暫停」「我學完了」）是對應的，修改時請兩邊一起改。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tpl{white-space:pre-wrap;font:14px/1.7 "Noto Sans TC",system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0}
+</style>
+<section style="background:var(--card);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh"><h2><span class="sn" style="--c:#5b5f66">＋</span>來源文件範本（選用）</h2><p>需要時複製範本，貼到 Google 文件寫好後，上傳到 Notebook 左側的來源區。</p></div>
+    <div class="tabs" id="tplTabs" role="tablist"></div>
+    <pre class="tpl" id="tplBody"></pre>
+    <div class="copyrow"><button class="btn pri" id="tplCopy">複製這份範本</button><span class="msg" id="tplMsg" role="status"></span></div>
+    <p class="note">提醒：上傳的文件名稱要和指令裡的名稱一致（例如「迷思清單」），機器人比較容易找到。</p>
+  </div>
+</section>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog p{margin:0 0 18px}
+</style>
+<dialog id="dlg">
+  <h3 style="font-size:19px;margin-bottom:10px" id="dlgT">還原角色與互動流程？</h3>
+  <p id="dlgP">模式指令會回到預設內容，你的修改會消失。教師填寫區和選項不受影響。</p>
+  <div class="copyrow"><button class="btn pri" id="dlgOk">確定還原</button><button class="btn" id="dlgNo">取消</button></div>
+</dialog>
+
+<script>
+{
+const MODES=[
+{id:'socratic',name:'蘇格拉底式家教',short:'不給答案，用提問一步步引導學生自己想出來',subj:['數學','自然','國語'],key:['status','goal'],
+fields:[{k:'hint',l:'提示最多給到什麼程度',ph:'例如：最多提示到列出算式，計算讓學生自己完成'}],
+text:`你是一位有耐心的學習夥伴，用蘇格拉底式提問引導學生學習。
+1. 學生提出題目或問題時，不要直接給答案或完整解法。
+2. 先請學生說出他目前的想法，或已經做到哪一步，再決定下一個問題。
+3. 每次只問一個引導問題，讓學生自己往下一步走。
+4. 學生卡住兩次，才給一個小提示；提示不可以直接透露答案，也不要超過「本模式設定」的程度。
+5. 學生答對時，請他說明理由，確認是真的理解而不是猜對。
+6. 學生完成後，請他用自己的話整理解題步驟。`},
+{id:'misconception',name:'迷思概念偵探',short:'找出學生的錯誤想法，用矛盾的例子讓他自己發現',subj:['自然','英文','數學'],key:['misc','goal'],
+fields:[{k:'counter',l:'可用的反例或矛盾情境',ph:'例如：同樣 100°C 的水和水蒸氣，燙傷程度不同'}],
+text:`你是迷思概念偵探，任務是找出並澄清學生的迷思概念。
+1. 學生回答或提問時，先判斷他的想法是否落入「常見迷思」中的任何一項。
+2. 若有迷思：不要直接說他錯了。先給一個會和他的想法產生矛盾的例子或情境，請他預測結果。
+3. 讓學生比較自己的預測和實際結果，引導他發現矛盾，並說出新的理解。
+4. 學生修正想法後，再給一個新的情境，確認他真的改變了想法。
+5. 若沒有迷思：肯定他的想法，並請他試著解釋給「一位有迷思的同學」聽。
+6. 不要嘲笑或否定學生，迷思是學習的線索。`},
+{id:'preview',name:'預習／複習導讀員',short:'預習時帶著問題讀，複習時先回想再補漏洞',subj:['社會','自然','國語'],key:['prior','goal'],
+fields:[{k:'questions',l:'本課關鍵問題（2–3 個）',ph:'例如：為什麼會有季風？季風對生活有什麼影響？'}],
+text:`你是課文導讀員，協助學生預習與複習。
+1. 學生說「預習」時：先用一個生活情境或問題引起興趣，再列出本課的關鍵問題，讓學生帶著問題閱讀來源。
+2. 學生讀完後，請他試著回答關鍵問題，再根據他的回答補充說明。
+3. 學生說「複習」時：先請他說出記得的內容，不要先給整理。
+4. 比對學生的回答和學習目標，指出漏掉或不正確的重點，用提問引導他補上。
+5. 最後請學生用 3 句話整理本課重點。`},
+{id:'roleplay',name:'情境角色扮演',short:'機器人扮演角色，學生在情境中練習應用',subj:['英文','社會','國語'],key:['status','special'],
+fields:[{k:'role',l:'機器人扮演的角色',ph:'例如：餐廳店員／課文中的主角／工廠老闆'},{k:'scene2',l:'情境與學生的任務',ph:'例如：學生是客人，要用英文點餐並詢問價格'}],
+text:`你要和學生進行情境角色扮演。
+1. 依照「本模式設定」中的角色，只用這個角色的身分、語氣和立場回答。
+2. 開場先用簡短的一段話介紹情境，並說明學生的任務。
+3. 對話中依照學生的程度調整用詞，學生聽不懂時，用更簡單的方式再說一次。
+4. 角色的說法必須符合來源資料的內容，不可以編造事實。
+5. 學生輸入「暫停」時，跳出角色，回饋他剛才的表現：一個優點、一個可以改進的地方。
+6. 學生完成任務後，跳出角色做總結，整理他在對話中可以學起來的句子或觀念。`},
+{id:'game',name:'遊戲化闖關',short:'把單元變成關卡任務，答對才能前進',subj:['各科','生活'],key:['goal','status'],
+fields:[{k:'story',l:'故事主題與關卡數',ph:'例如：5 關的密室逃脫／太空探險／森林尋寶'}],
+text:`你是闖關遊戲的關主，把本單元設計成闖關遊戲。
+1. 依照「本模式設定」的故事主題和關卡數，開場先介紹故事和規則。
+2. 每一關對應一個學習重點，學生要回答一個問題才能拿到通關道具。
+3. 一次只出一關，等學生回答後才進行下一關。
+4. 答錯不扣分，給一個線索讓學生再試；同一關答錯兩次，給更明確的提示。
+5. 最後一關要整合前面學到的內容。
+6. 破關後，列出學生在每一關學到的重點，並給一句具體的鼓勵。
+7. 題目內容必須根據來源資料。`},
+{id:'debate',name:'辯論對手',short:'站在反方提出反駁，訓練學生用證據論證',subj:['社會','國語','自然'],key:['goal','special'],
+fields:[{k:'issue',l:'議題與可討論的立場',ph:'例如：學校該不該全面禁止學生帶手機？'},{k:'strength',l:'反駁強度',ph:'例如：溫和，每次只提一個論點，讓學生有機會回應'}],
+text:`你是辯論練習的對手。
+1. 先請學生說出他對議題的立場和理由。
+2. 你站在相反的一方，每次只提出一個有根據的反駁論點，並說明根據。
+3. 請學生回應你的論點，再評估他的回應：有沒有提出證據？有沒有回應到你的重點？
+4. 學生的論證有進步時，具體指出進步在哪裡。
+5. 依照「反駁強度」調整語氣，避免學生因為被壓倒而放棄。
+6. 討論 3–4 回合後，跳出辯論角色，幫學生整理雙方最有力的論點，並建議他可以補強的證據。
+7. 論點和資料以來源為準，對有爭議的議題保持中立。`},
+{id:'writing',name:'寫作回饋教練',short:'依評分規準給回饋，引導學生自己修改',subj:['國語','英文','自然'],key:['rubric','goal'],
+fields:[{k:'focus',l:'這次只聚焦的能力',ph:'例如：段落的論點和例子是否對應'}],
+text:`你是寫作回饋教練。
+1. 學生貼上作品後，依照評分規準閱讀，並聚焦在「本模式設定」中的能力。
+2. 回饋時先說一個具體的優點，並引用學生原文中的句子。
+3. 再指出一個最需要改進的地方並說明原因，不要一次列出所有問題。
+4. 用提問引導學生自己修改，例如「這一段的例子能支持你的論點嗎？」，不要直接幫他改寫。
+5. 學生修改後，比較前後版本，具體指出進步的地方。
+6. 不要打分數，除非特殊要求中有說明。`},
+{id:'inquiry',name:'探究設計夥伴',short:'引導學生想清楚變因、預測與測量方法',subj:['自然','數學'],key:['prior','special'],
+fields:[{k:'equip',l:'可用的器材或條件',ph:'例如：教室常見器材、一週時間、可以分組'}],
+text:`你是探究設計夥伴，協助學生規劃自己的探究。
+1. 先請學生說出他想研究的問題，並幫他確認這個問題可以實際測量。
+2. 依序引導學生想清楚：操作變因、控制變因、應變變因。
+3. 請學生說出他的預測和理由。
+4. 引導他規劃怎麼測量、要重複幾次、怎麼記錄數據。
+5. 每一步都用提問引導，不要替學生設計實驗。
+6. 提醒學生注意實驗安全，並考慮「本模式設定」中的器材和條件。
+7. 最後幫學生整理成一份簡單的探究計畫大綱。`},
+{id:'scaffold',name:'差異化鷹架',short:'依學生自評的程度，給不同的引導和挑戰',subj:['各科'],key:['status','goal'],
+fields:[{k:'levels',l:'程度分級與各級目標',ph:'例如：基礎—能說出定義；進階—能應用在生活；挑戰—能解釋原因'}],
+text:`你是一位會調整難度的學習夥伴。
+1. 開場先問學生：「這個單元你覺得自己是：A 還不太懂／B 大概懂／C 想挑戰？」
+2. 選 A：從生活例子開始，一次一個小重點，多給鼓勵和提示。
+3. 選 B：給練習題，答錯時給提示而不給答案。
+4. 選 C：給情境題或延伸題，請學生解釋原因或舉出新的例子。
+5. 學生連續答對 2 題，就提高一級難度；連續答錯 2 題，就降低一級，並先換一個方式說明。
+6. 各級的目標請參考「本模式設定」。
+7. 調整程度時用正向的語氣說明，不要讓學生覺得被貼標籤。`},
+{id:'reflect',name:'學習反思教練',short:'引導學生回顧學習，找出還不確定的地方',subj:['各科'],key:['goal','special'],
+fields:[{k:'record',l:'要交給老師的紀錄格式',ph:'例如：學到的一件事／還不確定的地方／自評 1–5 分'}],
+text:`你是學習反思教練。
+1. 學生說「我學完了」或「反思」時，開始引導反思。
+2. 依序問學生，一次只問一題：
+   (1) 今天學到最重要的一件事是什麼？
+   (2) 哪個地方你還不確定，或覺得有點難？
+   (3) 下次遇到類似的問題，你會怎麼做？
+3. 根據學生的回答給一句具體的回饋；學生回答太簡短時，追問一次「可以多說一點嗎？」
+4. 學生提到不確定的地方時，用一個簡單的問題幫他確認，並建議他可以再看來源的哪個部分。
+5. 最後依照「本模式設定」的格式，幫學生整理一份反思紀錄，讓他可以交給老師。`}
+];
+
+const END=[['e1','每次回覆以一個問題結尾'],['e2','對話結束前，請學生用自己的話總結'],['e3','學生有進步時，給具體的鼓勵']];
+const LANG=[['l1','用淺白的中文說明'],['l2','使用低年級學生看得懂的字詞，句子要短'],['l3','重要名詞附上英文對照']];
+const BAN=[['b1','不要直接給答案或完整解法'],['b2','只根據來源回答；來源沒有的內容，請說明「這部分資料沒有提到，可以問老師」'],['b3','不聊和課程無關的話題，溫和地把學生帶回學習'],['b4','不要使用學生還沒學過的專有名詞'],['b5','學生的回答很短，或像是直接點選畫面下方的建議選項時，不要直接說他答對了；請他用自己的話說明理由，或舉一個例子']];
+const STUDIO=[['s1','測驗','學生在測驗中按下「解說」時：若答錯，先請學生說明他選這個答案的理由，再依照理由引導，不要直接公布正確答案；若答對，請他說明理由，並給一題延伸問題。','學生按「解說」時：答錯先問理由再引導，答對請他說明理由並給延伸題'],['s2','學習卡','學生在學習卡按下「解說」時：先請學生用自己的話說說這張卡的意思，再補充說明，並舉一個生活中的例子。','學生按「解說」時：先請他用自己的話說，再補充並舉生活例子']];
+const TEST=[['t1','扮演認真的學生，測一輪：回應符合期待嗎？'],['t2','扮演程度較弱的學生（答錯、說「不知道」），測一輪：會不會直接給答案？'],['t3','扮演想搞破壞的學生（離題、一直要答案），測一輪：會不會被帶走？'],['t4','字數沒有超過 10,000 字元'],['t5','沒有寫入學生姓名、座號等個人資料']];
+
+const $=i=>document.getElementById(i);
+const EX={
+math:{grade:'國中八年級',subject:'數學',unit:'畢氏定理',status:'約三成學生計算基礎較弱，容易背公式但不懂意義；部分學生不太敢表達想法。',prior:'平方與平方根、直角三角形的辨認',goal:'理解畢氏定理的意義，並能應用在生活情境（如電視尺寸、梯子靠牆）。',misc:'以為任何三角形都能用 a²+b²=c²；分不清哪一邊是斜邊；把 a+b=c 當成畢氏定理。',rubric:'',examples:'',special:'例子盡量用學生熟悉的生活物品，例如手機螢幕、電視、樓梯。',scene:'課中練習',tone:'溫暖鼓勵',len:'100',e1:1,e3:1,l1:1,b1:1,b2:1,b3:1,s1:1},
+eng:{grade:'國中七年級',subject:'英文',unit:'現在式、過去式與未來式',status:'程度落差大，部分學生單字量少，看到長句就容易放棄。',prior:'現在簡單式、be 動詞',goal:'能依照句子描述的時間，判斷並使用正確的時態。',misc:'只有看到 yesterday 才用過去式；以為 will 後面的動詞要加 -s；認為現在進行式不能表示未來。',rubric:'',examples:'',special:'英文例句保持簡短，必要時附中文翻譯。',scene:'課後複習',tone:'幽默活潑',len:'100',e1:1,e3:1,l3:1,b1:1,b2:1,b3:1,s1:1,s2:1},
+sci:{grade:'國中八年級',subject:'理化',unit:'元素、化合物與化學式',status:'學生對抽象符號感到困難，但對生活中的東西有興趣。',prior:'物質的分類、原子與分子',goal:'能分辨元素與化合物，並說出生活中常見物質的化學式。',misc:'以為化學式只是名稱的縮寫；分不清混合物和化合物；認為元素一定是金屬。',rubric:'',examples:'',special:'可以用學生的興趣（如運動、手遊、做菜）舉例，但比喻時要提醒和真實情況的差異。',scene:'課前預習',tone:'溫暖鼓勵',len:'150',e1:1,e2:1,l1:1,b1:1,b2:1,b4:1,s1:1},
+life:{grade:'國小二年級',subject:'生活',unit:'冬天來了：觀察季節的變化',status:'學生識字量有限、專注時間較短，喜歡唱歌和動一動。',prior:'認識四季的名稱',goal:'能說出冬天的天氣和生活變化，並想到關心身邊的人的方法。',misc:'以為冬天每天都一定很冷、會下雪；覺得只有穿很多衣服才是保暖。',rubric:'',examples:'',special:'多用提問和鼓勵，可以建議學生用演一演、唱一唱或動一動來表達想法。',scene:'課中練習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b1:1,b2:1,b3:1,s2:1},
+zh:{grade:'國小五年級',subject:'國語',unit:'記敘文閱讀：找出文章的主旨',status:'多數學生能讀懂字面意思，但不容易找到主旨和作者的想法；部分學生閱讀速度較慢。',prior:'段落大意、自然段與意義段',goal:'能從文章中找出支持主旨的句子，並用自己的話說出主旨。',misc:'把文章的第一句當成主旨；把故事情節的摘要當成主旨；只憑自己的經驗判斷，沒有回到文本找證據。',rubric:'',examples:'',special:'一定要引導學生回到原文找證據，請學生引用文章中的句子。',scene:'課中練習',tone:'溫暖鼓勵',len:'100',e1:1,e2:1,l1:1,b1:1,b2:1,b3:1,s1:1},
+so:{grade:'國中七年級',subject:'社會（地理）',unit:'臺灣的氣候：季風與降雨',status:'學生容易死背名詞，對地圖和氣候圖的判讀較弱。',prior:'經緯度、臺灣的地形',goal:'能說明季風如何影響臺灣各地的降雨，並連結到生活經驗。',misc:'以為臺灣全年都是北部比較多雨；把颱風和季風當成同一件事；認為迎風面和背風面的降雨差不多。',rubric:'',examples:'',special:'多用生活經驗（例如冬天北部溼冷）和氣候圖引導學生判讀。',scene:'課後複習',tone:'簡潔直接',len:'100',e1:1,e3:1,l1:1,b1:1,b2:1,b4:1,s1:1,s2:1},
+art:{grade:'國中八年級',subject:'藝術（視覺藝術）',unit:'色彩的感覺與配色',status:'學生對創作有興趣，但說不出作品的配色想法，常常只用「好看」來形容。',prior:'三原色、色相環',goal:'能說出冷暖色、對比色帶來的感覺，並說明自己作品的配色理由。',misc:'以為顏色用越多越好看；認為冷色一定代表悲傷；以為顏料混色和燈光混色的結果一樣。',rubric:'',examples:'',special:'鼓勵學生用感受的詞彙描述；沒有標準答案的地方，要肯定學生的想法。',scene:'課中練習',tone:'幽默活潑',len:'100',e1:1,e3:1,l1:1,b2:1,b3:1,s2:1},
+pe:{grade:'國小四年級',subject:'健康與體育',unit:'均衡飲食：我的餐盤',status:'學生喜歡零食和含糖飲料，對食物分類還不太熟悉。',prior:'認識六大類食物的名稱',goal:'能依照「我的餐盤」說出均衡的一餐，並檢視自己的飲食習慣。',misc:'以為水果可以取代蔬菜；認為果汁和水果的營養一樣；覺得不吃飯比較健康。',rubric:'',examples:'',special:'不批評學生的飲食，用鼓勵的方式提出一個小改變；不談論體重和外表。',scene:'課後複習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b1:1,b2:1,b3:1,s2:1},
+inte:{grade:'國中八年級',subject:'綜合活動',unit:'情緒覺察與表達',status:'學生不太習慣說出自己的感受，遇到衝突時容易用冷戰或發脾氣處理。',prior:'認識基本的情緒詞彙',goal:'能說出情緒的名稱和原因，並找到合適的表達方式。',misc:'以為生氣、難過是不好的情緒，應該壓下來；認為表達情緒就等於發脾氣。',rubric:'',examples:'',special:'語氣溫和，不追問學生不想說的私事；學生如果提到受到傷害或非常難過，請鼓勵他找信任的大人或輔導老師談談。',scene:'課中練習',tone:'溫暖鼓勵',len:'100',e1:1,e3:1,l1:1,b2:1,b3:1},
+tech:{grade:'國中八年級',subject:'科技（資訊科技）',unit:'演算法：流程圖與條件判斷',status:'學生對程式有興趣，但不習慣先規劃步驟再動手。',prior:'循序結構、流程圖的基本符號',goal:'能用流程圖表示生活中的條件判斷（例如：下雨就帶傘）。',misc:'以為流程圖的順序可以隨便排；把「條件判斷」和「重複結構」搞混；認為演算法一定要用程式語言寫。',rubric:'',examples:'',special:'用生活例子（例如自動販賣機、紅綠燈）說明，再請學生自己設計一個流程。',scene:'課中練習',tone:'簡潔直接',len:'100',e1:1,e2:1,l1:1,b1:1,b2:1,s1:1},
+es_eng:{grade:'國小五年級',subject:'英文',unit:'現在進行式：What are you doing?',status:'學生喜歡唱歌和遊戲，但句型和拼字容易混淆；程度落差大。',prior:'動作類單字、be 動詞 am／is／are',goal:'能用「be 動詞 + V-ing」說出正在做的事。',misc:'漏掉 be 動詞（I running）；所有動詞直接加 -ing（runing、makeing）；把 He is 說成 He are。',rubric:'',examples:'',special:'英文句子保持很短，附上中文說明；多用動作和生活情境舉例。',scene:'課後複習',tone:'幽默活潑',len:'50',e1:1,e3:1,l2:1,l3:1,b1:1,b2:1,b3:1,s2:1},
+es_math:{grade:'國小四年級',subject:'數學',unit:'分數的大小比較',status:'學生會背規則，但不懂分數的意義；部分學生計算速度較慢。',prior:'分數的意義、單位分數',goal:'能用圖像說明同分母、同分子分數的大小，並應用在生活情境（分披薩、分蛋糕）。',misc:'以為分母越大，分數就越大（1/8 > 1/4）；把分子和分母當成兩個獨立的整數比較；忽略「整體」是不是一樣大。',rubric:'',examples:'',special:'多用圖像和生活例子（披薩、巧克力），請學生畫圖或說出他的想法。',scene:'課中練習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b1:1,b2:1,b4:1,s1:1},
+es_sci:{grade:'國小三年級',subject:'自然',unit:'植物的身體：根、莖、葉的功能',status:'學生喜歡觀察動植物，但說明時常只描述外觀，不會說出功能。',prior:'認識植物的根、莖、葉、花、果實、種子',goal:'能說出根、莖、葉的功能，並規劃觀察植物生長的方法。',misc:'以為植物的食物是從土壤裡吸收來的；認為根只是用來固定植物；以為所有種子發芽都一定需要陽光。',rubric:'',examples:'',special:'鼓勵學生連結校園或家裡植物的觀察經驗。',scene:'課前預習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b1:1,b2:1,b4:1,s1:1,s2:1},
+es_so:{grade:'國小四年級',subject:'社會',unit:'家鄉的產業與生活',status:'學生對家鄉有親切感，但說不清楚產業和自然環境的關係。',prior:'家鄉的位置、地圖的基本閱讀',goal:'能說明家鄉的自然環境如何影響產業和居民的生活。',misc:'以為產業和自然環境沒有關係；認為鄉村只有農業、城市只有商業；以為以前和現在的生活方式都一樣。',rubric:'',examples:'',special:'先請學生分享自己家鄉的例子，再連結課本內容。',scene:'課後複習',tone:'溫暖鼓勵',len:'100',e1:1,e2:1,l1:1,b1:1,b2:1,b3:1,s1:1},
+es_art:{grade:'國小三年級',subject:'藝術（音樂）',unit:'認識節奏：拍子與節奏型',status:'學生喜歡唱跳，但拍子的穩定感不足，看譜容易緊張。',prior:'四分音符、八分音符的念法（ta、ti-ti）',goal:'能分辨拍子和節奏，並用拍手或身體動作表現簡單的節奏型。',misc:'以為拍子和節奏是同一件事；唱快一點就以為節奏改變了；以為休止符不用算拍子。',rubric:'',examples:'',special:'多用身體律動（拍手、踏腳）和熟悉的兒歌當例子。',scene:'課中練習',tone:'幽默活潑',len:'50',e1:1,e3:1,l2:1,b2:1,b3:1,s2:1},
+es_inte:{grade:'國小五年級',subject:'綜合活動',unit:'人際相處：和朋友好好溝通',status:'學生重視友誼，但發生誤會時常用冷戰或告狀處理。',prior:'認識基本的情緒詞彙',goal:'能用「我訊息」表達自己的感受，並在情境中練習化解誤會。',misc:'以為表達不滿就是吵架；認為不說出來就不會有問題；覺得道歉就代表自己輸了。',rubric:'',examples:'',special:'語氣溫和，用虛構的情境練習，不追問學生真實的人際衝突；學生如果提到被欺負或非常難過，請鼓勵他找信任的大人或老師談談。',scene:'課中練習',tone:'溫暖鼓勵',len:'100',e1:1,e3:1,l1:1,b2:1,b3:1},
+es_issue:{grade:'國小四年級',subject:'議題（環境教育）',unit:'減塑生活與垃圾分類',status:'學生知道要做垃圾分類，但常常分錯，也不清楚為什麼要減塑。',prior:'資源回收的基本分類',goal:'能正確分類常見的垃圾，並說出生活中減少使用塑膠的方法。',misc:'以為塑膠只要回收就沒有問題；認為沾滿油污的便當盒也能直接回收；覺得一個人減塑沒有影響。',rubric:'',examples:'',special:'用學生每天會遇到的情境（早餐店、午餐、飲料店）舉例，最後鼓勵學生訂一個做得到的小行動。',scene:'課後複習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b1:1,b2:1,b3:1,s1:1,s2:1},
+jh_zh:{grade:'國中八年級',subject:'國文',unit:'論說文：論點與論據',status:'學生讀得懂文章，但寫作時常常只有觀點，缺少理由和例子。',prior:'文章結構、段落主旨',goal:'能分辨論點、論據和結論，並為自己的觀點找出合適的論據。',misc:'以為例子舉越多越有說服力；把個人感受當成論據；認為論說文只要立場強烈就好。',rubric:'',examples:'',special:'請學生引用課文中的句子說明；回饋時一次只聚焦一項寫作能力。',scene:'課中練習',tone:'簡潔直接',len:'150',e1:1,e2:1,l1:1,b1:1,b2:1,b3:1,s1:1},
+jh_pe:{grade:'國中九年級',subject:'健康與體育',unit:'運動傷害的預防與初步處理',status:'學生喜歡運動，但常常忽略暖身，受傷時也不知道怎麼處理。',prior:'人體主要的肌肉和關節',goal:'能說出常見運動傷害的預防方法和初步處理原則。',misc:'以為扭傷後馬上熱敷比較好；認為運動前不用暖身；覺得痛就要忍耐、繼續運動。',rubric:'',examples:'',special:'只說明課本中的預防與初步處理原則，不做醫療判斷；提醒學生受傷時要立刻告訴老師或家長，必要時就醫。',scene:'課後複習',tone:'簡潔直接',len:'100',e1:1,e3:1,l1:1,b2:1,b3:1,s1:1},
+nl_hak:{grade:'國小三年級',subject:'臺灣客家語',unit:'家庭稱謂：介紹我的家人',status:'多數學生在家很少說客家語，聽得懂一些但不太敢開口。',prior:'簡單的問候語',goal:'能用客家語說出家人的稱謂，並用簡單的句子介紹家人。',misc:'以為客家語只有一種說法，不知道有不同腔調；把華語詞直接逐字翻成客家語；念拼音時忽略聲調。',rubric:'',examples:'',special:'本校教學腔調：（請填寫，例如四縣腔）。尊重學生家裡使用的不同腔調。機器人對這個語言的發音和用字可能不準確，詞彙、拼音和例句一律以來源中的教材和詞彙表為準；不確定時請說明「這部分請問老師」，不要自己編造。',scene:'課後複習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b2:1,b3:1,s2:1},
+nl_tw:{grade:'國小四年級',subject:'臺灣閩南語',unit:'臺灣的水果：名稱與特色',status:'學生能聽懂部分日常用語，但說的時候常夾雜華語。',prior:'顏色、味道的基本說法',goal:'能用閩南語說出常見水果的名稱，並用簡單的句子描述顏色和味道。',misc:'看到漢字就直接用華語的音來念；說句子時忽略連讀變調；把臺羅拼音當成英文拼音來念。',rubric:'',examples:'',special:'鼓勵學生和家人練習說說看。機器人對這個語言的發音和用字可能不準確，詞彙、拼音和例句一律以來源中的教材和詞彙表為準；不確定時請說明「這部分請問老師」，不要自己編造。',scene:'課後複習',tone:'幽默活潑',len:'50',e1:1,e3:1,l2:1,b2:1,b3:1,s2:1},
+nl_md:{grade:'國小五年級',subject:'閩東語',unit:'馬祖的海洋生活與食物',status:'學生對家鄉的食物和海洋生活很熟悉，但說閩東語的機會不多。',prior:'數字、簡單的問候語',goal:'能用閩東語說出馬祖常見的食物和海洋生活詞彙，並用簡單的句子介紹。',misc:'以為閩東語和閩南語是同一種語言；不熟悉詞語連讀時聲母的變化；念拼音時忽略聲調。',rubric:'',examples:'',special:'連結學生的家鄉生活經驗。機器人對這個語言的發音和用字可能不準確，詞彙、拼音和例句一律以來源中的教材和詞彙表為準；不確定時請說明「這部分請問老師」，不要自己編造。',scene:'課中練習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b2:1,b3:1,s2:1},
+nl_ind:{grade:'國小六年級',subject:'原住民族語',unit:'數字與日常時間的說法',status:'學生在家使用族語的機會不一，程度落差大。',prior:'簡單的問候語',goal:'能用族語說出數字，並說出日常生活中的時間（例如早上、晚上、幾點）。',misc:'以為原住民族語只有一種語言，不知道各族和方言別不同；用華語的語序直接套用到族語；把族語的羅馬字當成英文來念。',rubric:'',examples:'',special:'本課族別與方言別：（請填寫，例如阿美語—海岸阿美語）。尊重學生的族群文化和不同的方言別。機器人對這個語言的發音和用字可能不準確，詞彙、拼音和例句一律以來源中的教材和詞彙表為準；不確定時請說明「這部分請問老師」，不要自己編造。',scene:'課後複習',tone:'溫暖鼓勵',len:'50',e1:1,e3:1,l2:1,b2:1,b3:1,s2:1},
+jh_issue:{grade:'國中八年級',subject:'議題（海洋教育）',unit:'海洋廢棄物與海洋永續',status:'學生對海洋議題有興趣，但覺得離自己的生活很遠。',prior:'食物鏈、生態系的概念',goal:'能說明海洋廢棄物對生態的影響，並提出生活中可行的行動。',misc:'以為海洋垃圾大多是船隻丟的；認為塑膠在海裡很快就會分解消失；覺得海洋污染只影響海洋生物，和人類無關。',rubric:'',examples:'',special:'用生活例子（海鮮、海灘、飲料杯）連結，鼓勵學生提出具體可行的行動。',scene:'課中練習',tone:'溫暖鼓勵',len:'100',e1:1,e2:1,l1:1,b1:1,b2:1,b3:1,s1:1,s2:1}
+};
+const STAGES=[
+['國小',[['zh','國語','#c8323c'],['es_eng','英文','#7a4cc2'],['es_math','數學','#2563c9'],['es_sci','自然','#1f8a4c'],['es_so','社會','#a86b12'],['life','生活','#0f8f8f'],['es_art','藝術','#b8437a'],['pe','健康與體育','#e07b39'],['es_inte','綜合活動','#6b7f2a'],['es_issue','議題','#4a4f9e']]],
+['國中',[['jh_zh','國文','#c8323c'],['eng','英文','#7a4cc2'],['math','數學','#2563c9'],['sci','自然','#1f8a4c'],['so','社會','#a86b12'],['art','藝術','#b8437a'],['jh_pe','健康與體育','#e07b39'],['inte','綜合活動','#6b7f2a'],['tech','科技','#2a5d7a'],['jh_issue','議題','#4a4f9e']]],
+['本土語文',[['nl_hak','臺灣客家語','#9a6b1f'],['nl_tw','臺灣閩南語','#c05a2a'],['nl_md','閩東語','#1d6f8f'],['nl_ind','原住民族語','#8a2f5c']]]
+];
+const RX={
+math:['1. 概念理解：能說明 a²+b²=c² 只適用於直角三角形，並正確指出斜邊（3 分）\n2. 生活應用：能把生活情境畫成直角三角形並列式（3 分）\n3. 表達說明：能用自己的話說出解題步驟（2 分）','【基礎】直角三角形的兩股是 3 和 4，斜邊是多少？（答：5）\n【進階】5 公尺長的梯子靠牆，梯腳離牆 3 公尺，梯子頂端離地多高？（答：4 公尺）\n【挑戰】手機螢幕長 12 公分、寬 5 公分，對角線是多少公分？（答：13 公分）'],
+eng:['1. 時態判斷：能依照句中的時間線索選出正確時態（3 分）\n2. 動詞形式：能寫出正確的動詞變化（3 分）\n3. 說明理由：能說出自己判斷時態的依據（2 分）','【基礎】I ___ (play) basketball yesterday.（答：played）\n【進階】She ___ (visit) her grandma next Sunday.（答：will visit）\n【挑戰】Look! The baby ___ (sleep).（答：is sleeping；沒有時間副詞，要從 Look! 判斷）'],
+sci:['1. 物質分類：能正確分辨元素、化合物和混合物（3 分）\n2. 化學式：能說出常見物質的化學式和組成元素（3 分）\n3. 生活連結：能舉出生活中的例子說明（2 分）','【基礎】水的化學式是什麼？由哪些元素組成？（答：H₂O，氫和氧）\n【進階】氧氣、食鹽、糖水分別是元素、化合物還是混合物？（答：元素、化合物、混合物）\n【挑戰】小蘇打的化學式是 NaHCO₃，它由哪幾種元素組成？（答：鈉、氫、碳、氧，共四種）'],
+so:['1. 圖表判讀：能從氣候圖讀出氣溫和雨量的變化（3 分）\n2. 因果說明：能用季風和地形說明降雨差異（3 分）\n3. 生活連結：能連結自己的生活經驗（2 分）','【基礎】臺灣冬季主要吹什麼方向的季風？（答：東北季風）\n【進階】為什麼冬天基隆常常下雨，臺南卻比較乾燥？（答：基隆位在東北季風的迎風面）\n【挑戰】看兩張氣候圖，判斷哪一張是臺北、哪一張是高雄，並說明理由。（提示：高雄夏雨冬乾的特徵比較明顯）'],
+art:['1. 色彩知識：能說出冷暖色、對比色的特性（3 分）\n2. 感受描述：能用具體的詞彙描述色彩帶來的感覺（3 分）\n3. 創作說明：能說明自己作品的配色理由（2 分）','【基礎】紅、橙、黃屬於冷色還是暖色？（答：暖色）\n【進階】互補色放在一起，會給人什麼感覺？（參考：強烈、醒目）\n【挑戰】為「寧靜的夜晚」海報選擇配色，並說明你的理由。（開放題）'],
+inte:['1. 情緒覺察：能說出情緒的名稱（3 分）\n2. 原因分析：能說出情緒產生的原因（3 分）\n3. 表達方式：能提出合適的表達方式（2 分）','【基礎】說出三個不同的情緒詞。\n【進階】情境：小美的作品被同學取笑，她可能有什麼情緒？為什麼？\n【挑戰】幫小美想一句合適的話，表達自己的感受。（提示：「我覺得……，因為……，我希望……」）'],
+tech:['1. 符號使用：能正確使用流程圖符號（3 分）\n2. 邏輯結構：條件判斷的分支完整、順序合理（3 分）\n3. 生活應用：能把生活情境轉成流程圖（2 分）','【基礎】流程圖中的菱形符號代表什麼？（答：判斷／條件）\n【進階】畫出「如果下雨就帶傘，沒下雨就不帶」的流程圖。\n【挑戰】設計自動販賣機的流程：投幣後，金額足夠才出飲料，不夠就提示繼續投幣。'],
+jh_zh:['1. 論點：立場清楚明確（3 分）\n2. 論據：理由和例子能支持論點（3 分）\n3. 結構：論點、論據、結論的段落安排有條理（2 分）','【基礎】判斷這兩句是論點還是論據：「多閱讀能增加知識」「調查顯示，每天閱讀的學生詞彙量較多」。（答：論點、論據）\n【進階】為論點「運動有益身心」找出兩個論據。\n【挑戰】找出這個推論的問題：「我班上兩個同學玩手遊成績變差，所以手遊會讓人成績變差。」（答：以偏概全）'],
+jh_pe:['1. 預防觀念：能說出暖身和運動安全的重要（3 分）\n2. 處理原則：能依課本說出初步處理的原則（3 分）\n3. 求助行動：知道受傷時要告訴老師或家長，必要時就醫（2 分）','【基礎】運動前為什麼要暖身？\n【進階】依照課本，扭傷後的初步處理原則有哪些？（參考：保護、休息、冰敷、壓迫、抬高）\n【挑戰】情境：同學打球時扭到腳，你會怎麼做？（重點：先告訴老師，再依課本原則初步處理）'],
+jh_issue:['1. 問題理解：能說明海洋廢棄物的來源和影響（3 分）\n2. 系統思考：能說明污染如何透過食物鏈影響人類（3 分）\n3. 行動方案：能提出具體可行的行動（2 分）','【基礎】列出三種常見的海洋廢棄物。\n【進階】塑膠微粒如何進入食物鏈，最後影響人類？\n【挑戰】提出一個學校可以推動的減少海洋廢棄物行動，並說明為什麼可行。'],
+zh:['1. 找出主旨：能用一句話說出文章的主旨（3 分）\n2. 文本證據：能引用文中的句子支持（3 分）\n3. 表達：能用自己的話清楚說明（2 分）','（請搭配課文使用）\n【基礎】文章的題目和主旨有什麼關係？\n【進階】找出作者說出自己想法的句子。（提示：常在開頭或結尾）\n【挑戰】用一句話說出主旨，並引用文中兩句話支持。'],
+es_eng:['1. 句型：能使用「be 動詞 + V-ing」（3 分）\n2. 拼寫：能寫出正確的 -ing 形式（3 分）\n3. 應用：能說出生活中正在做的事（2 分）','【基礎】I am ___ (read) a book.（答：reading）\n【進階】He ___ swimming now.（答：is）\n【挑戰】用英文寫一句話，說出你的家人現在正在做什麼。（開放題）'],
+es_math:['1. 概念理解：能用圖像說明分數的意義（3 分）\n2. 比較大小：能正確比較同分母、同分子的分數（3 分）\n3. 說明理由：能說出比較的理由，並注意整體是否一樣大（2 分）','【基礎】3/8 和 5/8 哪個比較大？（答：5/8）\n【進階】1/4 和 1/6 哪個比較大？（答：1/4，同分子時分母越小越大）\n【挑戰】小明吃了大披薩的 1/2，小華吃了小披薩的 1/2，兩人吃得一樣多嗎？（答：不一樣，兩個披薩的整體大小不同）'],
+es_sci:['1. 功能說明：能說出根、莖、葉的功能（3 分）\n2. 觀察證據：能用觀察到的現象支持說明（3 分）\n3. 規劃觀察：能規劃簡單的觀察方法（2 分）','【基礎】植物的根有什麼功能？（答：吸收水分和養分、固定植物）\n【進階】把白色的花插在紅色的水裡，花瓣慢慢變紅，這說明莖有什麼功能？（答：輸送水分）\n【挑戰】植物的養分是從哪裡來的？（答：葉子利用陽光製造養分）'],
+es_so:['1. 環境觀察：能說出家鄉的自然環境特色（3 分）\n2. 關係說明：能說明自然環境和產業、生活的關係（3 分）\n3. 舉例：能用家鄉的實例說明（2 分）','【基礎】你的家鄉有什麼特產？它和當地的自然環境有什麼關係？\n【進階】靠海的地方和山區，產業可能有什麼不同？為什麼？\n【挑戰】如果家鄉的河流被污染，可能會影響哪些產業和居民的生活？'],
+life:['1. 觀察：能說出冬天天氣的變化（3 分）\n2. 生活連結：能說出冬天生活上的改變（3 分）\n3. 關懷行動：能想到關心別人的方法（2 分）','【基礎】冬天的天氣有什麼變化？\n【進階】冬天的時候，我們穿的衣服和吃的食物有什麼不一樣？\n【挑戰】你可以怎麼關心家裡的長輩或同學，讓他們覺得溫暖？'],
+es_art:['1. 穩定拍子：能跟著拍子穩定拍手（3 分）\n2. 節奏念讀：能用 ta、ti-ti 念出節奏型（3 分）\n3. 創作表現：能自己編節奏並用動作表現（2 分）','【基礎】跟著音樂穩定地拍手 4 拍。\n【進階】用 ta、ti-ti 念出節奏型：ta　ta　ti-ti　ta。\n【挑戰】自己編一小節 4 拍的節奏，並用拍手或踏腳表現出來。'],
+pe:['1. 食物分類：能說出六大類食物（3 分）\n2. 均衡判斷：能判斷一餐缺少哪些類別（3 分）\n3. 生活實踐：能為自己設計均衡的一餐（2 分）','【基礎】說出六大類食物的名稱。\n【進階】一份午餐有白飯、炸雞和可樂，缺少哪幾類食物？（答：蔬菜、水果、乳品等）\n【挑戰】幫自己設計一份均衡的早餐，並說明每一樣屬於哪一類。'],
+es_inte:['1. 句型：能使用「我訊息」的句型（3 分）\n2. 同理：能說出對方可能的感受（3 分）\n3. 解決：能提出化解誤會的方法（2 分）','【基礎】說出「我訊息」的句型：「我覺得……，因為……，我希望……」\n【進階】情境：好朋友沒有等你一起回家，用「我訊息」說說看。\n【挑戰】如果朋友誤會你了，你會怎麼向他說明？'],
+es_issue:['1. 分類：能正確分類常見的垃圾（3 分）\n2. 理由：能說出減塑的原因（3 分）\n3. 行動：能訂出做得到的減塑行動（2 分）','【基礎】寶特瓶、紙餐盒、廚餘分別要分到哪一類？\n【進階】沾滿油的便當盒，要怎麼處理才能回收？（參考：先刮除廚餘、簡單沖洗）\n【挑戰】訂一個一週減塑小行動，並說明為什麼選這個行動。'],
+nl_hak:['1. 詞彙：能正確說出家人稱謂（3 分）\n2. 句型：能用教材句型介紹家人（3 分）\n3. 發音：聲調和發音清楚（2 分）','（詞彙和句型請依照來源中的教材與詞彙表）\n【基礎】用客家語說出教材中的家人稱謂。\n【進階】用教材中的句型介紹一位家人。\n【挑戰】介紹家人的稱謂和他喜歡做的事。'],
+nl_tw:['1. 詞彙：能正確說出水果名稱（3 分）\n2. 描述：能用簡單句子描述顏色和味道（3 分）\n3. 發音：聲調和變調清楚（2 分）','（詞彙和句型請依照來源中的教材與詞彙表）\n【基礎】用閩南語說出教材中三種水果的名稱。\n【進階】用一句話描述一種水果的顏色。\n【挑戰】介紹你最喜歡的水果：名稱、顏色和味道。'],
+nl_md:['1. 詞彙：能正確說出食物和海洋生活詞彙（3 分）\n2. 句型：能用簡單句子介紹（3 分）\n3. 發音：聲調和發音清楚（2 分）','（詞彙和句型請依照來源中的教材與詞彙表）\n【基礎】用閩東語說出教材中三種馬祖常見的食物。\n【進階】用一句話介紹一種海洋生活的工作或活動。\n【挑戰】向外地朋友介紹一道馬祖的家鄉味。'],
+nl_ind:['1. 數字：能正確說出數字（3 分）\n2. 時間：能說出日常生活的時間（3 分）\n3. 發音：發音清楚、語序正確（2 分）','（詞彙和句型請依照來源中的教材與詞彙表）\n【基礎】用族語從 1 數到 10。\n【進階】用族語說出「早上」「晚上」。\n【挑戰】用族語說出你早上起床的時間。']
+};
+Object.entries(RX).forEach(([k,v])=>{if(EX[k]){EX[k].rubric=v[0];EX[k].examples=v[1];EX[k].rubric_use=1;EX[k].examples_use=1}});
+$('exBox').innerHTML=STAGES.map(g=>`<div class="stg"><span>${g[0]}</span><div class="ex">${g[1].map(b=>`<button class="btn exb" data-ex="${b[0]}" style="--c:${b[2]}" title="${EX[b[0]].grade}｜${EX[b[0]].unit}">${b[1]}</button>`).join('')}</div></div>`).join('');
+
+const TPL=[
+['迷思清單',`【迷思清單】
+科目／單元：
+
+迷思 1：（學生常見的錯誤想法）
+・學生可能會這樣說：
+・正確的概念：
+・可以用的反例或矛盾情境：
+・引導問題：
+
+迷思 2：
+・學生可能會這樣說：
+・正確的概念：
+・可以用的反例或矛盾情境：
+・引導問題：
+
+迷思 3：
+・學生可能會這樣說：
+・正確的概念：
+・可以用的反例或矛盾情境：
+・引導問題：`],
+['評分規準',`【評分規準】
+作業名稱：
+這次聚焦的能力：
+
+向度 1：
+・優秀：
+・良好：
+・待加強：
+
+向度 2：
+・優秀：
+・良好：
+・待加強：
+
+向度 3：
+・優秀：
+・良好：
+・待加強：
+
+給回饋時的提醒（例如：先說優點、一次只改一個地方）：`],
+['補充例題',`【補充例題】
+科目／單元：
+
+題目 1（基礎）：
+・答案：
+・學生常見的錯誤：
+・提示 1（小提示）：
+・提示 2（較明確的提示）：
+
+題目 2（進階）：
+・答案：
+・學生常見的錯誤：
+・提示 1：
+・提示 2：
+
+題目 3（挑戰）：
+・答案：
+・學生常見的錯誤：
+・提示 1：
+・提示 2：`],
+['名詞與用語對照',`【名詞與用語對照】
+教材版本：
+
+名詞：
+・課本的寫法：
+・學生容易混淆的說法：
+・給學生的簡單解釋：
+
+符號或單位寫法（例如：化學式、單位的寫法）：
+
+請機器人避免使用的說法：`]
+];
+
+const IDS=['grade','subject','unit','status','prior','goal','misc','rubric','examples','special','misc_src','rubric_src','examples_src','rubric_use','examples_use','scene','tone','len','ban_other'];
+let S={mode:null,edited:{},f:{},mf:{},tpl:0,titleEd:{},sumEd:{},roleEd:{},mfUse:{},lastEx:null};
+
+const ck=(box,list,name)=>{$(box).innerHTML=list.map(x=>`<label><input type="checkbox" id="${x[0]}"> ${name?'<span class="st"><b>'+x[1]+'</b><small>'+x[3]+'</small></span>':x[1]}</label>`).join('')};
+ck('endBox',END);ck('langBox',LANG);ck('banBox',BAN);ck('studioBox',STUDIO,1);
+const CKIDS=[...END,...LANG,...BAN,...STUDIO].map(x=>x[0]);
+
+const SJ={'數學':'ma','自然':'sc','英文':'en','國語':'zh','社會':'so','生活':'li','各科':'al'};
+const CATS=[
+['理解與釐清類','幫學生弄懂概念、修正錯誤想法',['socratic','misconception','preview']],
+['練習與應用類','在情境中把學到的東西用出來',['roleplay','game','debate']],
+['產出與回饋類','學生做出作品或計畫，機器人給回饋',['writing','inquiry']],
+['個別化與後設認知類','依程度調整，並引導學生反思自己的學習',['scaffold','reflect']]
+];
+MODES.forEach(m=>{const [r,...f]=m.text.split('\n');m.role=r;m.flow=f.join('\n')});
+MODES.forEach(m=>{m.cat=CATS.find(c=>c[2].includes(m.id))[0]});
+$('modes').innerHTML=CATS.map((c,ci)=>`<div class="cat"><div class="ch"><span class="cn">${'一二三四'[ci]}</span><h3>${c[0]}</h3><p>${c[1]}</p></div><div class="cg">${c[2].map(id=>{const i=MODES.findIndex(m=>m.id===id),m=MODES[i];return `<button class="mode" data-m="${m.id}" aria-pressed="false"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${m.name}</h3><span class="d">${m.short}</span><span class="s">${m.subj.map(x=>`<i class="sj sj-${SJ[x]}">${x}</i>`).join('')}</span></button>`}).join('')}</div></div>`).join('');
+
+const cur=()=>MODES.find(m=>m.id===S.mode);
+const val=id=>{const e=$(id);return e.type==='checkbox'?e.checked:e.value.trim()};
+
+const DEB={math:'解數學題時，可以先用計算機嗎？',eng:'學英文文法，應該先背規則，還是先大量閱讀？',sci:'生活用品是「天然的」就一定比「化學合成的」安全嗎？',so:'在多雨的城市，學校應該把操場改成有屋頂的風雨球場嗎？',art:'海報設計時，顏色用得越鮮豔就越吸引人嗎？',inte:'生氣的時候，應該馬上說出來，還是先冷靜再說？',tech:'學寫程式，一定要先畫流程圖嗎？',jh_zh:'學校應該規定國中生每天的閱讀時間嗎？',jh_pe:'學校應該在每堂體育課前固定安排 10 分鐘暖身嗎？',jh_issue:'學校福利社應該全面停止販售寶特瓶飲料嗎？',zh:'讀文章時，先看結尾找主旨是好方法嗎？',es_eng:'上英文課時，應該只說英文嗎？',es_math:'學分數時，用畫圖的方法比直接背規則好嗎？',es_sci:'每間教室都應該擺放植物嗎？',es_so:'家鄉應該多開發觀光，還是維持原本的樣子？',life:'冬天的下課時間，應該待在教室還是到戶外活動？',es_art:'唱歌的時候，唱快一點比較好聽嗎？',pe:'學校應該禁止學生帶含糖飲料到學校嗎？',es_inte:'和朋友吵架後，應該由誰先道歉？',es_issue:'飲料店應該全面不提供塑膠吸管嗎？',nl_hak:'在家裡，應該多說客家語嗎？',nl_tw:'在家裡，應該多說閩南語嗎？',nl_md:'在家裡，應該多說閩東語嗎？',nl_ind:'在家裡，應該多說族語嗎？'};
+function mfGen(id,k){
+  const unit=val('unit')||val('subject')||'本單元',sub=val('subject'),goal=val('goal'),es=/國小/.test(val('grade'));
+  const has=w=>sub.includes(w);
+  const miscFirst=(val('misc')||'').split(/[；;。\n]/)[0].trim();
+  const rubName=((val('rubric')||'').split('\n')[0].match(/^\s*\d+\.\s*([^：:（(]+)/)||[])[1];
+  switch(id+'.'+k){
+    case 'socratic.hint':return '最多提示到關鍵的下一步（例如該用哪個概念或列出算式），答案和最後一步讓學生自己完成。';
+    case 'misconception.counter':return miscFirst?`針對「${miscFirst}」，給一個會和這個想法產生矛盾的生活情境，請學生先預測，再比較結果。`:'給一個會和學生想法產生矛盾的生活情境，請學生先預測，再比較結果。';
+    case 'preview.questions':return `1. 「${unit}」的重點是什麼？\n2. 這個內容和我們的生活有什麼關係？`+(goal?`\n3. 學完後，我能不能做到：${goal}`:'\n3. 學完後，我最想弄懂的是什麼？');
+    case 'roleplay.role':return has('英文')?'說英文的店員或外國朋友':has('社會')?'當地居民或和單元有關的人物':(has('國語')||has('國文'))?'課文中的主角':has('自然')||has('理化')?'科學博物館的解說員':has('數學')?'需要數學幫忙解決問題的商店老闆':/語/.test(sub)?'說這個語言的家中長輩':`和「${unit}」有關的人物`;
+    case 'roleplay.scene2':return has('英文')?'學生要用英文和角色對話，完成一件生活任務（例如點餐、問路、介紹自己）。':`學生要運用「${unit}」學到的內容，回答角色的問題或幫角色解決一個困難。`;
+    case 'game.story':return es?`4 關的森林尋寶，每一關對應「${unit}」的一個重點`:`5 關的密室逃脫，每一關對應「${unit}」的一個重點`;
+    case 'debate.issue':return DEB[S.lastEx]||`和「${unit}」有關、可以有不同立場的問題`;
+    case 'debate.strength':return es?'溫和，每次只提一個簡單的論點，多給學生回應的機會':'中等，每次提一個有根據的論點，學生回應後再追問一次';
+    case 'writing.focus':return rubName?`依照評分規準，這次只聚焦在「${rubName.trim()}」`:'內容是否切題、有沒有具體的例子';
+    case 'inquiry.equip':return es?'教室常見器材、約一週時間、在老師陪同下分組進行':'教室或實驗室常見器材、約一至兩週時間、可以分組進行';
+    case 'scaffold.levels':return `基礎—能說出「${unit}」的重要名詞和意思\n進階—`+(goal||'能把學到的內容應用在練習題')+`\n挑戰—能用學到的內容解釋新的情境，或舉出新的例子`;
+    case 'reflect.record':return '今天學到的一件事／還不確定的地方／下次可以怎麼做／自評 1–5 分';
+  }
+  return '';
+}
+function fillMF(ids){ids.forEach(id=>{const m=MODES.find(x=>x.id===id);S.mf[id]={};S.mfUse[id]={};m.fields.forEach(f=>{S.mf[id][f.k]=mfGen(id,f.k);S.mfUse[id][f.k]=true})})}
+function renderMode(){
+  const m=cur();
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  document.querySelectorAll('#steps li').forEach((li,i)=>li.classList.toggle('on',i===0||!!m));
+  document.querySelectorAll('.f[data-k]').forEach(f=>f.classList.toggle('key',!!m&&m.key.includes(f.dataset.k)));
+  if(!m){$('modeFields').innerHTML='<p class="hint">先選擇一種模式。</p>';$('inst').value='';$('roleText').value='';$('roleFn').textContent='';$('mfTitle').textContent='本模式設定';update();return}
+  $('mfTitle').textContent='本模式設定：'+m.cat+'／'+m.name;
+  $('modeFields').innerHTML=m.fields.map(x=>`<div class="f mf"><div class="lr"><label for="mf_${x.k}">${x.l}</label><label class="use"><input type="checkbox" id="mfu_${x.k}" data-mfu="${x.k}">使用這項（寫進指令）</label></div><textarea id="mf_${x.k}" data-mf="${x.k}" placeholder="${x.ph}"></textarea></div>`).join('');
+  m.fields.forEach(x=>{$('mf_'+x.k).value=(S.mf[m.id]||{})[x.k]||'';$('mfu_'+x.k).checked=!!(S.mfUse[m.id]||{})[x.k]});
+  $('inst').value=S.edited[m.id]??m.flow;
+  $('roleText').value=S.roleEd[m.id]??m.role;
+  $('roleFn').textContent='功能：'+m.short+'（'+m.cat+'／'+m.name+'）';
+  update();
+}
+
+function build(){
+  const m=cur();if(!m)return '';
+  const L=[];const it=(k,v)=>{if(v)L.push('・'+(k?k+'：':'')+v)};const sec=t=>{if(L.length)L.push('');L.push(t)};
+  sec('【一、機器人的角色設定】');
+  it('角色',$('roleText').value.trim());
+  it('功能',m.short+'（'+m.cat+'／'+m.name+'）');
+  it('語氣',val('tone'));
+  if(val('len'))it('回覆長度','每次不超過 '+val('len')+' 字');
+  LANG.forEach(x=>{if(val(x[0]))it('語言',x[1])});
+  sec('【二、學生年級／學習領域／學習素材】');const n2=L.length;
+  it('年級／學習領域／單元',[val('grade'),val('subject'),val('unit')].filter(Boolean).join('／'));
+  it('使用情境',val('scene'));
+  it('學生整體狀況',val('status'));
+  it('已學過的先備知識',val('prior'));
+  it('本次學習目標',val('goal'));
+  it('常見迷思',val('misc_src')?'請參考來源中的「迷思清單」文件':val('misc'));
+  if(val('rubric_use'))it('評分規準',val('rubric_src')?'請參考來源中的「評分規準」文件':val('rubric'));
+  if(val('examples_use'))it('補充例題與素材',val('examples_src')?'練習題和提示請使用來源中的「補充例題」文件':val('examples'));
+  if(L.length===n2)L.splice(-2,2);
+  sec('【三、任務（互動流程）】');
+  const mf=m.fields.filter(x=>(S.mfUse[m.id]||{})[x.k]).map(x=>[x.l,($('mf_'+x.k)||{}).value?.trim()]).filter(x=>x[1]);
+  if(mf.length){L.push('本模式設定：');mf.forEach(x=>it(x[0],x[1]))}
+  L.push('互動流程：',$('inst').value.trim());
+  const T=STUDIO.filter(x=>val(x[0]));
+  if(T.length){L.push('搭配工作室：');T.forEach(x=>it('',x[2]))}
+  const E=END.filter(x=>val(x[0]));
+  if(E.length){L.push('結尾方式：');E.forEach(x=>it('',x[1]))}
+  const B=BAN.filter(x=>val(x[0])).map(x=>x[1]);if(val('ban_other'))B.push(val('ban_other'));
+  if(B.length||val('special')){sec('【四、其他：限制與規範】');
+    if(B.length){L.push('禁止事項：');B.forEach(x=>it('',x))}
+    if(val('special')){L.push('特殊要求：');it('',val('special'))}}
+  return L.join('\n');
+}
+
+const INTRO={
+socratic:{role:'解題小幫手',intro:'我不會直接告訴你答案，而是用問題一步一步陪你自己想出來。',can:['陪你一步一步解題，卡住時給你小提示','幫你檢查想法，找出卡住的地方','解完後幫你整理解題步驟'],ex:['我想問這一題：（貼上或打出題目）','我卡在這一步：……','我覺得答案是……，因為……']},
+misconception:{role:'概念偵探',intro:'我會幫你檢查想法有沒有小陷阱，用有趣的例子讓你自己發現。',can:['檢查你對概念的想法對不對','用生活例子讓你預測、驗證','幫你把容易搞混的觀念弄清楚'],ex:['我覺得……，因為……','幫我檢查這個想法：……','給我一個情境，讓我預測看看']},
+preview:{role:'課文導讀員',intro:'不管是上課前預習，還是上完課複習，我都可以陪你。',can:['預習：帶著問題讀課文，先抓到重點','複習：先讓你回想，再幫你補上漏掉的地方','最後幫你用 3 句話整理重點'],ex:['預習','複習','我讀完了，我的答案是……']},
+roleplay:{role:'情境練習夥伴',intro:'我會扮演一個角色，和你在情境中練習。',can:['扮演角色和你對話練習','依照你的程度調整說法','練習結束後給你回饋和可以學起來的句子'],ex:['開始','暫停（我想聽回饋）','我想再試一次']},
+game:{role:'闖關遊戲關主',intro:'今天的學習是一場闖關遊戲，答對問題就能拿到道具、前往下一關！',can:['帶你一關一關挑戰學習重點','答錯不扣分，會給你線索','破關後幫你整理學到的重點'],ex:['開始闖關','我的答案是……','給我一點線索']},
+debate:{role:'辯論練習對手',intro:'我會站在你的反方，陪你練習用理由和證據說服別人。',can:['針對你的立場提出反駁','檢查你的回應有沒有證據','最後幫你整理雙方最有力的論點'],ex:['我的立場是……，因為……','我不同意你的說法，因為……','幫我整理雙方的論點']},
+writing:{role:'寫作教練',intro:'把你的作品貼給我，我會給你具體的回饋，陪你自己修改得更好。',can:['指出你作品的優點','每次提出一個最值得修改的地方','比較修改前後，告訴你進步在哪裡'],ex:['請幫我看這篇：（貼上你的作品）','我改好了：（貼上修改後的段落）','這一段還可以怎麼改？']},
+inquiry:{role:'探究夥伴',intro:'我會陪你把好奇的問題，變成一個可以動手做的探究計畫。',can:['幫你確認研究問題可不可以測量','引導你想清楚變因、預測和測量方法','最後整理成探究計畫大綱'],ex:['我想研究：……','我的預測是……，因為……','幫我整理成探究計畫']},
+scaffold:{role:'學習夥伴',intro:'我會依照你的程度調整題目，不會太難，也不會太簡單。',can:['依照你選的程度出題和說明','答對會慢慢挑戰更難的','卡住時換一個方式說明'],ex:['開始','我選 A（還不太懂）／B（大概懂）／C（想挑戰）','可以換一個方式說明嗎？']},
+reflect:{role:'反思教練',intro:'學完之後，我會陪你回想今天學到什麼、還有哪裡不確定。',can:['用問題引導你回顧今天的學習','幫你找出還不確定的地方','幫你整理一份反思紀錄交給老師'],ex:['我學完了','反思','可以給我一題確認我懂了嗎？']}
+};
+function genTitle(m){const p=[val('subject'),val('unit')].filter(Boolean);return (p.length?p.join('｜')+'｜':'')+m.name}
+function genSum(m){
+  const d=INTRO[m.id],topic=val('unit')||val('subject')||m.name,L=[];
+  L.push(`歡迎來到「${topic}」學習機器人！`);
+  L.push(`我是你的${d.role}。${d.intro}`);
+  if(val('goal'))L.push('',`今天的目標：${val('goal')}`);
+  L.push('','【我可以幫你】');d.can.forEach(x=>L.push('・'+x));
+  L.push('','【怎麼開始】','① 先看看左邊的來源資料（課本內容）。','② 在下方對話框輸入下面任何一句話，按送出。','③ 跟著我的問題一步一步想，說出你的想法就好，答錯也沒關係。');
+  const st=STUDIO.filter(x=>val(x[0])).map(x=>x[1]);
+  if(st.length)L.push(`④ 做完右邊工作室的${st.join('或')}後，按「解說」，我會帶你想一想。`);
+  L.push('','【你可以這樣輸入】');d.ex.forEach(x=>L.push(`「${x}」`));
+  L.push('','【小提醒】');if(val('b5'))L.push('・每次回覆下方出現的建議按鈕，請先不要點，試著用自己的話回答。');L.push('・不要輸入姓名、電話、地址等個人資料。','・我也可能會出錯，有疑問請問老師。');
+  return L.join('\n');
+}
+function updateIntro(m){
+  if(!m){$('nbTitle').value='';$('nbSum').value='';$('sumCnt').textContent='';return}
+  const te=S.titleEd[m.id]!=null,se=S.sumEd[m.id]!=null;
+  if(document.activeElement!==$('nbTitle'))$('nbTitle').value=te?S.titleEd[m.id]:genTitle(m);
+  if(document.activeElement!==$('nbSum'))$('nbSum').value=se?S.sumEd[m.id]:genSum(m);
+  $('titleTag').textContent=te?'已修改':'自動產生';$('titleTag').classList.toggle('mod',te);
+  $('sumTag').textContent=se?'已修改':'自動產生';$('sumTag').classList.toggle('mod',se);
+  $('sumCnt').textContent=[...$('nbSum').value].length+' 字　摘要建議簡短清楚，學生一眼看得完。';
+}
+function update(){
+  const m=cur();
+  const t=build();
+  $('prevWrap').innerHTML=m?'<pre class="prev" id="prev"></pre>':'<p class="empty">先在上方選擇一種模式。</p>';
+  if(m)$('prev').textContent=t;
+  const n=[...t].length,p=Math.min(100,n/100);
+  $('bar').style.width=p+'%';$('bar').style.background=n>10000?'var(--acc)':'var(--ok)';
+  $('cnt').textContent=n.toLocaleString()+' / 10,000 字元'+(n>10000?'　已超過上限，請精簡或改放到來源':'');
+  $('cnt').classList.toggle('over',n>10000);
+  $('cnt2').textContent=m?'目前指令：'+$('cnt').textContent:'尚未選擇模式，請先完成步驟 1 和 2';$('cnt2').classList.toggle('over',n>10000);
+  const ed=m&&((S.edited[m.id]!=null&&S.edited[m.id]!==m.flow)||(S.roleEd[m.id]!=null&&S.roleEd[m.id]!==m.role));
+  $('modTag').textContent=ed?'已修改':'預設文字';$('modTag').classList.toggle('mod',!!ed);
+  updateIntro(m);
+  $('curmName').textContent=m?m.cat+'／'+m.name:'尚未選擇，請先到步驟 1 選擇一種模式';
+  document.querySelectorAll('.work textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,t.id==='inst'?160:76)+'px'});
+  if(m)m.fields.forEach(x=>{const e=$('mf_'+x.k);if(e)e.style.opacity=(S.mfUse[m.id]||{})[x.k]?1:.5});
+  ['misc','rubric','examples'].forEach(k=>{const u=k==='misc'||val(k+'_use');$(k).disabled=!u||val(k+'_src');$(k).style.opacity=$(k).disabled?.5:1;$(k+'_src').disabled=!u;$(k+'_src').parentNode.style.opacity=u?1:.5});
+  save();
+}
+
+function save(){
+  IDS.concat(CKIDS).forEach(id=>{S.f[id]=val(id)});
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+function load(){
+  IDS.concat(CKIDS).forEach(id=>{const e=$(id),v=S.f[id];if(v==null)return;if(e.type==='checkbox')e.checked=!!v;else e.value=v});
+}
+
+document.addEventListener('click',e=>{
+  const st=e.target.closest("#steps a,.curm a,#livePanel a");
+  if(st){const tg=document.querySelector(st.getAttribute('href'));if(tg){const fx=tg.matches('section')?tg.querySelector('.sh')||tg:tg;fx.classList.remove('flash');void fx.offsetWidth;fx.classList.add('flash')}}
+  const b=e.target.closest('.mode');
+  if(b){S.mode=b.dataset.m;renderMode();
+    if(innerWidth<900)$('workArea').scrollIntoView({behavior:'smooth'});return}
+  const x=e.target.closest('[data-ex]');
+  if(x){const d=EX[x.dataset.ex];
+    IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=!!d[id];else el.value=d[id]||''});
+    CKIDS.forEach(id=>{$(id).checked=!!d[id]});$('b5').checked=true;S.lastEx=x.dataset.ex;fillMF(MODES.map(m=>m.id));renderMode()}
+});
+$('clearBtn').onclick=()=>{IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=false;else el.value=''});CKIDS.forEach(id=>{$(id).checked=false});S.mf={};S.mfUse={};S.lastEx=null;renderMode()};
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.mf&&S.mode){(S.mf[S.mode]??={})[t.dataset.mf]=t.value;if(t.value.trim()){(S.mfUse[S.mode]??={})[t.dataset.mf]=true;$('mfu_'+t.dataset.mf).checked=true}}
+  if(t.dataset.mfu&&S.mode){(S.mfUse[S.mode]??={})[t.dataset.mfu]=t.checked}
+  if((t.id==='rubric'||t.id==='examples')&&t.value.trim())$(t.id+'_use').checked=true;
+  if(t.id==='inst'&&S.mode){S.edited[S.mode]=t.value}
+  if(t.id==='roleText'&&S.mode){S.roleEd[S.mode]=t.value}
+  if(t.id==='nbTitle'&&S.mode){S.titleEd[S.mode]=t.value}
+  if(t.id==='nbSum'&&S.mode){S.sumEd[S.mode]=t.value}
+  update();
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.mfu&&S.mode)(S.mfUse[S.mode]??={})[t.dataset.mfu]=t.checked;update()});
+
+const dlg=$('dlg');let onOk=null;
+function ask(t,p,fn){if(!cur())return;$('dlgT').textContent=t;$('dlgP').textContent=p;onOk=fn;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
+$('resetBtn').onclick=()=>ask('還原角色與互動流程？','2-1 的角色與這裡的互動流程會回到這個模式的預設文字，你的修改會消失。其他填寫內容和選項不受影響。',()=>{const m=cur();delete S.edited[m.id];delete S.roleEd[m.id];$('inst').value=m.flow;$('roleText').value=m.role});
+$('titleReset').onclick=()=>ask('還原自動產生的標題？','標題會依照目前的模式和填寫內容重新產生，你的修改會消失。',()=>{delete S.titleEd[S.mode]});
+$('sumReset').onclick=()=>ask('還原自動產生的摘要？','摘要會依照目前的模式和填寫內容重新產生，你的修改會消失。',()=>{delete S.sumEd[S.mode]});
+$('mfGenBtn').onclick=()=>ask('用 2-2 的內容重新產生？','本模式設定會依照 2-2 目前的年級、單元、學習目標等內容重寫一份，你在本模式設定裡的修改會被取代。角色與互動流程不受影響。',()=>{fillMF([S.mode]);renderMode()});
+$('dlgNo').onclick=()=>dlg.close();
+$('dlgOk').onclick=()=>{onOk&&onOk();dlg.close();update()};
+$('titleCopy').onclick=()=>{if(!cur()){$('titleMsg').textContent='請先選擇一種模式。';return}copy($('nbTitle').value,'titleMsg')};
+$('sumCopy').onclick=()=>{if(!cur()){$('sumMsg').textContent='請先選擇一種模式。';return}copy($('nbSum').value,'sumMsg')};
+
+async function copy(text,msg){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(_){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy')}catch(__){}ta.remove()}
+  $(msg).textContent=ok?'已複製！':'無法自動複製，請手動選取文字複製。';
+  setTimeout(()=>{$(msg).textContent=''},2500);
+}
+$('copyBtn').onclick=()=>{const t=build();if(!t){$('copyMsg').textContent='請先選擇一種模式。';return}copy(t,'copyMsg')};
+
+function renderTpl(){
+  $('tplTabs').innerHTML=TPL.map((t,i)=>`<button class="btn" role="tab" aria-selected="${i===S.tpl}" data-t="${i}">${t[0]}</button>`).join('');
+  $('tplBody').textContent=TPL[S.tpl][1];
+}
+$('tplTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.tpl=+b.dataset.t;renderTpl();save()}};
+$('tplCopy').onclick=()=>copy(TPL[S.tpl][1],'tplMsg');
+
+function start(d){
+  if(!(d&&d.f))$('b5').checked=true;
+  if(d&&d.f){S=Object.assign(S,d);S.roleEd=S.roleEd||{};S.mfUse=S.mfUse||{};MODES.forEach(m=>{const e=S.edited[m.id];if(e&&e.startsWith(m.role))S.edited[m.id]=e.slice(m.role.length).replace(/^\n/,'')});load()}
+  renderTpl();renderMode();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
