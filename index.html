@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>學習機器人指令產生器</title>
-<meta name="claude:search" content="給教師使用的 NotebookLM（Gemini Notebook）設定對話指令產生器。老師先從十種學習機器人模式中選一種，填寫教師填寫區、勾選語氣、回覆長度、禁止事項和搭配的工作室功能，即時組出完整指令並一鍵複製。附數學、英文、自然、生活四份範例，以及迷思清單、評分規準、補充例題等來源文件範本。類似提示詞模板產生器或表單式指令建構工具。">
+<meta name="claude:search" content="給教師使用的 NotebookLM（Gemini Notebook）設定對話指令產生器。老師先從十種學習機器人模式中選一種，再填寫角色設定、學生與學習素材、任務流程和限制規範，即時組出完整指令並一鍵複製，還能產生學生看到的筆記本標題和摘要。附國小、國中和本土語文共 24 份範例。類似提示詞模板產生器或表單式指令建構工具。">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Geist:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,21 +31,36 @@ header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
 .ttl{display:flex;align-items:center;gap:16px}
 .logo{width:clamp(48px,7vw,64px);height:auto;flex:none}
 header p{color:#b9bdc3;max-width:none;margin:12px 0 0;font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:24px;padding:0;list-style:none}
-.steps li{background:#1d1f22;border:1px solid #2e3135;border-radius:12px}
-.steps a{display:flex;flex-direction:column;gap:8px;padding:14px 16px;color:inherit;text-decoration:none;height:100%}
-.steps a:hover{background:#26292d;border-radius:12px}
-.steps .t{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#fff}
-.steps b{font-family:Geist,sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#3a3d42;color:#fff;font-size:15px;flex:none}
-.steps li.on b{background:var(--acc)}
-.steps em{font-style:normal;font-weight:500;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);padding:0 5px;border-radius:5px}
-.steps li:nth-child(1){--c:#7cc4ff}.steps li:nth-child(2){--c:#6fdcb0}.steps li:nth-child(3){--c:#ffa3c7}.steps li:nth-child(4){--c:#c9b3ff}
-.steps li b,.steps li.on b{background:var(--c);color:#121314}
-.steps li{border-top:3px solid var(--c)}
-.steps .x{font-size:14px;line-height:1.6;color:#b9bdc3}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:26px;padding:0;list-style:none}
+.steps li{--c:#ff9a56;background:var(--c);color:#121314;border-radius:12px}
+.steps li:nth-child(2){--c:#ffd84d}.steps li:nth-child(3){--c:#bfe35a}.steps li:nth-child(4){--c:#62d9e6}
+.steps a{display:flex;flex-direction:column;gap:10px;padding:18px 20px;color:inherit;text-decoration:none;height:100%;border-radius:12px}
+.steps a:hover{background:color-mix(in srgb,var(--c) 70%,#fff)}
+.steps a:focus-visible{outline-color:#121314;outline-offset:-5px}
+.steps .t{display:flex;align-items:center;gap:12px;font-size:23px;line-height:1.25;font-weight:700}
+.steps b{font-family:Geist,sans-serif;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#121314;color:var(--c);font-size:24px;flex:none}
+.steps em{font-style:normal;font-weight:700;display:inline-block;line-height:1.4;background:rgba(255,255,255,.7);border-bottom:4px solid #121314;padding:0 4px;margin:0 2px}
+.steps .x{font-size:16px;line-height:2}
+@media(min-width:1080px){.steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps li{--a:26px;margin-inline-end:-16px;border-radius:0;clip-path:polygon(0 0,calc(100% - var(--a)) 0,100% 50%,calc(100% - var(--a)) 100%,0 100%,var(--a) 50%)}
+.steps li:first-child{clip-path:polygon(0 0,calc(100% - var(--a)) 0,100% 50%,calc(100% - var(--a)) 100%,0 100%)}
+.steps li:last-child{margin-inline-end:0}
+.steps a{border-radius:0;padding:20px 34px 20px 44px}.steps li:first-child a{padding-inline-start:24px}}
+</style>
+<style>
+.unilogo{display:inline-block;flex:none;background:#fff url(data:image/webp;base64,UklGRtYfAABXRUJQVlA4IMofAAAQigCdASpMAfQAPj0ci0OiIaEWywzIIAPEpu4XHOAB8AH6AarqWf6LsDNK+B/r/7gf273hq4/dv7N+zP7l7n/9l2I9G/6rz2/KP1D/jf2z/K/ud8zP8R/vfYv+n/+X7gf8X/mX/R/vv+h9sX1SfuB6g/2p/bn3hv9/6pf7l/vPyA+Qf+gf5z/89iL6JXm4/9P9z/hz/bD9mv+d7u//c7P/pL+uvZZ/u/Dfyl+7v3n9w+TFEX+VfkD995+eCe8l/qf+Q4PURTx2B1//h8DX/YejEacdL39SU1uv+7LN9InxvW+IYHXExN8z2EVwatFJXi25nBx8bMl0GtC2mrH2/Bs82zsFH/usgO9OE4WY2hAdRzVdGSwd9+uohYZSKVGEMRhFJYuhIMpPYebZ60R/wfwIgOXNPSGeFhVFv27djXPH172nRvsl46iLA2BuHKymIWQ2DuPqSMfBs8j0SZdUvkJnyz1LRLam8sK8kIRCK/mW+J+1a9VT83T5aI9r3yBLb3CAN7jY8aPzzc20qesvBccdi2GNQuUwoAlDxFZi0P9eOJ+x52K6oqHatzvFd1uII5BKHH75PiyucelaOu3ZBMn0do2YClYayojzJX8qkRVHAOHjNgqG7MJgOGzfjVyWmn/CBYS60JvykHCZGo/uiIPbE4HB8zjqV/JGJQO3/DLWnUJXl586TDad9TiHSRsHC2Yifq8QuRo7MeRtYQoKgCI7rEa+4sJ9DmaaptSNfSjdEmjPTGbvR0pdVtdrwn3b3X5A7w+86IWnDoFdjoH3ubUz9PPNu3+to/H+drbAkJb+AMHY4wpq8W1paKUo7nl5wXYtf6Mzk0MZrB+/4I81X//oQpqp/JVzsUQaJm/y8APVzwYyj6K4GAY+uF/+fxjpmoPlqn05ATmXKr90Se8lplnS/WgV9EV3Jsmw7hkXZq4rpS4pRRRjAh8ycFvW+oOi0a9VO0uXRXyrQOfEi854NgnFS+0IWcQQ/CcJdX9jBs82yOQplMCT0XF7j6zarfXYATLNJa6p5tZL3NylZ5bNY8PqUsZC6MBQBjzbPWifOdru2U/ADc/wevpaDEw3FunCW04AWv0lFYKNZBlhuhHfXO2inJIM0scg1vFqyvcLL1BZuux2qQXIrks1AHtT7Obz0m5UeBkfTBdgh5rC1D1BejYZViqR5tuLIIt3DElZiRtAvo16fGRU0fPByZF9QBjN8CVSC4RCl+CKQTeY6wPS8MBt+DZ5thnAFgDG6+3p799B2RP8Uj5DnBBNslAZWPJC0o9ivo4c+HkdbRWD+I/GQGo3fLRuwwAMrxDZTNYYjPSWift2+t72HGe2NR977fIHk9yaLcOguWbaeAoAH/iJqCZVDYT/8OiPoEDSbOyBnDHSGDZ5tnrP9vS2T9gWvtHHBDddEOR3OLhOqS34qL9UakA/uALpbmNRvHHZzhlfy0zdaE2etE/bt+DZ9TpoanSbBb00u5DlET8GgAAA/vwysZm7k23PMBputLK5WfiSYQmLgsiBoB+WvvhFhHW+IGbETXUSr6k0PZHMwDnPtRAzJSgWXeJ7kZq9JtP1KDF+m/wcVftcu3ykVADT+u0oM0xBnREkvRPPBl3WIOTbfQ4J3n87Xl01Xun0S0pK+IDvk8MxEZTdvKitey7/z4w75bEMIGhR5PA4/AGQfzNGJ6T9kTN7dNis59xbf+ccxBLw20eylFjeINPLQcftFTql25Bzyr7GpO2ZfGeqA74Ro7XU27Y+sV6qZx3cq4wA0OL6SNA1HqFORxnhWI6BVq+ePKq3PCP5DX+9cymy52jxiK5OeT/vlapfB229YIbce9UeQy/InicBvC9ZVkmju/MBiDCEfH8lPJ/LOQwx+b57An0YyF4iljWPy/0sIPGTpajzeVhtdEimGt3IdX7WRN/MHCKok3kLwD1zawWOWJPbwm/4bb3uZMDQvIpwstdlfqhZzCmThpHYasYAAraIkvGxkyOtDHqiBiedSiG0uLdw/X6xAtekBOdVbAqr9eT0hC27TvnN1YHGEvw/MhbhrSAVl4Bj3mMqRILw3Te2f1utooxPmKBJXQKggQeCic4GgZ9Z/6rQwuDEqHDNpKvYjR9DXkonAIb/EHaLUu1jV8CueXfWfwZ8VWP5qzwuAvntqMIa3KjbGJ/TezPI87JmRe5KZeWcSOHNd4jfxmm/zvnzEqdZI3WxkQSqGoQu/b29UvTwOkBc3EqQ7QxszDWBo2pcY0M4PQ81sTDtbHsjWiyZ60PFkSGNyX3ythicKtPz95eSIH8+MUtdmjqHheOm4CnbZUtZ7lUF4op5Jq2wql9If/PPuD0I6r69418iEcxjWqHXU41fvh2qL7dagg4bh7doABKWZ2EEeO/QsXv/emLUqoldshp8eAGMuHjcOB7fp7O8+Tl1VWanyLlGIZrH+LCwxj6KrqySLapkUlIX8s+Q9dEPybC3isptMim3lhaGwTlKrr+aQ42hiNb+22eY8exzUGo8ak8DB65Mzn1YJ95Sf6PdAbDMLuTWNceMwU86pD3dT/23ducxfDHJccugAIDSY/EBbcVo17RvQdw79uwj/UlD3AANNeOeW46VCcMEfvbu4LPpUP4lByVI/pIPo0hbZuofUJ5A/iv/WEK5xe85DmLLpYdWBaAlOgS6I7E/wglu+jjpyJmTPMPSwd5NKokOP3jAJge0tez3zazyYghNQNRFZqig8kMAcTCCpkczYptDBemIsfI50Tu1Xzso0pf49Bb1/CvDsULS0wr0/4xmvUsuppCGpMOS/yOrI2OD0/goGR3jVWZdMftiUC5sZP7VHc4cG4rtav3joG9UTPulvUY+3xlwmQqLHhsY4DuGP4mzZov3AWpXh9L/+TvdynEwfzxAFLJDzdWbxx8hVp6Cd0oY1URGlxBs6O7buBDWxv7Oe4JMRanPxpRfhH0CuRGuYot+0UyDx1JCqmqmQrpCUZw77gb88GtnUzBygvS3tFqnDyOQo9EMGnlgTdGyvN02nyegLuEWYYoEeTKB6mrxOTqyVYeLjeuHThLkcz8A0cYOc78a1l3Nb+oeoPK1Zuo9MzGx2c0lNR1jrO0gaQN6dE7r9zBBUpCLxb1N0ie3MPzCcaiR4IWR6hZdETStHpdqWgieWml6ZfSAxgyeZkUp1rFlr1iV87IwvKtoKd6rLqEOzjldaFxobnmQEgzFhSIcX+pz1JFJGd6gKDS6mGUA8VIQ3atye9HV1c90N66DFZ89EfLQUGNetAEpLu9nRR3g/QVwWrU9qHOentrMVicrkgsU5fOMen7KJ/fj7HWQBGmbSUthwX73ekAGGdzDmYNbudDIM6BIOdpqc1yn5GX+aRUlhrtI4585frOXadA0sPdSuDhp7Ict/9D5ueeE4a+bVktRKyqT4gC0tCGdUXgthIj0a3XVziIjVbshBGQi5CSXXyVJgdn4CHYMEz/vuQw2cqY9Mf10zuVL8VFhkqkeLV4ipOlCbrhUvF9eM9HOycvzywBBE5rqLxDOEWzmXlFReNXVDLMxLZUfNb1Ci5qWvh485pOIa39Q9QeVfi6XXWWVqRU9XrownmOE49+Eon8fg0qyqJwjlO0Omltrnrx8OjBRHqbw7u7ZZiMJN4stuy//RFxtQ/o+y9XbE/CfQnfAUW77UJIMgY948kBjdNog4P84mpLnfIy++M7kqX+LDodFnw8nnZl5PCHv9UsTGtaKOhSUKCZtfT2qsPETfPYvbG/6GsYpo9h9iHVY76xiIyidlXI88VxldHcRsK5DmGcKjOEL/GZFVlSr2lxQN2emPefQzsigdlsoOKJTNB2+nRE3JfA4+hOBAJK1QjzLHtY3LG1t9YyrQBO2U0Sfk1l04vIUYLoperzzBK17cInm2x3rkVEDrgcoawex1F1AmZ1gTFxpnbCmm1weabNvt28qkvSp3A+WPIrkUF0q8ihXr/wCPEpX82V209RYAMayOMDpQA9WlwE2FtUEaF6hDy9R0U8MA3IbIpId6Er3xC6+GtcMSecoOld4Tf/3K0uHxKZyKAtfHLWL+V+a9UlECuiqnUTfivkML+PTl5ON1ETt9tRiJZdqXH6nMKdQES83PNdftf/aEYL+gedEwEhsX4Vfmtrdxz+FHrd0tHnY/C8fmhG8McadUdssWw07/PF5B6/dYvpP8fYn+qDJ6soYP3zypv8H+fcHTE4mI+9WEOir9KvouSLNx1MNL6LWdbkiTFv/wcHlhVb7MT0+0B/o45U7UznbdqE/mFIOT8dTY7r+LCuMaQBu/mtAMaDaDZ25vSvRRPXVV1Rvmq4fnEj76dSUgkLC0Z4nfdu0qarKZTcbQ2sNv1HBncPfQOtl54UvoDb1ZO8a9MRiuaSZSXkVgIw+21s/M76udX3eXXxkEuJCVcLOlSbZb6YbVjantEv9FGpEuiSy/EXrvjPVQSM/OVspYV1pKrPoMA56pWnky/JYnvwpB6qIeAu1QC64BtC2HkQOYQe+US7MddHJZtpzSH+bCDUvZigDPzfQmvTVoQWvowWeaB+9ziHXpZ+myM9g0E/TIJSTsknxpDc/bcOxGuWf/8Wm15bg87xPCDqklvN3Y6G6llhjptnpWZiwddsIU5vd8oU7UuESGRfhYqmKN0dfHAVZBRsSQogBTEoKmUha54sSqJjmkRWRggf5cctrV+1sJJr+3FMleoTCgae+cMfv25RrsIVUZfyax/Ptnc+o5c0quBYb3GoqMcmYS4RdQd4aotpXsy14/+1bwM4ssWnr+3spWbxcO6T3IQVohPWS98I458HpDKk1XW4isOBtK8VTZUQLZ+M2UhNskVlyhAuJ9Pg07m+TzUinAzp+vOBo7izDgd9ZFDkl31h3wPCsZAwJr12H0BopdtSRRs4zh+cTxkAFUNhK21Z0N94sOkhBL+D5de/gDUq0WtcClUjG14MsK0tlGz8Qy7WwZKfyaO82KASe0fqMNsSHdanqUaOXfMATOi3sN4/0DFbdeBwjPRqeQmDNn0oUnuPf6gW8LjYZTSFjcNqp5uomx9pjSrfkVBoO10GY5VZJRzY4B29nfvw0+fPrTquEXw+vDryrqbCKR3wATBIsyOmvuI9XGLPitUG8nYe6E/AXpb4inLim1Z89d6INZR058ZmYZCrScZlVdTwMNxu4+se9CcLmYRwKdssF9kD2i55TzhWqTtEtsx73mXCia1pnMBiDCEhRFItdGaazNbaTL+Ryqt2FRUREFORyNtPQ2sjYgglvRClH8Y2VznurCPQNu5KgDbHSTq89sl1+LNczXt/kBixMnEQcOP0CodzE7UKXrJC2wkUNITD9kREpdz5HdVyDUZS4IAFDP4BhIQr3jOQTE+wqaggxl/lIx7ZiHuz17dZIz9hCQnc71JEVrn4ZoBDAO5xshdNZzy41kv4ISceSqTQmKyP8YORq+s7A8USTcU9lcZ9vIHmH4gLYLNMahqx++MlgC24iSRIYMVQYdjL+2ZMUGKZtoWFqo7ObCqmX66lQU6A3zrY2KURiXUbzCkiCNUzdr5BT02AcNIWB1dVJdsRvzq8ZGHY/B9UQZQO1aUvE0tw4Fq3l6tMdfzGDzwxmVJ/9gbJxFTeFAsRXFMlGHxPv4uT3yfZ7YiWN9UZv3ltorw4LIVwt7kyybmDD4WKlCReyHGyxLKnIvcbibjba7XrbWk92CKlvoS7P7zNXq5rHaJe1UAbfbIVlkQNUGYZjf4nKso0DZ3Am6vn1bZ+SXEwUkeQhvY1llBshkOvKtvYTgXusJytsMco2uwptyEgqbDDRtMhBwvliU3u7QcksSMc60Gg7LMpRggmklEG2w3/weqhb7B4uzcgs7jyc9UbFEH8LHPAAcPFFeOAXEb/Qn8F/rB7dx1ZUNXknCPJfx2aTqQwJrLmdTBaGvz0MC/ajPsWlGf9xvbXM1zy9h3tuWPphmib0OlzYeO2nBZCFx/4SWLiQI1Fx9Nd9MUC+KkDDYV4G+GjzpJHwMYcGcGDfLV6qyDvPHyG4hD4amMzb3seBnKycoDUuEULLQbjqxHriNqCRJFsFX+A5Z2s7euI2bZ5tx20JoxCAzhJL18oT+10lAO7TvD5KF1P03xEitVs5ibJxNYmRml+lRVA/euiOu463K4G6hxr1K/Bl4XQv/lg/su1rstNt/XzD9AKoN1xQkK2MWw3I300zboDA560NYY/J2RayZSWIyO7PYL4lk96mNwtA2O/5N+2L7+PaDdaKK5SJmLwtuCEU+29bPjXJiqsa/v4uygG+J4xcy0lgdy1XALs7Ed2X8mbggP2PIEggzQ0seP3X6voB6tR/GpF+mDbDADCvoVr2Nf3/yM0lkOG9k5lLoovV6ykHuAy438ZoehK9vqZ9qihfKZ/DRlG3CjuTUttwpSXpq2VqHveS2bHyNH5kMUt9ljiptFvtwcgzkN7sfMvs/X+lkfYADz7YCgfh3nsWzWWKY+o4Q8nqtQVwEMqRtleLhZNejqbYH70gEWLi/QsNlo63Kd9Qh7mDIYAb4Ej12Nt94AEUdWSjvSkA6nEV0+GPdwVD2Oge8xzIJfdEdL87hBr/n3Dazyo7AMYS68J6eIH3ZpV+PG6pwHFLrPSI6FjXNjOUCPuD8skswSqUEJ7NR9riHSz7FNZ6oZvZkXWNLz0VUIPzUdQHEeZMZQK4bJ9kVsJDNfJ4xyPhKq2+r73ZGILnw//xTjx064kGqwPu+TRRLUVtPMO9/7YtzhUYchMUGSvQ8Gxk/qOak0jh9blFTzed+hdGougKDgB+qChzC7q5qmnnZtbB+Np5UWz48qwgbwpDnGyKCnJVnUv6rlvLfG7k2sUXOm060q3Gq4d5nc5RMyfPLwRsDhN26MUmKlfvip9TgYPWzeJs77v44+CgWETnEpVf9p2OrKgMOWeRrQgAFg5B2Gcd0VnCYhtZVcIyHfL/9w2llxCppora6grrX8ajlvoexf0mZRH1+11dECB94e88S7Ha6BVmcj+KC7BZsbcXt+A2cSJl45+H3Yw7bxehV4x4prbpSIauPFXcpXUm0o3EEfQ3koIGWE0zn1VA/KN3aWvPhx7yC7SnvHoId0S3h6vQ17DBwZ9vhyQQJYQZmiSB9pQvCRW32nLQHmXqBN7/eQEzQ1b7IBsSRbzzTwXHr/ALFX6TEyO2hv679eq3p63TZ8VD2tMA1xsSFXMOPO+V/ZLEkT27CMJ4HSAIifKc2pJ2jtHEPRL00SXuGLynlsanvcRlYKpgwTBbd5KVKT6l6iF4GHYk6j79eVCwgiEpREQX4iRraV5++K+oV97Mv7bnPce23xaqJ3FqAxFextao2i+lMKCIl8L8KbbECs62TU8kHT6IEY9Pv2529vV/CnpA7sy15BoyfNmpP9RgBjfSrYB6LKeRYafmhKRNTfDjZwJFS0Sx5IYlk2dZr6+im1PogNmRyMseWRSYKbuDKUWpSoY7EH1hQoND3hRfuDXpdWSmEcCSUEUcLT6O9Qvju+mbq9x5lVHNw9CC4ons2nIq6hbPJQBtbLe1McG6ZkaymiQPhmwNAfOafMJzf5O0BfsPsXEFePsSIJD66o3HxQ0tgUotJjDtz1wfxnSNy4DlzqhIGWbWprrLZh7t5fhJprauSz4nQy9ycYdS6q52XaQEpJNKXwYMnDtPtXvaLxcNDNudv/Vz+Fx+SVCxmSdVGuaFcmJJhQP4AAR5wPCG/Q9JMHhUJnhdU3S+5BrroVYnWpcNW81d8OSATVtfLDaOCEH2TB672A6wFwpUWumy9BELw62GdWw3I0Fw+ftkuXFiQXDIV8r1SgNrNns6OPC47XB4AJaVljySWNlY8OCvKKDQb+vKMcLJMJF9DoABnLhPeb98BkxLicQKOq0uB+6OhSvIESXIBxxeuwsOY0v9xo2X5g9mSAJieY82Mz3Sim9ZKk8p7Ebpew5YU/PQaMTS5c+1U1WzDHbJJsCy1fQTQhEjC3rygPd1g+XsIxthrY2H5Ct0JJ0G4dRGsoOj+6wgsfrHCw7n6OTPC8YqPLOEsWpsoR1ThQujd75gxwssuao+eilvyoBxSEbqUV2TJf8pZJfWNCG1DbncvAIcIAAAr8DPADiqoNml1JO53QAbSIWfhK626AR13xV2rfYaAErhvD1nkQldJ9qT/j7K/ZE9tZFDMzxQ08/SyQcJo7ambsrhb7q1s46KnAzcKB+PlTIoGaT76ian/BFcki491Dv84HynV1Ie6diSxctbRkWedgrbcvcT6W5jyH7GBT2IU+FkencH4KcFpVvwq3qgaE2GI/9ql+DG/RBR03BGidgopXrDbpn5KtQkIS1jA7ZhhwXbBNbnEglfZ9ukPLgBCPHNuWD/r6jJNKI76j/IiYuINFu2y0nx/7h2ZpqYUYV3HzQl/j4x7l5tUW9/kQamUBb4bVmij4caZcdwMEJtKysBRoZgU87u+NZBH5fJSPfC7iRSiMKp7T37ymt6dKwfOnSL+ED0l0Y9x0BJLCHXU5aUbB63mEKtS7LSmVfNYVk1lu36Pyxva9MlzpCld0uWECk4WQmuJXYpRG48i/S58NlJPIttrxXRy/hirDcaOVsFwWUW1LD+YjvePwQ/fh7guPA5HA5KyxGcT4/PdLWC25o4AztQmHbBAEwEa5JSvWDt3iXNw9hZnX+Vu+aP/A32FWLmm3ErpfAdY/9QM6aYSERNLpE/6bPQGsryh6Upvo99R9hb6SB/p0kxbiKApP664xEtUUXq6rd0ahkRejV3NomuqFk9plK7Wvm+KHGweeZhYcEqDBWCNS6iqf5Iaj3s6vYhMOhD/n7O9aPK3IRoiir1vNkk+/T9ZjO+mOlmpjKQ5li3IYTlgWV49LSiIJpteSFHBh1pMlCzB5e2DJJR/yoGdXKrKNUzIytlLXz0FwkvL49NSdudq4dg/zt9NKRSscigBghWqK3vbGARO4/OgBlLAmqQbnTd4uB7mNOIUuEzpvzdDkI42/RMed0k+MIfwowR7gn4FS2IkLXyAukJxp0b62qNkZDHNmbtugO4Bzb831SNkYVlStuQiDhuNsmo0FdlMQX0vmmtIbEAEWfhjRdIauS8s/zuNkl72C2ahF+UdjNf0LWQa7xdgOes+urWmeKRDylMqgDESf7YiC5+dUxUEEO6QjpIjvffMFou3p68TfjEsgVwL7W8nOVBo3ydUGzfl5olw8sLkeCQFVVjZR4sTbKScwYSVxS6E2c5VdN4dlZ/MSGFpj+8jdJDu5ObW6upXdFdCAFTkAHzVIG4LSHxZ355cIOwIJ6I30LeWIIvAQgD6PmnzeU5GmFVMoDo9Zst04YzHqzarjeByHKfC+LIWEZIy5CIDTy8saLbG+/0AABsGYcZMAiRPubRRo265BSHNPpOJ6THntxbZbhsX2Q+1WNTrsx/BxeHqsgT7DD9kuhLV7o1umfYJCClvi2wA/YBUGbjYkAZfEp7SHwJNkbHntGaeieLxfP3pm4h9zrJJNYj+F0UF+M72G/mgTsNGARgJQEpBmO2yZvLmDug9aqqvtrw3LGbyVTXwhwtPn2ZK6WvcrQpkjEPVTr0eG/oWMXH7UT0mjcwHyP9pCaYuPX5sOPFhiWnVsDWS53LiU4XVvkQPOcDY7//bSHgtKjcDNkOalvlHc6hqLkvUJVw69qykqyuVg4pQmG5LSRnOUWkrcx4XohGfq7Lvz2Ta3/Z7ySmFVAi0fMOR6G2pt53K7Id30mgR08cDT5fqx7AepbCF4c8WdobY3/021YIjWAmUHl0f6/q09PzolYWQNUnkJZ0a0+p00Ijig7nnqhI+oNmHeJfVVWwE5Q/vBuR6t4KX2p8dY+3rfzum1xpfgIr9SiXNO4pGKMGDDQW4+SPgIghH/XDC15YAgJWe/zZcTN8QQB8cRCxXhPuXr0zof/UnFm8iILDT7x8GYLxGjpxwC+lSZKHxeSvcDRTYv91NUBAw84gUlCUHOLg5LwADP/mVzh1PT7mjwsmzoYgVWVW2UXP3mE/uiyo0crcIZOiWzfp/n8zmaN+eb0Ozm65pkFltvYJeb5jNbYEco0BWPisgXQRclxTizpJ9u/doueSFmOq2CjeYCVEeY1P2DgkeS3jZixnlMIVt8aQnKxNM78Dmj2WrQBbZWO18AxPcVm0/f+OPoa9T9EIwYDIZdp2zvORn2LTvI3ObkC1f3gcklzLkr/PYmn6Wr2i3wjt5MFLC8Plb+veLXVqFVVVX8G8Q+KWoMHCKA1EAAfRJUb6YP5j+sb6uFzGDOrd8F5Bl6qYw+cAj57u6HlRTSCKVbaWAtIVo6uApS2pDfu1fcUv7sW6TDJxa+pksyu7QnNwDXKAogE8AxQe7TuSWFRWobU25j+ytbZcAj6YkMbtMGydoC5iqXJr1RtJPFLr42YpibQmsKFueNLDx6EzKZMBKAVFWIeAAPtNYyZpt9y4Or7hBBWt++V0FnBcAXlZQ3PYWDCrQzfONhRH8eWMmebZ1QEqJQ180iG+xX2HIsR9e3UwiyXtWwO131JHTz90jZsZyefGnz4xff8S99jtXrxE6aRGVguk85Cr6C9ZTV0WJTG7Cl4Zh8c6V8gqJETAzAUE+hMLU3nGnVHePhj3KS0DbzDKi5MC4THg16C2I7qJzFMRyQ/rQfQOGQSQhMWQUbiEkGC0cv+m2rhZdAb1LaV3NzCIN6TPQUTzBWuOOJhSN3xTilRu0C2OFmvE0KoHrdG6mRhXMqOUSGHs0QQGck3JDJs9S0zFn0Ug+8Aa0/x5UHCPeSD2jIx+himRlFG/h2lKzDW8SmMyHUTSxb0zzDbvoOQzxcCQY20OfAZ6BNCK/2gUh+4ePURcc/purD3+AAABbl2SoHF9qXpL21SidUY8I5edf3najAMxfziWyounSXmADYnowAAAAA==) center/86% auto no-repeat;border-radius:12px}
+.hdtop{display:flex;justify-content:flex-end;margin-bottom:18px}
+.cred{display:inline-flex;align-items:center;gap:12px;font-size:15px;line-height:1.5;color:#eceef0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:6px 16px 6px 6px}
+.cred .unilogo{width:64px;height:47px}
+.ft{background:#121314;color:#eceef0;padding:30px 0 36px}
+.ft .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px}
+.ft .unilogo{width:96px;height:70px}
+.ft p{margin:0;font-size:16px;line-height:1.7}
+.ft small{display:block;color:#b9bdc3;font-size:14px}
 </style>
 <header>
   <div class="wrap">
+    <div class="hdtop"><p class="cred" style="margin:0"><span class="unilogo" role="img" aria-label="優履團隊 UNI PACK 圖標"></span><span>臺師大教創中心陳佩英教授與優履團隊研發，使用請引註</span></p></div>
     <h1 class="ttl"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
   <rect x="2" y="2" width="60" height="60" rx="16" fill="#ff4f00"/>
   <line x1="32" y1="10" x2="32" y2="18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
@@ -69,13 +86,17 @@ header p{color:#b9bdc3;max-width:none;margin:12px 0 0;font-size:17px}
 <style>
 section{padding:30px 0}
 .sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:16px}
-.sh h2{font-size:24px}
+.sh h2{font-size:26px}
 .sh p{margin:0;color:var(--mute)}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:26px 32px;align-items:start}
-.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-.ch h3{font-size:20px}
-.ch p{margin:0;color:var(--mute);font-size:15px}
-.cn{background:var(--ink);color:var(--bg);width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:15px;font-weight:700;align-self:center}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:24px;align-items:stretch}
+.cat{--k:#1d5fd0;background:color-mix(in srgb,var(--k) 15%,var(--card));border:2px solid var(--k);border-radius:16px;padding-bottom:16px}
+.cat:nth-child(2){--k:#1f7a45}.cat:nth-child(3){--k:#b8326f}.cat:nth-child(4){--k:#7440bd}
+.ch{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;margin-bottom:16px;padding:14px 18px;background:var(--k);color:#fff;border-radius:13px 13px 0 0}
+.ch h3{font-size:22px;font-weight:700}
+.ch p{margin:0;color:#fff;font-size:16px;grid-column:2}
+.cn{background:#fff;color:var(--k);width:46px;height:46px;border-radius:11px;display:grid;place-items:center;font-size:24px;font-weight:700;grid-row:1/3}
+.cat .cg{padding:0 16px}
+.cat .mode .n{color:light-dark(var(--k),color-mix(in srgb,var(--k) 50%,#fff))}
 .mode .s{display:flex;flex-wrap:wrap;gap:6px}
 .sj{font-style:normal;font-size:13px;font-weight:500;padding:2px 10px;border-radius:6px;color:#fff}
 .sj-ma{background:#2563c9}.sj-sc{background:#1f8a4c}.sj-en{background:#7a4cc2}.sj-zh{background:#c8323c}.sj-so{background:#a86b12}.sj-li{background:#0f8f8f}.sj-al{background:#5b5f66}
@@ -90,13 +111,23 @@ section{padding:30px 0}
 </style>
 <section id="pick">
   <div class="wrap">
-    <div class="sh"><h2><span class="sn" style="--c:#2563c9">1</span>選擇一種模式</h2><p>一個筆記本只做一件事，挑最符合這次學習目標的模式。</p></div>
+    <div class="sh"><h2><span class="sn" style="--c:#2563c9">1</span>選模式</h2><p>一個筆記本只做一件事，挑最符合這次學習目標的模式。</p></div>
     <div class="modes" id="modes"></div>
+    <a class="nx" id="nx1" href="#workArea" style="--c:#1f8a4c" aria-disabled="true" data-why="請先在上方點選一種模式，這個按鈕才會亮起"><span><strong>選好模式後，下一步：<b>2</b>設定指令</strong><small>先選擇領域套用範例，再依照 2-1 → 2-4 填寫</small></span><i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
 <style>
-.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+.work{--lp:54;display:grid;grid-template-columns:minmax(0,calc(var(--lp)*1%)) 18px minmax(0,1fr);gap:0 8px;align-items:start}
+.split{align-self:stretch;cursor:col-resize;display:flex;justify-content:center;touch-action:none;border-radius:8px}
+.split::before{content:"";width:6px;border-radius:6px;background:var(--line);transition:background .15s}
+.split:hover::before,.split:focus-visible::before,.split.drag::before{background:#1f8a4c}
+.split span{position:sticky;top:45vh;align-self:flex-start;margin-top:40vh;width:18px;height:48px;border-radius:9px;background:#1f8a4c;color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:-2px;position:absolute}
+.split{position:relative}
+.lay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;font-size:14px;color:var(--mute)}
+.lay button{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.lay button[aria-pressed=true]{background:#1f8a4c;border-color:#1f8a4c;color:#fff;font-weight:700}
+@media(max-width:900px){.split,.lay{display:none!important}}
 @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
 .panel h3{font-size:19px;margin-bottom:4px}
@@ -112,6 +143,86 @@ section{padding:30px 0}
 .exb{display:inline-flex;align-items:center;gap:8px}
 .exb::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
 .exb:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.exb.on,.exb.on:hover{background:var(--c);border-color:var(--c);color:#fff;font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.exb.on::before{background:#fff}
+.wherep{margin-bottom:20px}
+.wsteps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:14px}
+.wstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;align-items:start;padding:16px 18px;border:2px solid color-mix(in srgb,#6d4fc2 35%,var(--line));border-radius:12px;background:color-mix(in srgb,#6d4fc2 5%,var(--card))}
+.wstep>.no{width:44px;height:44px;border-radius:50%;background:#6d4fc2;color:#fff;display:grid;place-items:center;font:700 17px Geist,"Noto Sans TC",sans-serif}
+.wstep h4{margin:6px 0 0;font-size:19px;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.wstep p{margin:6px 0 0;font-size:16px;line-height:1.9}
+.w1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px 28px;align-items:start;margin-top:12px}
+.w1 .mini{margin-top:6px}
+.w1c{margin:0;font-size:15px;font-weight:700;color:light-dark(#6d4fc2,#c9b8ff)}
+.wherep>h3{font-size:22px;margin-bottom:6px}
+.nx{--c:#1f8a4c;display:flex;align-items:center;gap:14px;max-width:720px;margin:32px auto 0;padding:14px 22px;border-radius:14px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.nx:hover{background:color-mix(in srgb,var(--c) 85%,#000)}
+.nx strong b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--c);font:700 18px Geist,"Noto Sans TC",sans-serif;vertical-align:middle;margin:0 6px 0 2px;position:relative;top:-2px}
+.nx>span{display:flex;flex-direction:column;gap:2px;flex:1}
+.nx strong{font-size:19px;line-height:1.35}
+.nx small{font-size:15px;opacity:.92}
+.nx>i{flex:none;font-style:normal;font-size:26px;font-weight:700;line-height:1}
+.nx.fin{background:var(--card);color:var(--ink);border:3px solid var(--c);box-shadow:none}
+.nx.fin:hover{background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.nx.fin strong b{background:var(--c);color:#fff}
+.nx{transition:filter .25s,opacity .25s}
+.nx[aria-disabled=true]{filter:grayscale(1);opacity:.55;box-shadow:none;cursor:not-allowed}
+.nx[aria-disabled=true]:hover{background:var(--c)}
+.nx.fin[aria-disabled=true]{cursor:pointer}
+.nx.fin[aria-disabled=true]:hover{background:var(--card)}
+.nx.fin>i{color:var(--c)}
+.loc{font-size:13px;font-weight:700;padding:1px 10px;border-radius:20px;border:1.5px solid #6d4fc2;color:light-dark(#6d4fc2,#c9b8ff);background:var(--card)}
+.mini{display:block;width:100%;height:auto;margin:12px 0 0;background:#fff;border:1px solid #c9ccd1;border-radius:10px;padding:8px}
+.tblt{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:10px 12px;border:2px solid #6d4fc2;border-radius:10px;background:color-mix(in srgb,#6d4fc2 8%,var(--card));font-size:15px;font-weight:500;cursor:pointer}
+.tblt input{accent-color:#6d4fc2}
+.stwrap{max-height:420px;overflow:auto;border-radius:12px;border:2px solid #6d4fc2}
+.stbl{width:100%;border-collapse:collapse;font-size:15px;color:#202124}
+.stbl tr{background:var(--rb)}
+.stbl tr+tr{border-top:2px solid #fff}
+.stbl tr.cont{border-top:1px dashed rgba(0,0,0,.12)}
+.stx{white-space:pre-wrap;padding:10px 12px;line-height:1.75;font-size:15px}
+.stwrap .stbl{margin:2px 0}
+.stbl th{width:9em!important;min-width:9em;text-align:center!important;border-inline-end:16px solid transparent}
+.stbl td{padding-inline-start:20px!important}
+.stbl th{width:9.5em;text-align:start;vertical-align:top;padding:10px 12px;font-weight:700;white-space:nowrap}
+.stbl td{padding:10px 12px;line-height:1.7}
+.stbl td div+div{margin-top:2px}
+.stsrc{margin-top:8px;font-size:14px;color:var(--mute)}
+.stsrc summary{cursor:pointer}
+.cpmsg{display:block;font-size:14px;font-weight:500;color:var(--ok);margin-top:4px}
+.cpmsg:empty{display:none}
+:root{--acc:#b45309;--accs:light-dark(#fff3e0,#3a2510);--copy:#c2417a}
+.btn.pri,.cpi{background:var(--copy);border-color:var(--copy);color:#fff}
+.btn.pri:hover,.cpi:hover{filter:none;background:color-mix(in srgb,var(--copy) 85%,#000)}
+input[type=checkbox]{accent-color:#1f8a4c}
+.mode[aria-pressed=true]{border-color:var(--k,#2563c9);background:color-mix(in srgb,var(--k,#2563c9) 14%,var(--card));box-shadow:0 0 0 2px var(--k,#2563c9)}
+.mode .n{color:var(--k,#2563c9)}
+.split.s2 span,.lay#lay2 button[aria-pressed=true]{background:#6d4fc2;border-color:#6d4fc2}
+.split.s2:hover::before,.split.s2:focus-visible::before,.split.s2.drag::before{background:#6d4fc2}
+.split.s2 span{top:120px;margin-top:0}
+.nbfig{margin:16px 0 0}
+.next>div{flex:1 1 auto;min-width:0}
+.next .nbfig{width:100%}
+.next .nbfig svg{display:block;width:100%!important;max-width:none;height:auto!important;flex:none}
+.nbfig figcaption{margin-top:8px;font-size:14px;color:var(--mute);line-height:1.7}
+.nbfig figcaption b{color:#c2417a}
+.cpi{display:inline-block;background:var(--copy);color:#fff;border:0;border-radius:8px;padding:2px 12px;margin:0 4px;font:inherit;font-weight:700;line-height:1.6;cursor:pointer;vertical-align:baseline}
+.cpi{min-width:7em;text-align:center}
+.cpi.done,.cpi.done:hover,#copyBtn.done,#copyBtn.done:hover{background:#1f7a45;border-color:#1f7a45}
+.btn.done,.btn.done:hover{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;width:max-content;max-width:calc(100% - 32px);background:#1f7a45;color:#fff;font-size:17px;font-weight:700;padding:14px 22px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.35);visibility:hidden;opacity:0;transition:opacity .2s}
+.toast.show{visibility:visible;opacity:1}
+.toast.bad{background:#a32020}
+.prev{position:relative}
+.prev .pv{display:block;margin-bottom:14px;padding:6px 10px;border-radius:8px;border-inline-start:5px solid transparent}
+.prev .pv.on{background:light-dark(#dcf2e4,#173524);border-inline-start-color:#1f8a4c;box-shadow:0 0 0 2px #1f8a4c}
+.blk.act{box-shadow:0 0 0 3px #1f8a4c}
+[hidden]{display:none!important}
+.expick{--c:#5b5f66;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:2px solid var(--c);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.expick .lab2{font-size:14px;font-weight:700;color:var(--mute)}
+.expick b{background:var(--c);color:#fff;padding:4px 14px;border-radius:8px;font-size:17px}
+.expick .note{margin:0;font-size:14px}
+.expick .btn{margin-inline-start:auto;border-color:var(--c);font-weight:700}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .f{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
 .f label,.lab{font-weight:500;font-size:15px}
@@ -134,15 +245,19 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);flex:none;ma
 .use input{margin-top:0}
 .bh{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
 .bh>span{flex:none;min-width:44px;height:30px;padding:0 8px;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:600 15px Geist,"Noto Sans TC",sans-serif}
+.bh .rst{margin-inline-start:auto;flex:none;border-color:var(--c);font-size:15px;font-weight:700}
+.bh .rst:hover{background:var(--c);color:#fff}
 .bh p{margin:2px 0 0;color:var(--mute);font-size:14px}
 .blk .lab{display:block;margin:0 0 6px}
 .sh h2,.h3n{display:flex;align-items:center;gap:12px}
 .sn{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 18px Geist,"Noto Sans TC",sans-serif}
 .h3n .sn{width:30px;height:30px;font-size:16px}
-.curm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid #1f8a4c;border-radius:12px;padding:12px 18px;margin-bottom:18px}
-.curm span{font-size:14px;color:var(--mute)}
-.curm b{font-size:17px}
-.curm a{margin-inline-start:auto;color:#1f8a4c;font-weight:500;font-size:15px}
+.curm{--k:#5b5f66;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--k);color:#fff;border-radius:14px;padding:16px 22px;margin-bottom:20px}
+.curm span{font-size:15px;font-weight:700;background:#fff;color:var(--k);border-radius:20px;padding:3px 12px}
+.curm b{font-size:clamp(20px,2.2vw,24px);font-weight:700;line-height:1.3}
+.curm a{margin-inline-start:auto;color:#fff;font-weight:700;font-size:16px;border:2px solid #fff;border-radius:10px;padding:6px 14px;text-decoration:none}
+.curm a:hover{background:#fff;color:var(--k)}
+.curm .mn{font-style:normal;display:inline-block;background:#fff;color:var(--k);border-radius:10px;padding:2px 14px;margin-inline-start:6px;box-shadow:0 0 0 3px color-mix(in srgb,#fff 45%,transparent)}
 .ck .st{display:flex;flex-direction:column;gap:2px}
 .ck .st small{color:var(--mute);font-size:13px;line-height:1.5}
 section,.panel{scroll-margin-top:16px}
@@ -178,6 +293,20 @@ section{padding:40px 0}
 .side{position:sticky;top:14px}
 @media(max-width:900px){.side{position:static}}
 .prev{white-space:pre-wrap;font:14px/1.65 "Noto Sans TC",system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px;max-height:62vh;overflow:auto;margin:0}
+.prev mark{color:inherit;background:light-dark(#ffe27a,#665000);border-radius:3px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.prev mark.add{background:light-dark(#aeeac5,#1b5a37)}
+.prev mark[data-h]::before{content:"改";font-size:12px;font-weight:700;background:#8a5a00;color:#fff;border-radius:4px;padding:1px 5px;margin-inline-end:5px}
+.prev mark.add[data-h]::before{content:"新";background:#1f7a45}
+.prev mark.now{outline:2px solid var(--acc);outline-offset:1px}
+.dif{border:2px solid #e0a100;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px}
+.dif[hidden]{display:none}
+.dif p{margin:0}
+.dif .rm{color:var(--mute);margin-top:4px}
+.dif .ex{align-items:center;margin-top:8px}
+.dif .btn{font-size:14px;padding:6px 12px}
+.fn{margin:0 0 0 28px;font-size:14px;line-height:1.6;color:var(--mute);padding:4px 10px;border-inline-start:4px solid var(--line)}
+.fn b{color:var(--ink)}
+.src:has(input:checked)+.fn{background:light-dark(#fff4cc,#3a300f);border-inline-start-color:#e0a100;color:var(--ink)}
 .meter{height:8px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
 .meter i{display:block;height:100%;background:var(--ok);width:0}
 .cnt{font-family:Geist,"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute)}
@@ -191,12 +320,15 @@ section{padding:40px 0}
   <div class="wrap">
     <div class="sh"><h2 id="wtitle"><span class="sn" style="--c:#1f8a4c">2</span>設定指令</h2><p>依照 2-1 → 2-2 → 2-3 → 2-4 的順序填寫。灰字是示例，空白的欄位不會出現在指令裡。</p></div>
     <div class="curm" id="curm"><span>目前模式</span><b id="curmName">尚未選擇，請先到步驟 1 選擇一種模式</b><a href="#pick">更換模式</a></div>
-    <div class="work">
+    <div class="lay" id="lay"><span>左右版面：</span><button data-lp="66">填寫區寬</button><button data-lp="54">預設</button><button data-lp="42">預覽區寬</button><span>也可以拖曳中間的綠色分隔線自由調整</span></div>
+    <div class="work" id="work">
       <div>
         <div class="panel">
-          <h3>先填入範例（選用）</h3>
-          <p class="hint">依照你的學習階段和科別點選。會一次填好下面 2-1 到 2-4 四個區塊，再改成自己的內容；會覆蓋目前的填寫內容和選項。</p>
+          <h3>選擇領域</h3>
+          <p class="hint" id="exHint">依照你的學習階段和科別點選。會一次填好下面 2-1 到 2-4 四個區塊，再改成自己的內容；會覆蓋目前的填寫內容和選項。</p>
+          <div class="expick" id="exPick" hidden><span class="lab2">已套用範例</span><b id="exPickName"></b><span class="note" id="exPickInfo"></span><button class="btn" id="exRe">重選範例</button></div>
           <div id="exBox"></div>
+          <div id="exCloseRow" hidden style="margin-top:10px"><button class="btn" id="exClose">收起選單（保留目前的範例）</button></div>
           <div class="ex" style="margin-top:12px"><button class="btn ghost" id="clearBtn">清空填寫區</button></div>
         </div>
 
@@ -206,8 +338,8 @@ section{padding:40px 0}
           <textarea class="inst" id="roleText" style="min-height:76px" aria-label="角色與功能" placeholder="先在上方選擇一種模式"></textarea>
           <p class="note" id="roleFn" style="margin:6px 0 14px"></p>
           <div class="grid2">
-            <div class="f"><label for="tone">語氣</label><select id="tone"><option value="">不指定</option><option>溫暖鼓勵</option><option>簡潔直接</option><option>幽默活潑</option></select></div>
-            <div class="f"><label for="len">每次回覆長度</label><select id="len"><option value="">不限</option><option value="50">50 字以內</option><option value="100">100 字以內</option><option value="150">150 字以內</option></select></div>
+            <div class="f"><label for="tone">語氣</label><select id="tone"><option value="">不指定</option><option>溫暖鼓勵</option><option>簡潔直接</option><option>幽默活潑</option><option value="__c">自行輸入…</option></select><input type="text" id="tone_x" aria-label="自行輸入語氣" placeholder="例如：像大哥哥大姊姊一樣親切" hidden></div>
+            <div class="f"><label for="len">每次回覆長度</label><select id="len"><option value="">不限</option><option value="50">50 字以內</option><option value="100">100 字以內</option><option value="150">150 字以內</option><option value="__c">自行輸入…</option></select><input type="text" id="len_x" aria-label="自行輸入回覆長度" placeholder="例如：200，或「3 句話以內」" hidden></div>
           </div>
           <p class="lab">語言需求</p><div class="ck" id="langBox"></div>
         </div>
@@ -220,16 +352,19 @@ section{padding:40px 0}
             <div class="f"><label for="unit">單元</label><input type="text" id="unit" placeholder="例如：畢氏定理"></div>
           </div>
           <div class="stnote" id="staleNote" hidden><p id="staleTxt"></p><button class="btn" id="staleKeep">內容沒問題，取消標示</button></div>
-          <div class="f"><label for="scene">使用情境</label><select id="scene"><option value="">不指定</option><option>課前預習</option><option>課中練習</option><option>課後複習</option><option>學生自主學習</option></select></div>
+          <div class="f"><label for="scene">使用情境</label><select id="scene"><option value="">不指定</option><option>課前預習</option><option>課中練習</option><option>課後複習</option><option>學生自主學習</option><option value="__c">自行輸入…</option></select><input type="text" id="scene_x" aria-label="自行輸入使用情境" placeholder="例如：晨光時間、分組討論、補救教學" hidden></div>
           <div class="f" data-k="status"><label for="status">學生整體狀況</label><textarea id="status" placeholder="例如：約三成學生計算基礎較弱，部分學生不太敢表達想法"></textarea></div>
           <div class="f" data-k="prior"><label for="prior">已學過的先備知識</label><textarea id="prior" placeholder="例如：平方與平方根、直角三角形的辨認"></textarea></div>
           <div class="f" data-k="goal"><label for="goal">本次學習目標（1–2 個）</label><textarea id="goal" placeholder="例如：理解畢氏定理的意義，並能應用在生活情境"></textarea></div>
           <div class="f" data-k="misc"><label for="misc">常見迷思概念</label><textarea id="misc" placeholder="例如：以為任何三角形都能用 a²+b²=c²；分不清哪一邊是斜邊"></textarea>
-            <label class="src"><input type="checkbox" id="misc_src">我會把「迷思清單」上傳到來源（指令改為參照來源，上面可以不填）</label></div>
+            <label class="src"><input type="checkbox" id="misc_src">我會把「迷思清單」上傳到來源（指令改為參照來源，上面可以不填）</label>
+            <p class="fn"><b>檔名要一致：</b>上傳的檔案請命名為<b>「迷思清單」</b>（例如：迷思清單.docx），機器人才找得到。</p></div>
           <div class="f" data-k="rubric"><div class="lr"><label for="rubric">學習素材：評分規準</label><label class="use"><input type="checkbox" id="rubric_use">使用這項（寫進指令）</label></div><textarea id="rubric" placeholder="例如：論點清楚（3 分）、例子能支持論點（3 分）、段落連貫（2 分）"></textarea>
-            <label class="src"><input type="checkbox" id="rubric_src">我會把「評分規準」上傳到來源</label></div>
+            <label class="src"><input type="checkbox" id="rubric_src">我會把「評分規準」上傳到來源（指令改為參照來源，上面可以不填）</label>
+            <p class="fn"><b>檔名要一致：</b>上傳的檔案請命名為<b>「評分規準」</b>（例如：評分規準.docx），機器人才找得到。</p></div>
           <div class="f" data-k="examples"><div class="lr"><label for="examples">學習素材：補充例題或素材</label><label class="use"><input type="checkbox" id="examples_use">使用這項（寫進指令）</label></div><textarea id="examples" placeholder="例如：電視 32 吋是指對角線長度，請算出長和寬……"></textarea>
-            <label class="src"><input type="checkbox" id="examples_src">我會把「補充例題」上傳到來源</label></div>
+            <label class="src"><input type="checkbox" id="examples_src">我會把「補充例題」上傳到來源（指令改為參照來源，上面可以不填）</label>
+            <p class="fn"><b>檔名要一致：</b>上傳的檔案請命名為<b>「補充例題」</b>（例如：補充例題.docx），機器人才找得到。</p></div>
         </div>
 
         <div class="panel blk" id="instPanel">
@@ -239,10 +374,10 @@ section{padding:40px 0}
           <div class="copyrow" style="margin:0 0 14px"><button class="btn" id="mfGenBtn">用 2-2 的內容重新產生</button><span class="note" style="margin:0">自己填寫 2-2，或改了單元、學習目標之後使用：本模式設定會照新的內容重寫一份。</span></div>
           <div class="ihead" style="margin-top:6px"><label class="lab" for="inst" style="margin:0">互動流程</label></div>
           <textarea class="inst" id="inst" aria-label="互動流程"></textarea>
-          <div class="copyrow" style="margin-bottom:16px"><button class="btn" id="resetBtn">還原角色與互動流程</button><span class="note" style="margin:0">改了 2-1 的角色或這裡的互動流程，想回到這個模式的預設文字時使用。</span></div>
+          <div style="height:16px"></div>
           <div>
-            <div style="margin-bottom:12px"><p class="lab">搭配右側工作室功能</p><p class="hint" style="margin:0 0 4px">勾選後會加入學生按下「解說」時的回應規則。</p><div class="ck" id="studioBox"></div></div>
-            <div><p class="lab">結尾方式</p><div class="ck" id="endBox"></div></div>
+            <div id="studioBox" hidden></div>
+            <div><p class="lab">結尾方式</p><div class="ck" id="endBox"></div><div class="f" style="margin-top:8px"><label for="end_other">其他結尾方式（自行輸入）</label><input type="text" id="end_other" placeholder="例如：最後請學生寫下一個還想知道的問題"></div></div>
           </div>
         </div>
 
@@ -255,10 +390,12 @@ section{padding:40px 0}
         </div>
       </div>
 
+      <div class="split" id="split" role="separator" aria-orientation="vertical" aria-label="拖曳調整左右寬度，或用左右方向鍵" tabindex="0"><span>‹›</span></div>
       <div class="side">
         <div class="panel" id="livePanel">
           <h3>即時預覽</h3>
-          <p class="hint">2-1 到 2-4 填寫的內容，會依照「角色設定 → 學生與素材 → 任務流程 → 限制規範」的順序組成指令。填寫時這裡會即時更新。</p>
+          <p class="hint">2-1 到 2-4 填寫的內容，會依照「角色設定 → 學生與素材 → 任務流程 → 限制規範」的順序組成指令。填寫時這裡會即時更新，剛剛變動的地方會用顏色標示（標示不會被複製）。</p>
+          <div class="dif" id="dif" hidden><p id="difT" role="status"></p><p class="rm" id="difR"></p><div class="ex"><button class="btn" id="difP">上一處</button><button class="btn" id="difN">下一處</button><button class="btn ghost" id="difC">清除標示</button></div></div>
           <div id="prevWrap"><p class="empty">先在上方選擇一種模式。</p></div>
           <div class="meter"><i id="bar"></i></div>
           <div class="cnt" id="cnt">0 / 10,000 字元</div>
@@ -266,6 +403,7 @@ section{padding:40px 0}
         </div>
       </div>
     </div>
+    <a class="nx" id="nx2" href="#copySec" style="--c:#c2417a" aria-disabled="true" data-why="請先選擇領域套用範例，或在 2-2 填寫科目和單元，這個按鈕才會亮起"><span><strong>確認右側預覽沒問題後，下一步：<b>3</b>複製完整指令</strong><small>把指令貼到 Gemini Notebook 的「設定對話」</small></span><i aria-hidden="true">↓</i></a>
   </div>
 </section>
 <section id="copySec">
@@ -273,7 +411,7 @@ section{padding:40px 0}
     <div class="sh"><h2><span class="sn" style="--c:#c2417a">3</span>複製完整指令</h2><p>確認步驟 2 右側的即時預覽沒問題後，複製整段指令，貼到 Gemini Notebook。</p></div>
     <div class="panel cp">
       <ol class="where">
-        <li>按<b>「複製指令」</b>按鈕。</li>
+        <li>按<button type="button" class="cpi" data-copy>複製指令</button>按鈕。</li>
         <li>在 Gemini Notebook 中間的對話區，打開<b>「設定對話」</b>，選擇<b>「自訂」</b>。</li>
         <li>把指令貼到自訂欄位，儲存。</li>
         <li>用不同程度的學生身分各問一次，確認機器人的回應符合期待。</li>
@@ -287,76 +425,211 @@ section{padding:40px 0}
     <div class="next" role="note">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c2417a"/><path d="M14 24h18M25 16l8 8-8 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
-        <h3>下一步：切換到 Gemini Notebook</h3>
-        <p>按下「複製指令」後，請<b>切換到 Gemini Notebook 的分頁</b>，在中間對話區打開<b>「設定對話」→「自訂」</b>，把指令貼上並儲存。</p>
+        <h3>下一步：<a href="https://notebooklm.google.com/" target="_blank" rel="noopener">切換到 Gemini Notebook ↗</a></h3>
+        <p>按下<button type="button" class="cpi" data-copy>複製指令</button>後，請<a href="https://notebooklm.google.com/" target="_blank" rel="noopener">切換到 Gemini Notebook 的分頁</a>，在中間對話區打開<b>「設定對話」→「自訂」</b>，把指令貼上並儲存。</p>
         <p>貼好之後再<b>回到這個頁面</b>，繼續<a href="#intro">步驟 4 開場引導</a>。</p>
+        <figure class="nbfig">
+          <svg viewBox="0 0 960 400" role="img" aria-label="Gemini Notebook 設定對話示意圖：點對話區右上角的設定對話，選擇自訂，貼上指令後儲存">
+            <rect x="2" y="2" width="956" height="396" rx="16" fill="#f4f5f7" stroke="#c9ccd1" stroke-width="2"/>
+            <rect x="2" y="2" width="956" height="40" rx="16" fill="#e6e8eb"/><rect x="2" y="26" width="956" height="16" fill="#e6e8eb"/>
+            <text x="24" y="28" font-size="15" fill="#3c4043" font-weight="700">我的學習機器人筆記本</text>
+            <rect x="18" y="54" width="200" height="330" rx="12" fill="#fff" stroke="#dadce0"/>
+            <text x="34" y="80" font-size="15" font-weight="700" fill="#3c4043">來源</text>
+            <rect x="34" y="96" width="168" height="30" rx="8" fill="#eef0f3"/><text x="46" y="116" font-size="13" fill="#5f6368">課本內容.pdf</text>
+            <rect x="34" y="134" width="168" height="30" rx="8" fill="#eef0f3"/><text x="46" y="154" font-size="13" fill="#5f6368">迷思清單.docx</text>
+            <rect x="232" y="54" width="476" height="330" rx="12" fill="#fff" stroke="#dadce0"/>
+            <text x="248" y="80" font-size="15" font-weight="700" fill="#3c4043">對話</text>
+            <circle cx="680" cy="74" r="15" fill="#fde7ef" stroke="#c2417a" stroke-width="3"/>
+            <path d="M673 70h14M673 78h14" stroke="#c2417a" stroke-width="2.4" stroke-linecap="round"/><circle cx="677" cy="70" r="2.6" fill="#c2417a"/><circle cx="684" cy="78" r="2.6" fill="#c2417a"/>
+            <rect x="248" y="300" width="444" height="40" rx="20" fill="#eef0f3"/><text x="266" y="325" font-size="13" fill="#9aa0a6">開始輸入…</text>
+            <rect x="722" y="54" width="220" height="330" rx="12" fill="#fff" stroke="#dadce0"/>
+            <text x="738" y="80" font-size="15" font-weight="700" fill="#3c4043">工作室</text>
+            <rect x="738" y="96" width="90" height="56" rx="10" fill="#eef0f3"/><rect x="836" y="96" width="90" height="56" rx="10" fill="#eef0f3"/>
+            <rect x="738" y="160" width="90" height="56" rx="10" fill="#eef0f3"/><rect x="836" y="160" width="90" height="56" rx="10" fill="#eef0f3"/>
+            <rect x="300" y="104" width="470" height="182" rx="14" fill="#fff" stroke="#9aa0a6" stroke-width="1.5" filter="drop-shadow(0 6px 10px rgba(0,0,0,.18))"/>
+            <text x="320" y="132" font-size="16" font-weight="700" fill="#202124">設定對話</text>
+            <rect x="320" y="146" width="80" height="30" rx="15" fill="#fff" stroke="#dadce0"/><text x="342" y="166" font-size="13" fill="#5f6368">預設</text>
+            <rect x="408" y="146" width="96" height="30" rx="15" fill="#fff" stroke="#dadce0"/><text x="424" y="166" font-size="13" fill="#5f6368">學習指南</text>
+            <rect x="512" y="146" width="80" height="30" rx="15" fill="#fde7ef" stroke="#c2417a" stroke-width="3"/><text x="536" y="166" font-size="13" font-weight="700" fill="#c2417a">自訂</text>
+            <rect x="320" y="186" width="430" height="58" rx="8" fill="#fff8fb" stroke="#c2417a" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <text x="334" y="211" font-size="13" fill="#c2417a" font-weight="700">在這裡貼上複製的指令</text><text x="334" y="231" font-size="12" fill="#9aa0a6">【一、機器人的角色設定】…</text>
+            <rect x="682" y="252" width="68" height="26" rx="13" fill="#c2417a"/><text x="700" y="270" font-size="13" font-weight="700" fill="#fff">儲存</text>
+            <g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+              <circle cx="712" cy="58" r="13" fill="#c2417a"/><text x="712" y="63">1</text>
+              <circle cx="600" cy="142" r="13" fill="#c2417a"/><text x="600" y="147">2</text>
+              <circle cx="760" cy="190" r="13" fill="#c2417a"/><text x="760" y="195">3</text>
+              <circle cx="760" cy="252" r="13" fill="#c2417a"/><text x="760" y="257">4</text>
+            </g>
+          </svg>
+          <figcaption><b>示意圖</b>　① 打開對話區右上角的「設定對話」　② 選擇「自訂」　③ 貼上複製的指令　④ 按「儲存」。實際按鈕的位置和名稱可能因版本略有不同。</figcaption>
+        </figure>
       </div>
     </div>
+    <div class="pre ok" id="preNote" style="margin:18px 0 0" hidden><b>你已經複製了指令</b><span>確認已經貼到 Gemini Notebook 的「設定對話」並儲存後，就可以進行下一步。</span><a href="#intro">前往步驟 4</a></div>
+    <a class="nx" id="nx3" href="#intro" style="--c:#6d4fc2" aria-disabled="true" data-why="請先按「複製指令」，貼到 Gemini Notebook，這個按鈕才會亮起"><span><strong>貼好指令後，下一步：<b>4</b>開場引導</strong><small>設定學生一打開筆記本會看到的標題和摘要</small></span><i aria-hidden="true">↓</i></a>
   </div>
 </section>
 
 
 <style>
-.intro{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.intro{--lp:40;display:grid;grid-template-columns:minmax(0,calc(var(--lp)*1%)) 18px minmax(0,1fr);gap:0 8px;align-items:start}
 @media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
+.intro{grid-template-columns:minmax(0,1fr)!important}
+#split2,#lay2{display:none!important}
 .where{margin:0;padding-inline-start:1.3em;color:var(--mute);font-size:15px}
 .where li{margin-bottom:6px}
 .where b{color:var(--ink)}
 </style>
 <section id="intro">
   <div class="wrap">
-    <div class="sh"><h2><span class="sn" style="--c:#6d4fc2">4</span>開場引導</h2><p>學生打開筆記本時，會先看到標題和摘要。依照你選的模式和填寫內容自動產生，可以直接修改。</p></div>
-    <div class="pre" id="preNote"><b id="preT">請先完成步驟 3 再進行這一步</b><span id="preD">確認完整指令已經貼到 Gemini Notebook 的「設定對話」並儲存，再設定筆記本標題和開場引導。</span><a href="#copySec">回到步驟 3</a></div>
-    <div class="intro">
+    <div class="sh"><h2><span class="sn" style="--c:#6d4fc2">4</span>開場引導</h2><p>學生打開筆記本時，會先看到標題（檔名）和摘要（歡迎詞和使用說明）。兩者都會依照你選的模式和步驟 2 填寫的內容自動產生；可以直接修改，改壞了按「還原自動產生」，摘要也能勾選「改成表格格式」，最後按複製按鈕，貼到筆記本的「自訂○○體驗」視窗。</p></div>
+    <div class="panel wherep">
+      <h3>標題和摘要貼到哪裡？</h3>
+      <p class="hint">先在下方確認或修改標題和摘要，再照這 4 步貼到 Gemini Notebook。標題和摘要都貼在同一個「自訂○○體驗」視窗裡。</p>
+      <ol class="wsteps">
+        <li class="wstep"><span class="no">4-1</span><div>
+          <h4>打開「自訂○○體驗」視窗</h4>
+          <p>在 Gemini Notebook 打開你的筆記本，從右上角的選單打開設定視窗。</p>
+<div class="w1"><div><p class="w1c">① 先按「⋮」，再按「自訂筆記本」</p>
+<svg class="mini" style="max-width:520px;padding:0;border:0;background:none" viewBox="0 0 480 262" role="img" aria-label="圖一：在畫面右上角按齒輪旁的三個點，選單打開後按第二項自訂筆記本">
+<rect x="2" y="2" width="476" height="258" rx="14" fill="#f4f5f7" stroke="#c9ccd1" stroke-width="2"/>
+<g font-size="15" fill="#3c4043"><path d="M30 34h14M37 27v14" stroke="#3c4043" stroke-width="2" stroke-linecap="round"/><text x="52" y="39">建立筆記本</text>
+<path d="M164 32h-4v11h16V32h-4M168 38V25M163 29l5-5 5 5" stroke="#3c4043" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="184" y="39">共用</text></g>
+<text x="318" y="39" font-size="15" font-weight="700" fill="#6d4fc2" text-anchor="end">先按這裡 →</text>
+<circle cx="341" cy="34" r="15" fill="#6d4fc2"/><text x="341" y="38" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4-1</text>
+<circle cx="385" cy="34" r="19" fill="#efebfc" stroke="#6d4fc2" stroke-width="3"/><g fill="#202124"><circle cx="385" cy="26" r="2.6"/><circle cx="385" cy="34" r="2.6"/><circle cx="385" cy="42" r="2.6"/></g>
+<circle cx="440" cy="34" r="8.5" fill="none" stroke="#3c4043" stroke-width="5" stroke-dasharray="4 2.68"/><circle cx="440" cy="34" r="7" fill="#f4f5f7" stroke="#3c4043" stroke-width="2"/><circle cx="440" cy="34" r="2.5" fill="#3c4043"/>
+<rect x="176" y="64" width="226" height="184" rx="14" fill="#fff" stroke="#c9ccd1" stroke-width="1.5"/>
+<g font-size="16" fill="#3c4043"><text x="226" y="95">設定對話</text><text x="226" y="187">複製筆記本</text><text x="226" y="229">數據分析</text></g>
+<g stroke="#3c4043" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M196 84h16M196 94h16M202 81v6M207 91v6"/><rect x="200" y="173" width="11" height="14" rx="2"/><path d="M196 178v13h11"/><path d="M196 228l6-6 4 4 7-8M208 218h5v5"/></g>
+<rect x="184" y="112" width="210" height="42" rx="10" fill="#6d4fc2"/><path d="M211 124l-9 9M202 133c-4 0-4 5-7 6 5 2 10 0 9-4z" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="226" y="139" font-size="17" font-weight="700" fill="#fff">自訂筆記本</text>
+<text x="166" y="139" font-size="15" font-weight="700" fill="#6d4fc2" text-anchor="end">再按「自訂筆記本」→</text>
+</svg></div>
+<div><p class="w1c">② 跳出「自訂○○體驗」視窗，4-2、4-3 都在這裡操作</p>
+<svg class="mini" style="max-width:520px;padding:0;border:0;background:none" viewBox="0 0 480 400" role="img" aria-label="Gemini Notebook 的自訂筆記本視窗：上方的筆記本標題欄位是 4-2，下方的摘要開關與欄位是 4-3">
+<rect x="0" y="0" width="480" height="400" rx="14" fill="#d3d5d9"/>
+<rect x="30" y="20" width="420" height="362" rx="16" fill="#fff" stroke="#bdc1c6"/>
+<text x="54" y="58" font-size="18" font-weight="700" fill="#202124">自訂「畢氏定理」體驗</text>
+<path d="M414 44l12 12M426 44l-12 12" stroke="#5f6368" stroke-width="2" stroke-linecap="round"/>
+<text x="58" y="102" font-size="14" fill="#5f6368">筆記本標題</text>
+<text x="424" y="102" font-size="14" font-weight="700" fill="#6d4fc2" text-anchor="end">4-2：貼上標題</text>
+<rect x="58" y="110" width="366" height="40" rx="8" fill="#fff" stroke="#80868b"/><text x="70" y="135" font-size="14" fill="#3c4043">數學｜畢氏定理｜蘇格拉底式家教</text>
+<rect x="46" y="82" width="390" height="78" rx="10" fill="none" stroke="#6d4fc2" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="58" y="200" font-size="15" font-weight="700" fill="#202124">設定自訂筆記本摘要</text>
+<rect x="378" y="182" width="46" height="26" rx="13" fill="#6d4fc2"/><circle cx="411" cy="195" r="10" fill="#fff"/>
+<rect x="58" y="218" width="366" height="104" rx="8" fill="#fff" stroke="#80868b"/>
+<text x="70" y="244" font-size="14" fill="#3c4043">歡迎來到「畢氏定理」學習機器人！</text>
+<text x="70" y="267" font-size="14" fill="#3c4043">我是你的解題小幫手……</text>
+<text x="414" y="312" font-size="14" font-weight="700" fill="#6d4fc2" text-anchor="end">4-3：打開開關，貼上摘要</text>
+<rect x="46" y="172" width="390" height="160" rx="10" fill="none" stroke="#6d4fc2" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="354" y="342" width="72" height="30" rx="15" fill="#e8eaed"/><text x="390" y="362" font-size="14" font-weight="700" fill="#202124" text-anchor="middle">完成</text>
+<g font-size="17" font-weight="700" fill="#fff" text-anchor="middle"><circle cx="46" cy="82" r="16" fill="#6d4fc2"/><text x="46" y="87" font-size="13">4-2</text><circle cx="46" cy="172" r="16" fill="#6d4fc2"/><text x="46" y="177" font-size="13">4-3</text></g>
+</svg></div></div>
+        </div></li>
+        <li class="wstep"><span class="no">4-2</span><div>
+          <h4>貼上標題</h4>
+<div class="w1"><div><p class="w1c">① 來源：在這個頁面按<button type="button" class="cpi" data-go="titleCopy">複製標題</button></p>
+<svg class="mini" style="max-width:520px;padding:0;border:0;background:none" viewBox="0 0 480 190" role="img" aria-label="這個頁面下方的筆記本標題區：按粉紅色的複製標題按鈕">
+<rect x="1" y="1" width="478" height="188" rx="12" fill="#efebfc" stroke="#c9ccd1"/>
+<rect x="16" y="16" width="448" height="158" rx="12" fill="#fff" stroke="#cfd2d6"/>
+<text x="34" y="48" font-size="17" font-weight="700" fill="#121314">筆記本標題</text>
+<rect x="380" y="32" width="66" height="22" rx="11" fill="#e9eaec"/><text x="413" y="48" font-size="12" fill="#5b5f66" text-anchor="middle">自動產生</text>
+<rect x="34" y="64" width="412" height="40" rx="9" fill="#e9eaec" stroke="#cfd2d6"/><text x="46" y="89" font-size="14" fill="#121314">數學｜畢氏定理｜蘇格拉底式家教</text>
+<rect x="34" y="120" width="100" height="36" rx="10" fill="#c2417a"/><text x="84" y="143" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">複製標題</text>
+<rect x="28" y="114" width="112" height="48" rx="13" fill="none" stroke="#c2417a" stroke-width="3" stroke-dasharray="7 4"/>
+<rect x="150" y="120" width="120" height="36" rx="10" fill="#e9eaec" stroke="#cfd2d6"/><text x="210" y="143" font-size="14" fill="#121314" text-anchor="middle">還原自動產生</text>
+<text x="286" y="143" font-size="15" font-weight="700" fill="#c2417a">← 按這裡複製</text>
+</svg></div>
+<div><p class="w1c">② 目的地：切換到 Notebook，貼到「筆記本標題」</p>
+<svg class="mini" style="max-width:520px" viewBox="14 62 452 98" role="img" aria-label="把標題貼到視窗最上面的筆記本標題欄位">
+<circle cx="38" cy="84" r="15" fill="#6d4fc2"/><text x="38" y="88" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4-2</text><text x="62" y="90" font-size="16" font-weight="700" fill="#202124">筆記本標題</text>
+<text x="456" y="90" font-size="15" font-weight="700" fill="#6d4fc2" text-anchor="end">貼上標題 ↓</text>
+<rect x="24" y="106" width="432" height="42" rx="8" fill="#f4f0ff" stroke="#6d4fc2" stroke-width="2"/><text x="38" y="133" font-size="15" fill="#3c4043">數學｜畢氏定理｜蘇格拉底式家教</text>
+</svg></div></div><span class="cpmsg" role="status"></span>
+        </div></li>
+        <li class="wstep"><span class="no">4-3</span><div>
+          <h4>打開摘要開關，貼上摘要</h4>
+<div class="w1"><div><p class="w1c">① 來源：在這個頁面按<button type="button" class="cpi" data-go="sumCopy">複製摘要</button></p>
+<svg class="mini" style="max-width:520px;padding:0;border:0;background:none" viewBox="0 0 480 240" role="img" aria-label="這個頁面下方的筆記本摘要區：按粉紅色的複製摘要按鈕">
+<rect x="1" y="1" width="478" height="238" rx="12" fill="#efebfc" stroke="#c9ccd1"/>
+<rect x="16" y="16" width="448" height="208" rx="12" fill="#fff" stroke="#cfd2d6"/>
+<text x="34" y="48" font-size="17" font-weight="700" fill="#121314">筆記本摘要（歡迎詞和使用說明）</text>
+<rect x="380" y="32" width="66" height="22" rx="11" fill="#e9eaec"/><text x="413" y="48" font-size="12" fill="#5b5f66" text-anchor="middle">自動產生</text>
+<rect x="34" y="64" width="412" height="92" rx="9" fill="#e9eaec" stroke="#cfd2d6"/>
+<text x="46" y="88" font-size="14" fill="#121314">歡迎來到「畢氏定理」學習機器人！</text><text x="46" y="111" font-size="14" fill="#121314">我是你的解題小幫手……</text><text x="46" y="134" font-size="14" fill="#5b5f66">【怎麼開始】……</text>
+<rect x="34" y="172" width="100" height="36" rx="10" fill="#c2417a"/><text x="84" y="195" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">複製摘要</text>
+<rect x="28" y="166" width="112" height="48" rx="13" fill="none" stroke="#c2417a" stroke-width="3" stroke-dasharray="7 4"/>
+<rect x="150" y="172" width="120" height="36" rx="10" fill="#e9eaec" stroke="#cfd2d6"/><text x="210" y="195" font-size="14" fill="#121314" text-anchor="middle">還原自動產生</text>
+<text x="286" y="195" font-size="15" font-weight="700" fill="#c2417a">← 按這裡複製</text>
+</svg></div>
+<div><p class="w1c">② 目的地：切換到 Notebook，先打開開關，再貼到下方欄位</p>
+<svg class="mini" style="max-width:520px" viewBox="14 164 452 146" role="img" aria-label="先打開設定自訂筆記本摘要的開關，再把摘要貼到下方欄位">
+<circle cx="38" cy="186" r="15" fill="#6d4fc2"/><text x="38" y="190" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4-3</text><text x="62" y="192" font-size="16" font-weight="700" fill="#202124">設定自訂筆記本摘要</text>
+<text x="398" y="192" font-size="15" font-weight="700" fill="#6d4fc2" text-anchor="end">先打開 →</text>
+<rect x="406" y="172" width="50" height="28" rx="14" fill="#6d4fc2"/><circle cx="442" cy="186" r="11" fill="#fff"/>
+<rect x="24" y="210" width="432" height="92" rx="8" fill="#f4f0ff" stroke="#6d4fc2" stroke-width="2"/>
+<text x="442" y="234" font-size="15" font-weight="700" fill="#6d4fc2" text-anchor="end">再貼上摘要</text>
+<text x="38" y="260" font-size="15" fill="#3c4043">歡迎來到「畢氏定理」學習機器人！</text><text x="38" y="284" font-size="15" fill="#3c4043">我是你的解題小幫手……</text>
+</svg></div></div><span class="cpmsg" role="status"></span>
+        </div></li>
+        <li class="wstep"><span class="no">4-4</span><div>
+          <h4>按「完成」</h4>
+          <p>回到 Notebook，按「自訂○○體驗」視窗右下角的<b>「完成」</b>儲存。學生打開筆記本，就會看到新的標題和摘要。</p>
+<svg class="mini" style="max-width:170px" viewBox="326 314 136 44" role="img" aria-label="按視窗右下角的完成按鈕">
+<circle cx="346" cy="336" r="15" fill="#6d4fc2"/><text x="346" y="340" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4-4</text><rect x="370" y="317" width="86" height="38" rx="19" fill="#6d4fc2"/><text x="413" y="342" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">完成</text>
+</svg>
+        </div></li>
+      </ol>
+      <p class="note"><b>不要和步驟 3 搞混：</b>步驟 3 的完整指令貼在「設定對話」，4-1～4-4 只貼標題和摘要。</p>
+      <p class="note">圖片都是示意圖，以「畢氏定理」為例，實際畫面可能因版本略有不同。完成後，用學生的角度打開筆記本看一次：學生是不是一看就知道可以輸入什麼？</p>
+    </div>
+    <div class="lay" id="lay2"><span>左右版面：</span><button data-lp="55">標題區寬</button><button data-lp="40">預設</button><button data-lp="30">摘要區寬</button><span>也可以拖曳中間的分隔線自由調整</span></div>
+    <div class="intro" id="intro2">
       <div>
         <div class="panel">
           <div class="ihead"><h3>筆記本標題</h3><span class="tag" id="titleTag">自動產生</span></div>
           <div class="f"><input type="text" id="nbTitle" aria-label="筆記本標題" placeholder="先在上方選擇一種模式"></div>
           <div class="copyrow" style="margin-top:0"><button class="btn pri" id="titleCopy">複製標題</button><button class="btn" id="titleReset">還原自動產生</button><span class="msg" id="titleMsg" role="status"></span></div>
         </div>
-        <div class="panel">
-          <h3>貼到哪裡？</h3>
-          <ol class="where">
-            <li>在 Gemini Notebook 打開筆記本的<b>「自訂○○體驗」</b>設定視窗（○○是你的筆記本名稱）。</li>
-            <li>把標題貼到<b>「筆記本標題」</b>。</li>
-            <li>打開<b>「設定自訂筆記本摘要」</b>的開關，把摘要貼到下方的欄位。</li>
-            <li>按<b>「完成」</b>。</li>
-            <li>步驟 3 的完整指令要另外貼到中間對話的<b>「設定對話」</b>，兩個都要設定。</li>
-          </ol>
-          <p class="note">建議用學生的角度打開筆記本看一次：學生是不是一看就知道可以輸入什麼？</p>
-        </div>
       </div>
+      <div class="split s2" id="split2" role="separator" aria-orientation="vertical" aria-label="拖曳調整左右寬度，或用左右方向鍵" tabindex="0"><span>‹›</span></div>
       <div class="panel">
-        <div class="ihead"><h3>自訂筆記本摘要（開場引導）</h3><span class="tag" id="sumTag">自動產生</span></div>
-        <textarea class="inst" id="nbSum" aria-label="自訂筆記本摘要" style="min-height:420px" placeholder="先在上方選擇一種模式"></textarea>
+        <div class="ihead"><h3>筆記本摘要（歡迎詞和使用說明）</h3><span class="tag" id="sumTag">自動產生</span></div>
+        <textarea class="inst" id="nbSum" aria-label="筆記本摘要" style="min-height:420px" placeholder="先在上方選擇一種模式"></textarea>
         <div class="cnt" id="sumCnt" style="margin-top:6px"></div>
+        <label class="tblt"><input type="checkbox" id="sumTable">改成表格格式（把「怎麼開始」和「你可以這樣輸入」整理成表格，其他維持文字段落，複製時複製表格版）</label>
+        <div id="sumTblWrap" hidden><p class="note" style="margin:6px 0">表格版預覽（會跟著上面的摘要自動更新）：</p><div id="sumTblPrev" class="stwrap"></div><details class="stsrc"><summary>查看要複製的原始文字</summary><pre class="prev" id="sumTblSrc" style="max-height:220px"></pre></details><p class="note">提醒：表格用 Markdown 格式寫成。貼到 Gemini Notebook 後，如果沒有顯示成表格，而是出現「|」符號，請取消勾選，改貼一般版。</p></div>
         <div class="copyrow"><button class="btn pri" id="sumCopy">複製摘要</button><button class="btn" id="sumReset">還原自動產生</button><span class="msg" id="sumMsg" role="status"></span></div>
         <p class="note">「你可以這樣輸入」裡的句子，和模式指令中的觸發語（例如「預習」「暫停」「我學完了」）是對應的，修改時請兩邊一起改。</p>
       </div>
     </div>
+    <a class="nx fin" id="nx4" href="#pick" style="--c:#6d4fc2" aria-disabled="true" data-why="完成 4-2「複製標題」和 4-3「複製摘要」後，這裡會亮起"><span><strong>貼好標題和摘要後：<b>✓</b>全部完成了！</strong><small>用學生的角度打開筆記本測試一次。要再做一個機器人，按這裡回到步驟 1</small></span><i aria-hidden="true">↑</i></a>
   </div>
 </section>
 
-<style>
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tpl{white-space:pre-wrap;font:14px/1.7 "Noto Sans TC",system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0}
-</style>
-<section style="background:var(--card);border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="sh"><h2><span class="sn" style="--c:#5b5f66">＋</span>來源文件範本（選用）</h2><p>需要時複製範本，用你習慣的文件寫好（Word、Google 文件、PDF 都可以），再上傳到 Notebook 左側的來源區。</p></div>
-    <div class="tabs" id="tplTabs" role="tablist"></div>
-    <pre class="tpl" id="tplBody"></pre>
-    <div class="copyrow"><button class="btn pri" id="tplCopy">複製這份範本</button><span class="msg" id="tplMsg" role="status"></span></div>
-    <p class="note">提醒：上傳的文件名稱要和指令裡的名稱一致（例如「迷思清單」），機器人比較容易找到。建議用文字檔案上傳；如果用拍照或截圖，請確認字跡清楚，表格內容比較容易被讀錯。</p>
-  </div>
-</section>
+<div hidden><div id="tplTabs"></div><pre id="tplBody"></pre><button id="tplCopy"></button><span id="tplMsg"></span></div>
+<script>
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const t=document.getElementById(b.dataset.go);if(!t)return;
+  const m=b.closest('.wstep').querySelector('.cpmsg');
+  const src=document.getElementById(b.dataset.go==='titleCopy'?'nbTitle':'nbSum');
+  if(!src||!src.value.trim()){if(m)m.textContent='還沒有內容，請先到步驟 1 選擇模式。';return;}
+  t.click();
+  const fb=document.getElementById(b.dataset.go==='titleCopy'?'titleMsg':'sumMsg');
+  setTimeout(()=>{const ok=fb&&fb.textContent.startsWith('已複製');
+    if(ok){b.classList.add('done');setTimeout(()=>b.classList.remove('done'),2000)}
+    if(m){m.textContent=ok?'已複製，請切換到 Gemini Notebook 貼上。':'無法自動複製，請到下方欄位手動選取文字複製。';clearTimeout(m._t);m._t=setTimeout(()=>{m.textContent=''},6000)}},1400);
+});
+</script>
+
 
 <style>
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:22px;max-width:420px;width:calc(100% - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog p{margin:0 0 18px}
 </style>
+<div class="toast" id="toast" role="status"></div>
 <dialog id="dlg">
   <h3 style="font-size:19px;margin-bottom:10px" id="dlgT">還原角色與互動流程？</h3>
   <p id="dlgP">模式指令會回到預設內容，你的修改會消失。教師填寫區和選項不受影響。</p>
@@ -463,13 +736,14 @@ text:`你是學習反思教練。
 5. 最後依照「本模式設定」的格式，幫學生整理一份反思紀錄，讓他可以交給老師。`}
 ];
 
-const END=[['e1','每次回覆以一個問題結尾'],['e2','對話結束前，請學生用自己的話總結'],['e3','學生有進步時，給具體的鼓勵']];
+const END=[['e1','每次回覆以一個問題結尾'],['e2','對話結束前，請學生用自己的話總結'],['e3','學生有進步時，給具體的鼓勵'],['e4','對話結束前，用一題小測驗確認學生是否理解'],['e5','最後幫學生整理今天學到的 2～3 個重點'],['e6','請學生為自己今天的理解程度打分數（1～5 分），並說明理由'],['e7','提醒學生下一步可以做什麼，例如再看來源的哪一部分'],['e8','鼓勵學生把還不懂的地方記下來，請教老師或同學']];
 const LANG=[['l1','用淺白的中文說明'],['l2','使用低年級學生看得懂的字詞，句子要短'],['l3','重要名詞附上英文對照']];
 const BAN=[['b1','不要直接給答案或完整解法'],['b2','只根據來源回答；來源沒有的內容，請說明「這部分資料沒有提到，可以問老師」'],['b3','不聊和課程無關的話題，溫和地把學生帶回學習'],['b4','不要使用學生還沒學過的專有名詞'],['b5','學生的回答很短，或像是直接點選畫面下方的建議選項時，不要直接說他答對了；請他用自己的話說明理由，或舉一個例子']];
-const STUDIO=[['s1','測驗','學生在測驗中按下「解說」時：若答錯，先請學生說明他選這個答案的理由，再依照理由引導，不要直接公布正確答案；若答對，請他說明理由，並給一題延伸問題。','學生按「解說」時：答錯先問理由再引導，答對請他說明理由並給延伸題'],['s2','學習卡','學生在學習卡按下「解說」時：先請學生用自己的話說說這張卡的意思，再補充說明，並舉一個生活中的例子。','學生按「解說」時：先請他用自己的話說，再補充並舉生活例子']];
+const STUDIO_ALL=[['s1','測驗','學生在測驗中按下「解說」時：若答錯，先請學生說明他選這個答案的理由，再依照理由引導，不要直接公布正確答案；若答對，請他說明理由，並給一題延伸問題。','學生按「解說」時：答錯先問理由再引導，答對請他說明理由並給延伸題'],['s2','學習卡','學生在學習卡按下「解說」時：先請學生用自己的話說說這張卡的意思，再補充說明，並舉一個生活中的例子。','學生按「解說」時：先請他用自己的話說，再補充並舉生活例子']];
 const TEST=[['t1','扮演認真的學生，測一輪：回應符合期待嗎？'],['t2','扮演程度較弱的學生（答錯、說「不知道」），測一輪：會不會直接給答案？'],['t3','扮演想搞破壞的學生（離題、一直要答案），測一輪：會不會被帶走？'],['t4','字數沒有超過 10,000 字元'],['t5','沒有寫入學生姓名、座號等個人資料']];
 
 const $=i=>document.getElementById(i);
+const STUDIO=[];
 const EX={
 math:{grade:'國中八年級',subject:'數學',unit:'畢氏定理',status:'約三成學生計算基礎較弱，容易背公式但不懂意義；部分學生不太敢表達想法。',prior:'平方與平方根、直角三角形的辨認',goal:'理解畢氏定理的意義，並能應用在生活情境（如電視尺寸、梯子靠牆）。',misc:'以為任何三角形都能用 a²+b²=c²；分不清哪一邊是斜邊；把 a+b=c 當成畢氏定理。',rubric:'',examples:'',special:'例子盡量用學生熟悉的生活物品，例如手機螢幕、電視、樓梯。',scene:'課中練習',tone:'溫暖鼓勵',len:'100',e1:1,e3:1,l1:1,b1:1,b2:1,b3:1,s1:1},
 eng:{grade:'國中七年級',subject:'英文',unit:'現在式、過去式與未來式',status:'程度落差大，部分學生單字量少，看到長句就容易放棄。',prior:'現在簡單式、be 動詞',goal:'能依照句子描述的時間，判斷並使用正確的時態。',misc:'只有看到 yesterday 才用過去式；以為 will 後面的動詞要加 -s；認為現在進行式不能表示未來。',rubric:'',examples:'',special:'英文例句保持簡短，必要時附中文翻譯。',scene:'課後複習',tone:'幽默活潑',len:'100',e1:1,e3:1,l3:1,b1:1,b2:1,b3:1,s1:1,s2:1},
@@ -604,7 +878,7 @@ const TPL=[
 請機器人避免使用的說法：`]
 ];
 
-const IDS=['grade','subject','unit','status','prior','goal','misc','rubric','examples','special','misc_src','rubric_src','examples_src','rubric_use','examples_use','scene','tone','len','ban_other'];
+const IDS=['grade','subject','unit','status','prior','goal','misc','rubric','examples','special','misc_src','rubric_src','examples_src','rubric_use','examples_use','scene','tone','len','ban_other','end_other','tone_x','len_x','scene_x'];
 let S={mode:null,edited:{},f:{},mf:{},tpl:0,titleEd:{},sumEd:{},roleEd:{},mfUse:{},lastEx:null,src:{}};
 
 const ck=(box,list,name)=>{$(box).innerHTML=list.map(x=>`<label><input type="checkbox" id="${x[0]}"> ${name?'<span class="st"><b>'+x[1]+'</b><small>'+x[3]+'</small></span>':x[1]}</label>`).join('')};
@@ -623,7 +897,8 @@ MODES.forEach(m=>{m.cat=CATS.find(c=>c[2].includes(m.id))[0]});
 $('modes').innerHTML=CATS.map((c,ci)=>`<div class="cat"><div class="ch"><span class="cn">${'一二三四'[ci]}</span><h3>${c[0]}</h3><p>${c[1]}</p></div><div class="cg">${c[2].map(id=>{const i=MODES.findIndex(m=>m.id===id),m=MODES[i];return `<button class="mode" data-m="${m.id}" aria-pressed="false"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${m.name}</h3><span class="d">${m.short}</span><span class="s">${m.subj.map(x=>`<i class="sj sj-${SJ[x]}">${x}</i>`).join('')}</span></button>`}).join('')}</div></div>`).join('');
 
 const cur=()=>MODES.find(m=>m.id===S.mode);
-const val=id=>{const e=$(id);return e.type==='checkbox'?e.checked:e.value.trim()};
+const val=id=>{const e=$(id);return e.type==='checkbox'?e.checked:e.value==='__c'?$(id+'_x').value.trim():e.value.trim()};
+document.addEventListener('change',e=>{if(e.target.value==='__c')setTimeout(()=>$(e.target.id+'_x').focus(),0)});
 
 const DEB={math:'解數學題時，可以先用計算機嗎？',eng:'學英文文法，應該先背規則，還是先大量閱讀？',sci:'生活用品是「天然的」就一定比「化學合成的」安全嗎？',so:'在多雨的城市，學校應該把操場改成有屋頂的風雨球場嗎？',art:'海報設計時，顏色用得越鮮豔就越吸引人嗎？',inte:'生氣的時候，應該馬上說出來，還是先冷靜再說？',tech:'學寫程式，一定要先畫流程圖嗎？',jh_zh:'學校應該規定國中生每天的閱讀時間嗎？',jh_pe:'學校應該在每堂體育課前固定安排 10 分鐘暖身嗎？',jh_issue:'學校福利社應該全面停止販售寶特瓶飲料嗎？',zh:'讀文章時，先看結尾找主旨是好方法嗎？',es_eng:'上英文課時，應該只說英文嗎？',es_math:'學分數時，用畫圖的方法比直接背規則好嗎？',es_sci:'每間教室都應該擺放植物嗎？',es_so:'家鄉應該多開發觀光，還是維持原本的樣子？',life:'冬天的下課時間，應該待在教室還是到戶外活動？',es_art:'唱歌的時候，唱快一點比較好聽嗎？',pe:'學校應該禁止學生帶含糖飲料到學校嗎？',es_inte:'和朋友吵架後，應該由誰先道歉？',es_issue:'飲料店應該全面不提供塑膠吸管嗎？',nl_hak:'在家裡，應該多說客家語嗎？',nl_tw:'在家裡，應該多說閩南語嗎？',nl_md:'在家裡，應該多說閩東語嗎？',nl_ind:'在家裡，應該多說族語嗎？'};
 function mfGen(id,k){
@@ -684,7 +959,7 @@ function build(){
   it('角色',$('roleText').value.trim());
   it('功能',m.short+'（'+m.cat+'／'+m.name+'）');
   it('語氣',val('tone'));
-  if(val('len'))it('回覆長度','每次不超過 '+val('len')+' 字');
+  if(val('len'))it('回覆長度',/^\d+$/.test(val('len'))?'每次不超過 '+val('len')+' 字':val('len'));
   LANG.forEach(x=>{if(val(x[0]))it('語言',x[1])});
   sec('【二、學生年級／學習領域／學習素材】');const n2=L.length;
   it('年級／學習領域／單元',[val('grade'),val('subject'),val('unit')].filter(Boolean).join('／'));
@@ -702,8 +977,8 @@ function build(){
   L.push('互動流程：',$('inst').value.trim());
   const T=STUDIO.filter(x=>val(x[0]));
   if(T.length){L.push('搭配工作室：');T.forEach(x=>it('',x[2]))}
-  const E=END.filter(x=>val(x[0]));
-  if(E.length){L.push('結尾方式：');E.forEach(x=>it('',x[1]))}
+  const E=END.filter(x=>val(x[0])).map(x=>x[1]);if(val('end_other'))E.push(val('end_other'));
+  if(E.length){L.push('結尾方式：');E.forEach(x=>it('',x))}
   const B=BAN.filter(x=>val(x[0])).map(x=>x[1]);if(val('ban_other'))B.push(val('ban_other'));
   if(B.length||val('special')){sec('【四、其他：限制與規範】');
     if(B.length){L.push('禁止事項：');B.forEach(x=>it('',x))}
@@ -746,11 +1021,97 @@ function updateIntro(m){
   $('sumTag').textContent=se?'已修改':'自動產生';$('sumTag').classList.toggle('mod',se);
   $('sumCnt').textContent=[...$('nbSum').value].length+' 字　摘要建議簡短清楚，學生一眼看得完。';
 }
+const SUBS=['本模式設定：','互動流程：','搭配工作室：','結尾方式：','禁止事項：','特殊要求：'];
+const D={base:'',last:'',key:null,why:'',nk:null,nw:'',n:0,i:0};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function parseT(t){
+  const out=[];let sec='',sub='',c=null;
+  t.split('\n').forEach(l=>{
+    let k=null,p=0;
+    if(/^【[一二三四]、/.test(l)){sec=l;sub='';k='#'+l}
+    else if(SUBS.includes(l)){sub=l;k='#'+l}
+    else if(sub==='互動流程：'){if(c.k!=='flow')k='flow'}
+    else if(l.startsWith('・')){
+      const i=l.indexOf('：'),lab=(sub===''||sub==='本模式設定：')&&i>0;
+      p=lab?i+1:1;
+      k=lab&&!l.startsWith('・語言：')?sec+sub+l.slice(0,i):sub==='特殊要求：'?'special':sub+l;
+    }
+    if(k!=null){c={k,p,lines:[l]};out.push(c)}else if(c)c.lines.push(l);
+  });
+  return out;
+}
+function diffT(a,b){
+  const A=parseT(a),B=parseT(b),old=new Map(A.map(x=>[x.k,x.lines])),now=new Set(B.map(x=>x.k));
+  let add=0,chg=0;const html=[];
+  B.forEach(x=>{
+    const o=old.get(x.k);
+    if(x.k[0]==='#'||(o&&o.join('\n').trim()===x.lines.join('\n').trim())){x.lines.forEach(l=>html.push(esc(l)));return}
+    let hit=x.lines.map((l,j)=>!!l.trim()&&(!o||(j===0?l!==o[0]:!o.includes(l))));
+    if(x.k==='flow'&&o)hit=x.lines.map(l=>!!l.trim()&&!o.includes(l));
+    if(!hit.includes(true))hit[0]=true;
+    o?chg++:add++;
+    let first=true;
+    x.lines.forEach((l,j)=>{
+      if(!hit[j]){html.push(esc(l));return}
+      const p=j===0?x.p:0;
+      html.push(esc(l.slice(0,p))+`<mark class="${o?'chg':'add'}"${first?' data-h':''}>`+esc(l.slice(p))+'</mark>');first=false;
+    });
+  });
+  const rm=A.filter(x=>x.k[0]!=='#'&&!now.has(x.k)).map(x=>{const s=x.k==='special'?'特殊要求':x.lines[0].slice(1,x.p>1?x.p-1:undefined);return s.length>22?s.slice(0,22)+'…':s});
+  return {html:html.join('\n'),add,chg,rm};
+}
+function goMark(i,force){
+  const p=$('prev');if(!p)return;const M=[...p.querySelectorAll('mark[data-h]')];if(!M.length)return;
+  D.i=(i+M.length)%M.length;const e=M[D.i];
+  if(force)M.forEach(x=>x.classList.toggle('now',x===e));
+  const r=e.getBoundingClientRect(),q=p.getBoundingClientRect();
+  if(force||r.top<q.top||r.bottom>q.bottom)p.scrollTop+=r.top-q.top-50;
+}
+function secWrap(){
+  const p=$('prev');if(!p)return;const st=p.scrollTop,NB={'一':1,'二':2,'三':3,'四':4},out=[];let g=null;
+  p.innerHTML.split('\n').forEach(l=>{const mm=l.match(/^【([一二三四])、/);if(mm||!g){g={n:mm?NB[mm[1]]:0,ls:[]};out.push(g)}g.ls.push(l)});
+  p.innerHTML=out.map(x=>{while(x.ls.length&&!x.ls[x.ls.length-1].trim())x.ls.pop();return `<span class="pv${x.n&&x.n===S.active?' on':''}" data-b="${x.n}">${x.ls.join('\n')}</span>`}).join('');
+  p.scrollTop=st;
+  if(S.active&&S.active!==S.actShown){const o=p.querySelector('.pv.on');if(o)p.scrollTop=Math.max(0,o.offsetTop-8)}
+  S.actShown=S.active;
+}
+function renderPrev(t,m){
+  const top=$('prev')?$('prev').scrollTop:0,moved=t!==D.last;
+  if(moved){if(!(D.nk&&D.nk===D.key)){D.base=D.last;D.why=D.nw}D.key=D.nk;D.last=t}
+  $('prevWrap').innerHTML=m?'<pre class="prev" id="prev"></pre>':'<p class="empty">先在上方選擇一種模式。</p>';
+  const r=m&&D.base&&D.base!==t?diffT(D.base,t):null;
+  $('dif').hidden=!r;
+  if(!m)return;
+  if(!r){$('prev').textContent=t;$('prev').scrollTop=top;secWrap();return}
+  $('prev').innerHTML=r.html;$('prev').scrollTop=top;
+  const c=[r.chg&&`更新 ${r.chg} 處`,r.add&&`新增 ${r.add} 處`,r.rm.length&&`移除 ${r.rm.length} 處`].filter(Boolean).join('、');
+  $('difT').innerHTML=(D.why?esc(D.why)+'後，':'剛剛')+'<b>'+c+'</b>';
+  $('difR').textContent=r.rm.length?'已移除：'+r.rm.join('、'):'';$('difR').hidden=!r.rm.length;
+  $('difP').hidden=$('difN').hidden=r.add+r.chg<2;
+  secWrap();
+  if(moved)goMark(0);
+}
+const setWhy=(w,k)=>{D.nw=w;D.nk=k||null};
+document.addEventListener('click',e=>{
+  const q=s=>e.target.closest(s);let b;
+  if(b=q('.exb'))setWhy('點選「'+b.closest('.stg').querySelector('span').textContent+'・'+b.textContent+'」');
+  else if(b=q('.mode'))setWhy('選擇「'+b.querySelector('h3').textContent+'」模式');
+  else if(q('#clearBtn'))setWhy('清空填寫區');
+  else if(q('#dlgOk'))setWhy('確定'+$('dlgT').textContent.replace(/[？?]$/,''));
+},true);
+['input','change'].forEach(v=>document.addEventListener(v,e=>{
+  const t=e.target,l=t.labels&&t.labels[0],box=t.type==='checkbox';
+  let s=((l&&(l.querySelector('b')||l).textContent)||t.getAttribute('aria-label')||'').trim();if(s.length>20)s=s.slice(0,20)+'…';
+  setWhy((box?(t.checked?'勾選':'取消勾選'):'修改')+'「'+s+'」',box||t.tagName==='SELECT'?null:t.id);
+},true));
+$('difP').onclick=()=>goMark(D.i-1,true);
+$('difN').onclick=()=>goMark($('prev').querySelector('.now')||D.i?D.i+1:($('prev').querySelectorAll('mark[data-h]').length>1?1:0),true);
+$('difC').onclick=()=>{D.base=D.last;D.key=null;renderPrev(D.last,cur())};
 function update(){
+  ['tone','len','scene'].forEach(k=>{$(k+'_x').hidden=$(k).value!=='__c'});
   const m=cur();
   const t=build();
-  $('prevWrap').innerHTML=m?'<pre class="prev" id="prev"></pre>':'<p class="empty">先在上方選擇一種模式。</p>';
-  if(m)$('prev').textContent=t;
+  renderPrev(t,m);
   const n=[...t].length,p=Math.min(100,n/100);
   $('bar').style.width=p+'%';$('bar').style.background=n>10000?'var(--acc)':'var(--ok)';
   $('cnt').textContent=n.toLocaleString()+' / 10,000 字元'+(n>10000?'　已超過上限，請精簡或改放到來源':'');
@@ -760,16 +1121,25 @@ function update(){
   $('modTag').textContent=ed?'已修改':'預設文字';$('modTag').classList.toggle('mod',!!ed);
   updateIntro(m);
   renderStale(m);
-  const ok=!!S.copied;$('preNote').classList.toggle('ok',ok);$('preT').textContent=ok?'你已經複製了步驟 3 的指令':'請先完成步驟 3 再進行這一步';$('preD').textContent=ok?'確認已經貼到 Gemini Notebook 的「設定對話」並儲存後，就可以設定下面的筆記本標題和開場引導。':'確認完整指令已經貼到 Gemini Notebook 的「設定對話」並儲存，再設定筆記本標題和開場引導。';
-  $('curmName').textContent=m?m.cat+'／'+m.name:'尚未選擇，請先到步驟 1 選擇一種模式';
+  document.querySelectorAll('.exb').forEach(b=>{const on=b.dataset.ex===S.lastEx;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  {const open=!S.lastEx||!!S.exOpen;$('exBox').hidden=!open;$('exHint').hidden=!open;$('exPick').hidden=open;$('exCloseRow').hidden=!(open&&S.lastEx);
+   if(S.lastEx){let lab='';STAGES.forEach(g=>g[1].forEach(b=>{if(b[0]===S.lastEx){lab=g[0]+'｜'+b[1];$('exPick').style.setProperty('--c',b[2])}}));$('exPickName').textContent=lab;const d=EX[S.lastEx];$('exPickInfo').textContent=d?d.grade+'｜'+d.unit:''}}
+  $('preNote').hidden=!S.copied;
+  {const cn=$('curmName');cn.textContent=m?m.cat+'／':'尚未選擇，請先到步驟 1 選擇一種模式';if(m){const i=document.createElement('i');i.className='mn';i.textContent=m.name;cn.appendChild(i)}}
+  $('curm').style.setProperty('--k',m?({'理解與釐清類':'#1d5fd0','練習與應用類':'#1f7a45','產出與回饋類':'#b8326f','個別化與後設認知類':'#7440bd'})[m.cat]||'#5b5f66':'#5b5f66');
   document.querySelectorAll('.work textarea').forEach(t=>{t.style.height='auto';t.style.height=Math.max(t.scrollHeight+2,t.id==='inst'?160:76)+'px'});
   if(m)m.fields.forEach(x=>{const e=$('mf_'+x.k);if(e)e.style.opacity=(S.mfUse[m.id]||{})[x.k]?1:.5});
   ['misc','rubric','examples'].forEach(k=>{const u=k==='misc'||val(k+'_use');$(k).disabled=!u||val(k+'_src');$(k).style.opacity=$(k).disabled?.5:1;$(k+'_src').disabled=!u;$(k+'_src').parentNode.style.opacity=u?1:.5});
-  save();
+  upNx();save();
 }
+function upNx(){
+  const m=cur(),st=[!!m,!!m&&(!!S.lastEx||(!!val('subject')&&!!val('unit'))),!!m&&!!S.copied,!!m&&!!(S.tDone&&S.sDone)];
+  ['nx1','nx2','nx3','nx4'].forEach((id,i)=>{const a=$(id);if(!a)return;const sm=a.querySelector('small');if(a.dataset.ok==null)a.dataset.ok=sm.textContent;a.setAttribute('aria-disabled',String(!st[i]));sm.textContent=st[i]?a.dataset.ok:a.dataset.why});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a.nx[aria-disabled="true"]');if(!a||a.classList.contains('fin'))return;e.preventDefault();e.stopImmediatePropagation();toast(a.dataset.why.replace(/，這個按鈕才會亮起$/,'。'),true)},true);
 
 function save(){
-  IDS.concat(CKIDS).forEach(id=>{S.f[id]=val(id)});
+  IDS.concat(CKIDS).forEach(id=>{const e=$(id);S.f[id]=e.type==='checkbox'?e.checked:e.value.trim()});
   window.claude?.hot?.snapshot?.(()=>S);
 }
 function load(){
@@ -777,7 +1147,7 @@ function load(){
 }
 
 document.addEventListener('click',e=>{
-  const st=e.target.closest("#steps a,.curm a,#livePanel a");
+  const st=e.target.closest("#steps a,.curm a,#livePanel a,a.nx");
   if(st){const tg=document.querySelector(st.getAttribute('href'));if(tg){const fx=tg.matches('section')?tg.querySelector('.sh')||tg:tg;fx.classList.remove('flash');void fx.offsetWidth;fx.classList.add('flash')}}
   const b=e.target.closest('.mode');
   if(b){S.mode=b.dataset.m;renderMode();
@@ -785,7 +1155,7 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-ex]');
   if(x){const d=EX[x.dataset.ex];
     IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=!!d[id];else el.value=d[id]||''});
-    CKIDS.forEach(id=>{$(id).checked=!!d[id]});$('b5').checked=true;S.lastEx=x.dataset.ex;S.src={};TRK.forEach(id=>{if(d[id])S.src[id]=ctx()});fillMF(MODES.map(m=>m.id));renderMode()}
+    CKIDS.forEach(id=>{$(id).checked=!!d[id]});$('b5').checked=true;S.lastEx=x.dataset.ex;S.exOpen=false;S.src={};TRK.forEach(id=>{if(d[id])S.src[id]=ctx()});fillMF(MODES.map(m=>m.id));renderMode()}
 });
 $('clearBtn').onclick=()=>{IDS.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=false;else el.value=''});CKIDS.forEach(id=>{$(id).checked=false});S.mf={};S.mfUse={};S.lastEx=null;S.src={};renderMode()};
 
@@ -805,35 +1175,118 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.mfu&&S.mode)(S.mfUse[S.mode]??={})[t.dataset.mfu]=t.checked;update()});
 
 const dlg=$('dlg');let onOk=null;
-function ask(t,p,fn){if(!cur())return;$('dlgT').textContent=t;$('dlgP').textContent=p;onOk=fn;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
-$('resetBtn').onclick=()=>ask('還原角色與互動流程？','2-1 的角色與這裡的互動流程會回到這個模式的預設文字，你的修改會消失。其他填寫內容和選項不受影響。',()=>{const m=cur();delete S.edited[m.id];delete S.roleEd[m.id];$('inst').value=m.flow;$('roleText').value=m.role});
+function ask(t,p,fn,any){if(!any&&!cur())return;$('dlgT').textContent=t;$('dlgP').textContent=p;onOk=fn;try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
+const RST=[
+['b21','2-1',['tone','tone_x','len','len_x',...LANG.map(x=>x[0])],'角色、語氣、回覆長度和語言需求'],
+['b22','2-2',['grade','subject','unit','scene','scene_x','status','prior','goal','misc','misc_src','rubric','rubric_use','rubric_src','examples','examples_use','examples_src'],'學生資料和學習素材'],
+['instPanel','2-3',['end_other',...END.map(x=>x[0])],'本模式設定、互動流程和結尾方式'],
+['b24','2-4',['ban_other','special',...BAN.map(x=>x[0])],'禁止事項和特殊要求']
+];
+function resetBlk(r){
+  const ex=EX[S.lastEx],d=Object.assign({},ex,{b5:1}),m=cur();
+  r[2].forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=!!d[id];else el.value=d[id]||'';
+    if(TRK.includes(id)){if(d[id])S.src[id]=d.subject+'｜'+d.unit;else delete S.src[id]}});
+  if(m&&r[0]==='b21')delete S.roleEd[m.id];
+  if(m&&r[0]==='instPanel'){delete S.edited[m.id];if(ex)fillMF([m.id]);else{S.mf[m.id]={};S.mfUse[m.id]={};m.fields.forEach(f=>{delete S.src['mf:'+m.id+':'+f.k]})}}
+  renderMode();toast('✓ '+r[1]+' 已回復成預設內容。');
+}
+RST.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='btn rst';b.textContent='↺ 回復預設';b.setAttribute('aria-label','回復 '+r[1]+' 的預設內容');
+  b.onclick=()=>ask('回復 '+r[1]+' 的預設內容？',r[3]+(EX[S.lastEx]?'會回到「'+$('exPickName').textContent+'」範例的預設內容':'會回到預設狀態；目前沒有套用範例，所以自己填寫的欄位會清空')+'，你在這一區的修改會消失。其他區塊不受影響。',()=>resetBlk(r),true);
+  $(r[0]).querySelector('.bh').appendChild(b)});
 $('titleReset').onclick=()=>ask('還原自動產生的標題？','標題會依照目前的模式和填寫內容重新產生，你的修改會消失。',()=>{delete S.titleEd[S.mode]});
 $('sumReset').onclick=()=>ask('還原自動產生的摘要？','摘要會依照目前的模式和填寫內容重新產生，你的修改會消失。',()=>{delete S.sumEd[S.mode]});
 $('mfGenBtn').onclick=()=>ask('用 2-2 的內容重新產生？','本模式設定會依照 2-2 目前的年級、單元、學習目標等內容重寫一份，你在本模式設定裡的修改會被取代。角色與互動流程不受影響。',()=>{fillMF([S.mode]);renderMode()});
+$('exRe').onclick=()=>{S.exOpen=true;update()};
+$('exClose').onclick=()=>{S.exOpen=false;update()};
+document.addEventListener('focusin',e=>{if(!e.target.closest('#workArea'))return;const b=e.target.closest('.blk');const n=b?({b21:1,b22:2,instPanel:3,b24:4})[b.id]||0:0;document.querySelectorAll('.blk').forEach(x=>x.classList.toggle('act',x===b));if(n!==S.active){S.active=n;update()}});
+{const W=$('work'),SP=$('split');
+ const setLP=(v,save)=>{v=Math.round(Math.min(75,Math.max(30,v)));W.style.setProperty('--lp',v);SP.setAttribute('aria-valuenow',v);document.querySelectorAll('#lay button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.lp-v)<1));if(save){try{localStorage.setItem('bb_lp',v)}catch(_){}}};
+ let v0=54;try{v0=+localStorage.getItem('bb_lp')||54}catch(_){}setLP(v0);
+ SP.addEventListener('pointerdown',e=>{e.preventDefault();SP.setPointerCapture(e.pointerId);SP.classList.add('drag')});
+ SP.addEventListener('pointermove',e=>{if(!SP.classList.contains('drag'))return;const r=W.getBoundingClientRect();setLP((e.clientX-r.left)/r.width*100)});
+ const end=()=>{if(SP.classList.contains('drag')){SP.classList.remove('drag');setLP(parseFloat(getComputedStyle(W).getPropertyValue('--lp')),true)}};
+ SP.addEventListener('pointerup',end);SP.addEventListener('pointercancel',end);
+ SP.addEventListener('keydown',e=>{const c=parseFloat(getComputedStyle(W).getPropertyValue('--lp'));if(e.key==='ArrowLeft'){e.preventDefault();setLP(c-2,true)}if(e.key==='ArrowRight'){e.preventDefault();setLP(c+2,true)}});
+ $('lay').addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(b)setLP(+b.dataset.lp,true)});}
+document.querySelectorAll('[data-copy]').forEach(b=>{b.onclick=()=>copyCmd(b)});
+{const W=$('intro2'),SP=$('split2'),LY=$('lay2');
+ const setLP=(v,save)=>{v=Math.round(Math.min(70,Math.max(25,v)));W.style.setProperty('--lp',v);SP.setAttribute('aria-valuenow',v);LY.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.lp-v)<1));if(save){try{localStorage.setItem('bb_lp2',v)}catch(_){}}};
+ let v0=40;try{v0=+localStorage.getItem('bb_lp2')||40}catch(_){}setLP(v0);
+ const cur2=()=>parseFloat(getComputedStyle(W).getPropertyValue('--lp'));
+ SP.addEventListener('pointerdown',e=>{e.preventDefault();SP.setPointerCapture(e.pointerId);SP.classList.add('drag')});
+ SP.addEventListener('pointermove',e=>{if(!SP.classList.contains('drag'))return;const r=W.getBoundingClientRect();setLP((e.clientX-r.left)/r.width*100)});
+ const end=()=>{if(SP.classList.contains('drag')){SP.classList.remove('drag');setLP(cur2(),true)}};
+ SP.addEventListener('pointerup',end);SP.addEventListener('pointercancel',end);
+ SP.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();setLP(cur2()-2,true)}if(e.key==='ArrowRight'){e.preventDefault();setLP(cur2()+2,true)}});
+ LY.addEventListener('click',e=>{const b=e.target.closest('[data-lp]');if(b)setLP(+b.dataset.lp,true)});}
 $('staleKeep').onclick=()=>{const c=ctx();Object.keys(S.src).forEach(k=>{S.src[k]=c});update()};
 const closeD=()=>{try{dlg.close()}catch(_){dlg.removeAttribute('open')}};
 $('dlgNo').onclick=closeD;
 $('dlgOk').onclick=()=>{onOk&&onOk();closeD();update()};
-$('titleCopy').onclick=()=>{if(!cur()){$('titleMsg').textContent='請先選擇一種模式。';return}copy($('nbTitle').value,'titleMsg')};
-$('sumCopy').onclick=()=>{if(!cur()){$('sumMsg').textContent='請先選擇一種模式。';return}copy($('nbSum').value,'sumMsg')};
+$('titleCopy').onclick=()=>copyFb($('titleCopy'),cur()?$('nbTitle').value:'','titleMsg','標題已複製！請貼到「筆記本標題」。',()=>'複製標題');
+$('sumCopy').onclick=()=>{const tb=$('sumTable').checked,v=cur()?$('nbSum').value:'';copyFb($('sumCopy'),v?(tb?toTable(v):fmtTxt(v.split('\n'))):v,'sumMsg',(tb?'表格版摘要':'摘要')+'已複製！請貼到「設定自訂筆記本摘要」下方的欄位。',()=>$('sumTable').checked?'複製表格版摘要':'複製摘要')};
+const TEM={'開場':['👋','#fde7ef','歡迎'],'今天的目標':['🎯','#fff1d6','目標'],'我可以幫你':['🤖','#e3efff','功能'],'怎麼開始':['🚀','#e2f5ea','步驟'],'你可以這樣輸入':['💬','#efe9fd','輸入'],'小提醒':['📌','#fff4cc','提醒']};
+const tShort=l=>(TEM[l]||[])[2]||l;
+const tBold=(l,v)=>l==='你可以這樣輸入'?v.replace(/「([^」]+)」/g,'**「$1」**'):v;
+function sumRows(s){const rows=[];let lab='開場',buf=[];const push=()=>{const t=buf.map(x=>x.trim()).filter(Boolean);if(t.length)rows.push([lab,t]);buf=[]};
+  s.split('\n').forEach(l=>{const x=l.trim(),h=x.match(/^【(.+?)】$/),g=x.match(/^今天的目標[:：](.*)$/);if(h){push();lab=h[1]}else if(g){push();rows.push(['今天的目標',[g[1].trim()]])}else buf.push(x.replace(/^・/,''))});push();return rows}
+const TBL=['怎麼開始','你可以這樣輸入'];
+function parseMixed(s){const L=s.split('\n'),B=[];let i=0;
+  while(i<L.length){const h=L[i].trim().match(/^【(.+?)】$/);
+    if(h&&TBL.includes(h[1])){let b=B[B.length-1];if(!b||b.t!=='t'){b={t:'t',rs:[]};B.push(b)}i++;const it=[];while(i<L.length&&!/^【.+?】$/.test(L[i].trim())){if(L[i].trim())it.push(L[i].trim().replace(/^・/,''));i++}b.rs.push([h[1],it])}
+    else{let b=B[B.length-1];if(!b||b.t!=='x'){b={t:'x',ls:[]};B.push(b)}b.ls.push(L[i]);i++}}
+  B.forEach(b=>{if(b.t==='x'){while(b.ls.length&&!b.ls[0].trim())b.ls.shift();while(b.ls.length&&!b.ls[b.ls.length-1].trim())b.ls.pop()}});
+  return B.filter(b=>b.t==='t'||b.ls.length)}
+function tblMd(rs){const mx=Math.max(4,...rs.flatMap(r=>r[1].map(v=>[...v].length)));const pad='\u3000'.repeat(Math.max(0,Math.floor((mx-2)/2)));
+  return ['| \u3000\u3000項目\u3000\u3000 | \u3000 | '+pad+'內容 |','|:---:|:---:|:---|'].concat(...rs.map(r=>r[1].map((v,k)=>'| '+(k?'\u3000':(TEM[r[0]]||['✨'])[0]+'**'+tShort(r[0])+'**')+' | \u3000 | '+tBold(r[0],v.replace(/\|/g,'／'))+' |'))).join('\n')}
+function fmtTxt(ls){const o=[];ls.forEach(l=>{const x=l.trim();if(!x)return;if(/^・/.test(x)){if(o.length&&!/^- /.test(o[o.length-1])&&o[o.length-1]!=='')o.push('');o.push('- '+x.slice(1).trim());return}if(o.length&&o[o.length-1]!=='')o.push('');o.push(/^【.+】$/.test(x)?'**'+x+'**':x);o.push('')});while(o.length&&o[o.length-1]==='')o.pop();return o.join('\n')}
+function toTable(s){return parseMixed(s).map(b=>b.t==='x'?fmtTxt(b.ls):tblMd(b.rs)).join('\n\n')}
+function sumTblUpd(){const on=$('sumTable').checked;$('sumTblWrap').hidden=!on;$('sumCopy').textContent=on?'複製表格版摘要':'複製摘要';if(!on)return;
+  const box=$('sumTblPrev');box.textContent='';
+  parseMixed($('nbSum').value).forEach(bk=>{if(bk.t==='x'){const p=document.createElement('div');p.className='stx';p.textContent=bk.ls.join('\n');box.appendChild(p);return}const tb=document.createElement('table');tb.className='stbl';box.appendChild(tb);
+  bk.rs.forEach(r=>{const t=TEM[r[0]]||['✨','#f1f3f5'];r[1].forEach((v,i)=>{const tr=document.createElement('tr');tr.style.setProperty('--rb',t[1]);if(i)tr.className='cont';if(!i){const th=document.createElement('th');th.rowSpan=r[1].length;th.textContent=t[0]+tShort(r[0]);tr.appendChild(th)}const td=document.createElement('td');td.textContent=v;if(r[0]==='你可以這樣輸入')td.style.fontWeight='700';tr.appendChild(td);tb.appendChild(tr)})})});
+  $('sumTblSrc').textContent=toTable($('nbSum').value)}
+document.addEventListener('input',()=>setTimeout(sumTblUpd,0));
+document.addEventListener('change',()=>setTimeout(sumTblUpd,0));
+document.addEventListener('click',e=>{if(e.target.closest('.exb,.mode,#clearBtn,#dlgOk'))setTimeout(sumTblUpd,0)});
+$('sumReset').addEventListener('click',()=>setTimeout(sumTblUpd,0));
 
 async function copy(text,msg){
   let ok=false;
-  try{await navigator.clipboard.writeText(text);ok=true}catch(_){
+  try{await Promise.race([navigator.clipboard.writeText(text),new Promise((_,no)=>setTimeout(no,1200))]);ok=true}catch(_){
     const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
     try{ok=document.execCommand('copy')}catch(__){}ta.remove()}
   $(msg).textContent=ok?'已複製！':'無法自動複製，請手動選取文字複製。';
   setTimeout(()=>{$(msg).textContent=''},msg==='copyMsg'?6000:2500);
   return ok;
 }
-$('copyBtn').onclick=async()=>{const t=build();if(!t){$('copyMsg').textContent='請先選擇一種模式。';return}if(await copy(t,'copyMsg')){S.copied=true;$('copyMsg').textContent='已複製！請切換到 Gemini Notebook 貼上。';update()}};
+let toastT;
+function toast(t,bad){const e=$('toast');e.textContent=t;e.classList.toggle('bad',!!bad);e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),4000)}
+async function copyFb(b,text,msg,done,label){
+  if(!text.trim()){const t=cur()?'沒有內容可以複製，請先填寫。':'還沒有內容可以複製，請先到步驟 1 選擇一種模式。';$(msg).textContent=t;toast(t,true);return}
+  if(!await copy(text,msg)){toast('無法自動複製，請手動選取文字複製。',true);return}
+  toast('✓ '+done);
+  if(msg==='titleMsg')S.tDone=1;if(msg==='sumMsg')S.sDone=1;upNx();save();
+  b.style.minWidth=b.offsetWidth+'px';b.textContent='✓ 已複製';b.classList.add('done');
+  clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=label();b.classList.remove('done');b.style.minWidth=''},3000);
+}
+async function copyCmd(b){
+  const t=build();
+  if(!t){$('copyMsg').textContent='請先選擇一種模式。';toast('還沒有指令可以複製，請先到步驟 1 選擇一種模式。',true);return}
+  if(!await copy(t,'copyMsg')){toast('無法自動複製，請到步驟 2 的即時預覽選取文字複製。',true);return}
+  S.copied=true;$('copyMsg').textContent='已複製！請切換到 Gemini Notebook 貼上。';update();
+  toast('✓ 指令已複製！請切換到 Gemini Notebook 貼上。');
+  if(b!==$('copyBtn')){const blk=b.closest('p,li')||b.parentNode;let m=blk.querySelector('.cpmsg');if(!m){m=document.createElement('span');m.className='cpmsg';m.setAttribute('role','status');blk.appendChild(m)}m.textContent='已複製！請切換到 Gemini Notebook 貼上。';clearTimeout(m._t);m._t=setTimeout(()=>{m.textContent=''},6000)}
+  b.textContent='✓ 已複製';b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='複製指令';b.classList.remove('done')},3000);
+}
+$('copyBtn').onclick=()=>copyCmd($('copyBtn'));
 
 function renderTpl(){
   $('tplTabs').innerHTML=TPL.map((t,i)=>`<button class="btn" role="tab" aria-selected="${i===S.tpl}" data-t="${i}">${t[0]}</button>`).join('');
   $('tplBody').textContent=TPL[S.tpl][1];
 }
 $('tplTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.tpl=+b.dataset.t;renderTpl();save()}};
-$('tplCopy').onclick=()=>copy(TPL[S.tpl][1],'tplMsg');
+$('tplCopy').onclick=()=>copyFb($('tplCopy'),TPL[S.tpl][1],'tplMsg','範本已複製！請貼到你的文件裡填寫。',()=>'複製這份範本');
 
 function start(d){
   if(!(d&&d.f))$('b5').checked=true;
@@ -843,5 +1296,6 @@ function start(d){
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+<footer class="ft"><div class="wrap"><span class="unilogo" role="img" aria-label="優履團隊 UNI PACK 圖標"></span><p>臺師大教創中心陳佩英教授與優履團隊研發，使用請引註<small>學習機器人指令產生器</small></p></div></footer>
 </body>
 </html>
